@@ -1,4 +1,4 @@
 User-agent: *
 Disallow:
 
-Sitemap: https://getrichwithparadisedolls.com/sitemap.xml
+Sitemap: https://bossdollcreators.com/sitemap.xml

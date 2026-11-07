@@ -214,3 +214,8 @@
 - Removed the requested Premium/freemium comparison band and obsolete editor fields. Existing saved data is not deleted; the template no longer reads it.
 - Regression tests cover default and saved comparisons staying absent, with surrounding content retained. No deployment.
 
+# 2026-11-08: Google Domain Indexing
+
+- Replaced old-domain robots/sitemap references, added Doll After Dark, excluded redirect-only /apply, and omitted inaccurate static dates. Public page layout, saved content, application/privacy/auth flows unchanged.
+- Added Google indexing regression tests and manual Search Console/Analytics migration guide. Not deployed; no external account settings changed.
+

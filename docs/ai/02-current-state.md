@@ -1,5 +1,11 @@
 # Current State
 
+## Google Domain Indexing (2026-11-08)
+
+- Corrects public robots.txt and sitemap.xml to bossdollcreators.com; includes eight approved marketing pages, adds Doll After Dark and excludes redirect-only /apply. Removes static lastmod dates that do not track CMS edits. No private/draft/withdrawn pages enabled.
+- Tests validate XML URLs, robots reference, public status/canonicals and absence of noindex. Live checks before release found old sitemap references; homepage canonical/title already use the new brand. No Google account changes or deployment performed.
+- See docs/google-domain-migration.md for post-release Search Console verification/submission, Change of Address checks, and existing GA4 account/property/stream renaming while retaining measurement ID/history. Search indexing/ranking cannot be guaranteed.
+
 ## Multistreaming Comparison Removal (2026-10-27)
 
 - Removed the client-identified Premium/freemium comparison heading and two cards from the public template and their editor field definitions. Other Multistreaming sections remain unchanged.
