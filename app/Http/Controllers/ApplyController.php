@@ -7,6 +7,7 @@ use App\Models\ModelApplication;
 use App\Models\ModelReferral;
 use App\Models\User;
 use App\Services\AdminActivityNotifier;
+use App\Support\ApplicationAgreement;
 use App\Support\CountryCallingCodes;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
@@ -103,6 +104,7 @@ class ApplyController extends Controller
             'age_confirmed' => true,
             'terms_accepted_at' => now(),
             'terms_version' => ModelApplication::TERMS_VERSION,
+            'terms_snapshot' => ApplicationAgreement::snapshot(),
             'photo_paths' => $photoPaths,
         ]);
 

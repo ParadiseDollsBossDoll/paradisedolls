@@ -1,3 +1,11 @@
+@props(['printAgreement' => false])
+
+@if ($printAgreement)
+    <div>
+        <p class="agreement-kicker">Terms &amp; Conditions</p>
+        <h1 class="agreement-title">Boss Doll Creators application agreement</h1>
+    </div>
+@else
 <div class="rounded-md border border-boss-pink bg-boss-cream/70 p-4">
     <details class="group">
         <summary class="flex cursor-pointer list-none items-center justify-between gap-4 text-left">
@@ -110,4 +118,5 @@
             </section>
         </div>
     </details>
-</div>
+ </div>
+@endif

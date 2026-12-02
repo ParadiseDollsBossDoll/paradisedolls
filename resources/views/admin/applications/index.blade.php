@@ -167,16 +167,26 @@
                                 </div>
                             </template>
                             <template x-if="selected.terms_accepted_at">
-                                <div class="mt-3 flex items-start gap-2">
-                                    <svg class="mt-0.5 h-3.5 w-3.5 text-green-300" fill="currentColor" viewBox="0 0 20 20">
-                                        <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/>
-                                    </svg>
-                                    <span class="text-xs leading-5 text-green-200/75">
-                                        Terms accepted <span x-text="selected.terms_accepted_at"></span>
-                                        <template x-if="selected.terms_version">
-                                            <span> &middot; Version <span x-text="selected.terms_version"></span></span>
-                                        </template>
-                                    </span>
+                                <div class="mt-3 rounded-lg border border-emerald-700/20 bg-emerald-50 p-3">
+                                    <div class="flex items-start gap-2">
+                                        <svg class="mt-0.5 h-3.5 w-3.5 shrink-0 text-emerald-700" fill="currentColor" viewBox="0 0 20 20">
+                                            <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/>
+                                        </svg>
+                                        <span class="text-xs font-medium leading-5 text-emerald-800">
+                                            Terms accepted <span x-text="selected.terms_accepted_at"></span>
+                                            <template x-if="selected.terms_version">
+                                                <span> &middot; Version <span x-text="selected.terms_version"></span></span>
+                                            </template>
+                                        </span>
+                                    </div>
+                                    <template x-if="selected.agreement_download_url">
+                                        <a :href="selected.agreement_download_url" class="pd-btn-primary mt-3 min-h-11 w-full justify-center gap-2 text-sm" download>
+                                            <svg class="h-4 w-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                                                <path d="M12 3v12m0 0 4-4m-4 4-4-4M5 21h14" stroke-linecap="round" stroke-linejoin="round"/>
+                                            </svg>
+                                            {{ __('Download Accepted Agreement PDF') }}
+                                        </a>
+                                    </template>
                                 </div>
                             </template>
                             <template x-if="selected.email_update_url">
@@ -543,7 +553,10 @@
                                     'social_handle'        => $application->social_handle,
                                     'age_confirmed'        => $application->age_confirmed,
                                     'terms_accepted_at'    => $application->terms_accepted_at?->toDayDateTimeString(),
-                                    'terms_version'        => $application->terms_version,
+                                     'terms_version'        => $application->termsVersionLabel(),
+                                     'agreement_download_url' => $application->terms_accepted_at
+                                         ? route('admin.applications.agreement.download', $application)
+                                         : null,
                                     'status'               => $application->status,
                                     'referrer_name'        => $application->referral?->referrer?->name,
                                     'referral_status'      => $application->referral?->status,

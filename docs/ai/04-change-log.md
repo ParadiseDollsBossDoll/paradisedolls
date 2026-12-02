@@ -1,5 +1,11 @@
 # Change Log
 
+## 2026-12-02 - Downloadable Application Agreements
+
+- Added admin-only downloadable PDFs for accepted model applications, including the full agreement, accepted timestamp, readable agreement date, applicant email, electronic acceptance statement, and legal onboarding name when available.
+- New applications retain an HTML snapshot of the agreement accepted at submission. Existing accepted applications remain downloadable using the recorded version and current matching terms.
+- Added agreement actions to Applications, Model Progress, and Onboarding quick/full profiles. The implementation adds Dompdf and an additive nullable `terms_snapshot` database migration. Not deployed.
+
 ## 2026-10-22 - Add Review Upload Rows
 
 - Added Add Review to the Success Stories Site Editor, allowing more than two new photo reviews in a single save. Preserves existing review rows and restores extra titles/rows after validation failures.

@@ -59,8 +59,9 @@ Related:
 - `app/Services/ModelRecordDeletionService.php`
 - `database/migrations/*model_applications*`
 - `database/migrations/2026_07_03_000000_add_terms_acceptance_to_model_applications_table.php`
+- `database/migrations/2026_12_02_000000_add_terms_snapshot_to_model_applications_table.php`
 
-Notes: Handles public model applications, photo uploads, terms acceptance, admin review, applicant email correction, approval/rejection, approval email resend, and delete cleanup.
+Notes: Handles public model applications, photo uploads, terms acceptance, admin review, applicant email correction, approval/rejection, approval email resend, agreement PDF downloads, and delete cleanup. Accepted applications retain a terms snapshot for future PDF downloads; PDFs prefer the onboarding legal name, then fall back to the application name.
 
 ## Referrals
 

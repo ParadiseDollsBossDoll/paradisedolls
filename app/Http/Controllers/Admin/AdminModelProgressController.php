@@ -33,7 +33,8 @@ class AdminModelProgressController extends Controller
             ->get();
 
         $modelsQuery = User::query()
-            ->where('role', 'model');
+            ->where('role', 'model')
+            ->with('modelProfile.application');
 
         if ($search !== '') {
             $modelsQuery->where(function ($query) use ($search): void {
@@ -53,6 +54,7 @@ class AdminModelProgressController extends Controller
         if ($requestedMemberId > 0) {
             $selectedMember = User::query()
                 ->where('role', 'model')
+                ->with('modelProfile.application')
                 ->find($requestedMemberId, ['id', 'name', 'email', 'profile_photo_path']);
         }
 
@@ -338,6 +340,9 @@ class AdminModelProgressController extends Controller
             'email' => $model->email,
             'initials' => $model->initials(),
             'profile_photo_url' => $model->profilePhotoUrl(),
+            'agreement_download_url' => $model->modelProfile?->application?->terms_accepted_at
+                ? route('admin.applications.agreement.download', $model->modelProfile->application)
+                : null,
             'overall_percent' => $totalLessons === 0 ? 0 : (int) round(($completedLessons / $totalLessons) * 100),
             'completed_lessons' => $completedLessons,
             'total_lessons' => $totalLessons,

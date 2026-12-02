@@ -312,6 +312,14 @@
                                 </div>
 
                                 <div class="flex shrink-0 items-center gap-2">
+                                    @if ($selectedProgress['agreement_download_url'])
+                                        <a href="{{ $selectedProgress['agreement_download_url'] }}" class="pd-btn-primary h-10 gap-2 px-3 text-xs" download>
+                                            <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                                                <path d="M12 3v12m0 0 4-4m-4 4-4-4M5 21h14" stroke-linecap="round" stroke-linejoin="round"/>
+                                            </svg>
+                                            {{ __('Agreement PDF') }}
+                                        </a>
+                                    @endif
                                     <form
                                         method="POST"
                                         action="{{ route('admin.models.destroy', $selectedProgress['id']) }}"

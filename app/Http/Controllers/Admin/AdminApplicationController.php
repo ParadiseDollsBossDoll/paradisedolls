@@ -12,8 +12,12 @@ use App\Notifications\SystemNotification;
 use App\Services\ModelEmailSyncService;
 use App\Services\ModelRecordDeletionService;
 use App\Services\UserSessionService;
+use App\Support\ApplicationAgreement;
+use Dompdf\Dompdf;
+use Dompdf\Options;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Illuminate\Http\Response;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Mail;
@@ -50,6 +54,32 @@ class AdminApplicationController extends Controller
             ->withQueryString();
 
         return view('admin.applications.index', compact('applications', 'referralLeads', 'perPage'));
+    }
+
+    public function downloadAgreement(ModelApplication $application): Response
+    {
+        abort_unless($application->terms_accepted_at, 404);
+        $application->loadMissing('profile:id,model_application_id,legal_name');
+
+        $pdf = new Dompdf(new Options([
+            'defaultFont' => 'DejaVu Sans',
+            'isRemoteEnabled' => false,
+        ]));
+
+        $pdf->setPaper('a4');
+        $pdf->loadHtml(view('pdf.application-agreement', [
+            'application' => $application,
+            'termsHtml' => $application->terms_snapshot ?: ApplicationAgreement::snapshot(),
+        ])->render());
+        $pdf->render();
+
+        $filename = 'boss-doll-creators-application-agreement-'
+            .$application->id.'-'.(Str::slug($application->name) ?: 'application').'.pdf';
+
+        return response($pdf->output(), 200, [
+            'Content-Type' => 'application/pdf',
+            'Content-Disposition' => 'attachment; filename="'.$filename.'"',
+        ]);
     }
 
     private function perPage(Request $request): int

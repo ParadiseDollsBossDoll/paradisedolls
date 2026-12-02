@@ -1,5 +1,11 @@
 # Current State
 
+## Application Agreement PDFs (2026-12-02)
+
+- Accepted model applications have an admin-only downloadable PDF agreement containing the full accepted terms, accepted date, agreement version, applicant email, and legal name when onboarding has captured one. The original application name remains the fallback for applicants without a legal name.
+- New accepted applications store an agreement snapshot so later wording changes do not alter their generated record. Existing accepted applications can still be downloaded from the recorded agreement version.
+- Download actions are available in Applications, Model Progress, and both the quick-view and full profile in Onboarding. The feature requires the Dompdf production dependency and an additive `terms_snapshot` migration. Not deployed.
+
 ## Google Domain Indexing (2026-11-08)
 
 - Corrects public robots.txt and sitemap.xml to bossdollcreators.com; includes eight approved marketing pages, adds Doll After Dark and excludes redirect-only /apply. Removes static lastmod dates that do not track CMS edits. No private/draft/withdrawn pages enabled.

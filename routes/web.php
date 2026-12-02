@@ -300,6 +300,8 @@ Route::middleware(['auth', 'verified', 'admin'])->prefix('admin')->name('admin.'
 
     Route::get('/applications', [AdminApplicationController::class, 'index'])->name('applications.index');
     Route::get('/applications/export', [AdminCrmExportController::class, 'applications'])->name('applications.export');
+    Route::get('/applications/{application}/agreement', [AdminApplicationController::class, 'downloadAgreement'])
+        ->name('applications.agreement.download');
     Route::post('/applications/referrals/{referral}/convert', [AdminApplicationController::class, 'convertReferral'])
         ->middleware('throttle:admin-actions')
         ->name('applications.referrals.convert');

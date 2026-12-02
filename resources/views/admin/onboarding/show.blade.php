@@ -22,6 +22,14 @@
                 </div>
             </div>
             <div class="flex flex-wrap items-center gap-2">
+                @if ($profile->application?->terms_accepted_at)
+                    <a href="{{ route('admin.applications.agreement.download', $profile->application) }}" class="pd-btn-primary h-10 gap-2 px-3 text-xs" download>
+                        <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                            <path d="M12 3v12m0 0 4-4m-4 4-4-4M5 21h14" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                        {{ __('Agreement PDF') }}
+                    </a>
+                @endif
                 <a href="{{ route('admin.onboarding.export-profile', $profile) }}" class="rounded-xl border border-boss-gold/20 bg-boss-gold/[0.07] px-3 py-1.5 text-[0.72rem] font-semibold text-boss-gold transition hover:bg-boss-gold/[0.13]">
                     {{ __('Download CRM Excel') }}
                 </a>

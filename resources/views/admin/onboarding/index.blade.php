@@ -107,12 +107,22 @@
                         </div>
                         <div class="flex items-center gap-2">
                             <template x-if="selected.profile">
-                                <a
-                                    :href="'{{ url('admin/onboarding') }}/' + selected.profile.id"
-                                    class="rounded-lg border border-boss-gold/20 bg-boss-gold/[0.07] px-3 py-1.5 text-[0.72rem] font-medium text-boss-gold transition hover:bg-boss-gold/[0.13]"
-                                >
-                                    Full Profile
-                                </a>
+                                <div class="flex items-center gap-2">
+                                    <template x-if="selected.profile.agreement_download_url">
+                                        <a :href="selected.profile.agreement_download_url" class="pd-btn-primary h-10 gap-2 px-3 text-xs" download>
+                                            <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                                                <path d="M12 3v12m0 0 4-4m-4 4-4-4M5 21h14" stroke-linecap="round" stroke-linejoin="round"/>
+                                            </svg>
+                                            Agreement PDF
+                                        </a>
+                                    </template>
+                                    <a
+                                        :href="'{{ url('admin/onboarding') }}/' + selected.profile.id"
+                                        class="rounded-lg border border-boss-gold/20 bg-boss-gold/[0.07] px-3 py-1.5 text-[0.72rem] font-medium text-boss-gold transition hover:bg-boss-gold/[0.13]"
+                                    >
+                                        Full Profile
+                                    </a>
+                                </div>
                             </template>
                             <button
                                 @click="open = false"
@@ -1305,6 +1315,9 @@
                                         'verification_request_instructions' => $profile->verification_request_instructions,
                                         'verification_instructions_url' => route('admin.onboarding.verification-instructions', $profile),
                                         'details_url'                  => route('admin.onboarding.details', $profile),
+                                         'agreement_download_url'       => $profile->application?->terms_accepted_at
+                                             ? route('admin.applications.agreement.download', $profile->application)
+                                             : null,
                                         'has_information_form'        => $profile->hasInformationForm(),
                                         'information_submitted_at'    => $profile->information_submitted_at?->toFormattedDateString(),
                                         'verification_status'         => $profile->verification_status,

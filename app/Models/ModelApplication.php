@@ -26,6 +26,7 @@ class ModelApplication extends Model
         'age_confirmed',
         'terms_accepted_at',
         'terms_version',
+        'terms_snapshot',
         'photo_paths',
     ];
 
@@ -78,5 +79,29 @@ class ModelApplication extends Model
             : $this->profile()->select(['id', 'model_application_id', 'information_submitted_at'])->first();
 
         return ! $profile?->hasInformationForm();
+    }
+
+    public function termsVersionLabel(): ?string
+    {
+        if (! $this->terms_version) {
+            return null;
+        }
+
+        try {
+            return \Illuminate\Support\Carbon::createFromFormat('Y-m-d', $this->terms_version)->format('j F Y');
+        } catch (\Throwable) {
+            return $this->terms_version;
+        }
+    }
+
+    public function agreementApplicantName(): string
+    {
+        $profile = $this->relationLoaded('profile')
+            ? $this->profile
+            : $this->profile()->select(['id', 'model_application_id', 'legal_name'])->first();
+
+        $legalName = trim((string) ($profile?->legal_name ?? ''));
+
+        return $legalName !== '' ? $legalName : $this->name;
     }
 }
