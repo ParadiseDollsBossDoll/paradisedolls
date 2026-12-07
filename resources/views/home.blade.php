@@ -49,7 +49,7 @@
                 </p>
                 <div class="pd-home-hero-actions mt-10 flex flex-wrap gap-3">
                     <a href="{{ marketing_link('home.hero.primary_url', '#apply') }}" class="pd-cta-primary px-9 py-3.5">{{ marketing_content('home.hero.primary_label') }}</a>
-                    <a href="#bdc-intro" class="bdc-secondary">{{ __('Explore Boss Doll Creators') }}</a>
+                    <a href="{{ marketing_link('home.hero.secondary_url', route('multistreaming')) }}" class="bdc-secondary">{{ marketing_content('home.hero.secondary_label') }}</a>
                 </div>
             </div>
         </div>

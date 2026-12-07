@@ -26,6 +26,17 @@ class HomepageRedesignTest extends TestCase
         $this->get('/')->assertOk()->assertSee('Custom &lt;title&gt;', false);
     }
 
+    public function test_saved_secondary_hero_action_is_retained(): void
+    {
+        SiteSetting::set(MarketingContent::SETTINGS_KEY, ['home' => ['hero' => [
+            'secondary_label' => 'Discover our story',
+            'secondary_url' => '/our-story',
+        ]]]);
+
+        $this->get('/')->assertOk()->assertSee('Discover our story')
+            ->assertSee('href="'.url('/our-story').'" class="bdc-secondary"', false);
+    }
+
     public function test_approved_reference_copy_renders_without_replacing_agreements_or_reviews(): void
     {
         $reference = require database_path('content/homepage-reference.php');
