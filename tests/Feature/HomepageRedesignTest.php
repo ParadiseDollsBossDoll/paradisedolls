@@ -34,7 +34,7 @@ class HomepageRedesignTest extends TestCase
         ]]]);
 
         $this->get('/')->assertOk()->assertSee('Discover our story')
-            ->assertSee('href="'.url('/our-story').'" class="bdc-secondary"', false);
+            ->assertSee('href="/our-story" class="bdc-secondary"', false);
     }
 
     public function test_approved_reference_copy_renders_without_replacing_agreements_or_reviews(): void
