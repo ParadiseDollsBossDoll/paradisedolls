@@ -95,7 +95,7 @@ class AdminSiteEditorTest extends TestCase
             ->assertSee('pd-home-hero-content', false);
     }
 
-    public function test_approved_hero_uses_three_models_on_mobile_and_original_on_desktop(): void
+    public function test_reference_hero_uses_creator_workspace_when_original_default_is_selected(): void
     {
         SiteSetting::set(MarketingContent::SETTINGS_KEY, [
             'home' => ['hero' => ['image' => 'images/home/boss-doll-lounge-extended.png']],
@@ -103,8 +103,8 @@ class AdminSiteEditorTest extends TestCase
 
         $this->get(route('home'))->assertOk()
             ->assertSee('media="(max-width: 767px)"', false)
-            ->assertSee('images/home/boss-doll-lounge-mobile-three.png', false)
-            ->assertSee('images/home/boss-doll-lounge-extended.png', false);
+            ->assertSee(marketing_image('home.intro.image'), false)
+            ->assertDontSee('images/home/boss-doll-lounge-extended.png', false);
     }
 
     public function test_home_hero_hides_the_site_editor_title_placeholder(): void
@@ -120,7 +120,8 @@ class AdminSiteEditorTest extends TestCase
 
         $this->get(route('home'))
             ->assertOk()
-            ->assertDontSee('<h1', false)
+            ->assertSee('Build Your Online Business')
+            ->assertDontSee('>.<', false)
             ->assertSee('Client managed paragraph.');
     }
 

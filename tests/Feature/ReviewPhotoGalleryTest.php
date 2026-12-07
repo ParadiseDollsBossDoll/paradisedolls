@@ -15,7 +15,10 @@ class ReviewPhotoGalleryTest extends TestCase
     {
         foreach (['success-stories', 'home'] as $route) {
             $response = $this->get(route($route))->assertOk()
-                ->assertSee($route === 'home' ? 'pd-review-moving-track' : 'pd-review-gallery', false);
+                ->assertSee('pd-review-gallery', false);
+            if ($route === 'home') {
+                $response->assertDontSee('pd-review-moving-track', false);
+            }
             foreach (range(1, 5) as $number) {
                 $response->assertSee("images/reviews/review-{$number}.jpeg", false);
                 $this->assertFileExists(public_path("images/reviews/review-{$number}.jpeg"));
