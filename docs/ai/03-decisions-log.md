@@ -1,5 +1,10 @@
 # Decisions Log
 
+## 2026-12-08 - Review Carousel and Public Typography
+
+- User supersedes the static homepage review grid: restore the moving carousel using original review images, preserving all wording/names and full-size links. Keep duplicate loop content inert/hidden from assistive technology, supply pause/resume, and retain reduced-motion handling.
+- Public website typography now uses self-hosted Poppins headings and Inter body copy as a visual match to the raster mock-ups. Exact mock-up typeface cannot be established from the PDF's embedded annotation fonts. This supersedes DejaVu Sans for public marketing pages only; internal/authentication surfaces retain the existing brand fonts. Font files and SIL OFL licenses are under `public/fonts/marketing/`.
+
 ## 2026-12-07 - Homepage Scroll Motion
 
 - Keep the supplied layout and native scrolling. Use short once-only rise/fade and card-settle effects, capped stagger on desktop and no delay on mobile. Keep the hero, form inputs and legal controls static. No pinning, parallax, continuous loops, or new animation package.

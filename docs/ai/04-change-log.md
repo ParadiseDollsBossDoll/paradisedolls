@@ -1,5 +1,11 @@
 # Change Log
 
+## 2026-12-08 - Review Cards, Feathered Artwork and Public Fonts
+
+- Restored the original moving homepage review carousel as individual cards, with a pause/resume control and original review images/names retained.
+- Feathered the Blueprint artwork into the blush section with CSS masks; tightened its typography/CTA and added a wave edge matching the supplied reference direction.
+- Added approximately 64 KB of self-hosted Poppins/Inter WOFF2 files with OFL licenses, scoped to the public marketing layout. Reviewed rendered PDF pages 7 and 9 and checked the desktop/375px preview in Edge. No deployment.
+
 ## 2026-12-08 - Softer, Later Homepage Motion
 
 - Delay reveals until 15% of the target enters a viewport inset by 48px at the bottom; enforce visibility on the initial observer notification too. Reduce travel/scale and use a slower-starting ease over 800ms desktop / 600ms mobile. Added a regression for barely visible content triggering too early.

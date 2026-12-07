@@ -1,3 +1,10 @@
+/* The mock-up typography is rasterized; these are self-hosted visual matches. */
+@font-face { font-family: 'BDC Inter'; src: url('/fonts/marketing/inter-latin.woff2') format('woff2'); font-weight: 400 700; font-style: normal; font-display: swap; }
+@font-face { font-family: 'BDC Poppins'; src: url('/fonts/marketing/poppins-700-latin.woff2') format('woff2'); font-weight: 700; font-style: normal; font-display: swap; }
+@font-face { font-family: 'BDC Poppins'; src: url('/fonts/marketing/poppins-800-latin.woff2') format('woff2'); font-weight: 800; font-style: normal; font-display: swap; }
+.pd-marketing-site.pd-premium-ui { font-family: 'BDC Inter', 'DejaVu Sans', Arial, sans-serif; }
+.pd-marketing-site :is(h1, h2, h3, .font-display) { font-family: 'BDC Poppins', 'DejaVu Sans', Arial, sans-serif; }
+.pd-marketing-site .bdc-home :is(h1, h2, h3) { font-weight: 800; letter-spacing: -.035em; }
 /* Kayla's homepage reference: pale blush bands, pink outlines and dark plum story. */
 .bdc-home {
     --home-blush: #ffe6f0;
@@ -103,14 +110,19 @@
 .bdc-home .bdc-package-note { font-size: .75rem; color: #775769; margin-top: 1rem; text-align: center; }
 .bdc-home .bdc-founder p { font-size: .85rem; }
 .bdc-home .bdc-blueprint > div { align-items: center; gap: 1.5rem; }
-.bdc-home .bdc-course-panel { display: grid; justify-items: center; gap: 1rem; padding: 1rem; }
-.bdc-course-artwork { width: 100%; height: auto; border-radius: .75rem; }
+.bdc-home .bdc-course-panel { display: grid; justify-items: center; padding: 0; margin-inline: -1rem; }
+.bdc-course-artwork { width: 100%; height: auto; border-radius: 0; -webkit-mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent), linear-gradient(0deg, transparent, #000 12%, #000 88%, transparent); mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent), linear-gradient(0deg, transparent, #000 12%, #000 88%, transparent); -webkit-mask-composite: source-in; mask-composite: intersect; }
 .bdc-home .bdc-course-steps .border { border-color: #f3adcf; background: #fff5fa; padding: .8rem; }
 .bdc-home .bdc-course-steps p { color: #584350; }
 .bdc-home .bdc-course-steps > p { color: #a61560; }
-.bdc-home .bdc-reviews .pd-review-gallery { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; }
-.bdc-home .bdc-reviews .pd-review-photo { width: 100%; height: 21rem; border: 1px solid #f3adcf; background: #fff9fc; border-radius: .75rem; }
+.bdc-home .bdc-reviews .pd-review-photo { width: clamp(16rem, 27vw, 21rem); height: 27rem; flex: 0 0 auto; padding: .65rem; border: 1px solid #f3adcf; background: #fff; border-radius: .85rem; box-shadow: 0 5px 15px rgb(176 0 88 / 7%); }
 .bdc-home .bdc-reviews .pd-review-photo img { width: 100%; height: 100%; object-fit: contain; }
+.bdc-home .pd-review-moving-track { animation-duration: 85s; }
+.pd-review-marquee.is-paused .pd-review-moving-track { animation-play-state: paused; }
+.pd-review-controls { display: flex; justify-content: flex-end; margin-bottom: .5rem; }
+.pd-review-controls button { min-height: 44px; padding: .5rem .85rem; border: 1px solid #ed9fc8; border-radius: 999px; font-size: .75rem; color: #a61560; background: #fff5fa; }
+.pd-review-controls button:focus-visible { outline: 2px solid #b00058; outline-offset: 3px; }
+@media (prefers-reduced-motion: reduce) { .pd-review-controls { display: none; } }
 .bdc-home .bdc-apply > div { max-width: 680px; }
 .bdc-home .bdc-apply-introduction { text-align: center; }
 .bdc-home .bdc-apply-introduction p { margin-inline: auto; }
@@ -124,6 +136,12 @@
 .bdc-home .bdc-mission-body { font-size: .85rem; color: #584350; margin-top: 1rem; }
 .bdc-home .bdc-blueprint .bdc-free-label { display: inline-block; margin-block: .75rem; padding: .3rem .7rem; border-radius: .5rem; background: #ffcee4; color: #c60061; font-size: .72rem; text-transform: uppercase; font-weight: 700; }
 .bdc-home .bdc-blueprint .pd-cta-primary { display: flex; width: fit-content; margin-top: .75rem; }
+.bdc-home .bdc-blueprint { position: relative; isolation: isolate; overflow: hidden; }
+.bdc-home .bdc-blueprint::after { content: ''; position: absolute; pointer-events: none; left: -5%; bottom: -2.9rem; width: 110%; height: 4rem; border-radius: 50%; border-top: .35rem solid #ffbddc; box-shadow: 0 -.45rem 0 #ffdfed, 0 -.7rem 0 #fff2f8; z-index: -1; }
+.bdc-home .bdc-blueprint h2 { max-width: 15ch; line-height: 1.05; font-size: clamp(1.7rem, 2.3vw, 2rem); }
+.bdc-home .bdc-blueprint h2::after { content: ' \2661'; color: #ed0075; }
+.bdc-home .bdc-blueprint .bdc-free-label + p { margin-top: .25rem; font-size: .82rem; line-height: 1.45; }
+.bdc-home .bdc-blueprint .pd-cta-primary { color: #fff; background: linear-gradient(#df006b, #c60060); font-size: .9rem; letter-spacing: 0; text-transform: none; min-height: 44px; padding: .65rem 1rem; border-radius: .6rem; }
 .bdc-home .bdc-course-steps { border: 1px solid #f3adcf; border-radius: .75rem; padding: .5rem 1rem; }
 .bdc-home .bdc-course-steps .border { border: 0; border-bottom: 1px solid #f3adcf; border-radius: 0; padding: .8rem 0; background: transparent; }
 .bdc-home .bdc-course-steps .border:last-child { border-bottom: 0; }
@@ -140,7 +158,7 @@
 .bdc-home .bdc-apply .space-y-5 > * + * { margin-top: 1rem; }
 @media (min-width: 1024px) {
     .bdc-home .bdc-apply > div { display: block; }
-    .bdc-home .bdc-blueprint > div { grid-template-columns: 1fr 1fr 1fr; }
+    .bdc-home .bdc-blueprint > div { grid-template-columns: 1.05fr 1.2fr 1fr; gap: 1rem; }
     .bdc-home .bdc-intro > div { grid-template-columns: 1.15fr .85fr; }
     .bdc-home .bdc-lifestyle > div { display: grid; grid-template-columns: .7fr 2fr; gap: 2rem; align-items: start; }
     .bdc-home .bdc-lifestyle .mb-12 { margin-bottom: 0; }
@@ -154,8 +172,7 @@
     .bdc-banner .pd-home-hero-media { order: 0; min-height: 0; aspect-ratio: 4/3; }
     .bdc-banner .pd-home-hero-content { padding: 1.5rem 1rem 2.5rem; }
     .bdc-banner .pd-home-hero-actions { display: flex; }
-    .bdc-home .bdc-reviews .pd-review-gallery { grid-template-columns: 1fr; }
-    .bdc-home .bdc-reviews .pd-review-photo { height: auto; }
+    .bdc-home .bdc-reviews .pd-review-photo { width: min(78vw, 20rem); height: 26rem; }
     .bdc-home .bdc-intro .absolute { position: static; margin-top: .75rem; }
     .bdc-home .bdc-intro .mt-10 { margin-top: 1.5rem; }
     .bdc-home .bdc-apply .mb-12 { margin-bottom: 1.5rem; }

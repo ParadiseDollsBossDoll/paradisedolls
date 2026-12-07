@@ -2,6 +2,8 @@
 
 ## Homepage Reference Styling and Scroll Motion (2026-12-07)
 
+- 2026-12-08 visual follow-up: user explicitly restored moving homepage reviews. Each original review image remains intact in a fixed-size card, with a slow seamless carousel, pause/resume control, hover/focus pause and reduced-motion fallback. Blueprint artwork now has CSS feathered edges, a wider center column, compact white-label CTA and wave divider. Public marketing pages use self-hosted Poppins 700/800 headings and Inter 400–700 body text; dashboard/auth fonts are unchanged. These are visual matches, not fonts proven from raster mock-ups (the PDF only embeds Helvetica for its annotations). Desktop and 375px preview plus carousel pause/resume checked in Edge. Preview is currently `http://127.0.0.1:8001/`; restart of stalled port 8000 was blocked by automatic approval. No production changes.
+
 - 2026-12-08 tuning: reveals wait for 15% visibility inside a viewport inset 48px from the bottom (including the initial observer callback). Shorter travel and gentler easing over 800ms desktop / 600ms mobile replace the original timing below. Reduced-motion/focus behavior is retained.
 
 - User requested researched, brand-appropriate scroll motion after the reference redesign. Added native IntersectionObserver/Web Animations reveals scoped to `.bdc-home`: headings rise/fade, cards settle with a capped desktop stagger, images gently scale in, and application introduction fades. Hero and form controls stay static. One-shot effects, 620ms desktop / 420ms mobile, no mobile stagger. Reduced-motion disables reveals, cancels active effects on preference change, and disables homepage smooth scrolling/photo zoom. No animation dependency or saved-content change.

@@ -10,6 +10,8 @@ Homepage reference redesign (2026-12-07): `resources/css/homepage.css`, `resourc
 
 Homepage motion: `resources/js/homepage-motion.js` (initialized from app.js), declarative `data-home-motion` attributes in home.blade.php, scoped reduced-motion styles in homepage.css. Native one-shot reveals only; test with `node --test tests/homepage-motion.test.mjs` (also in CI).
 
+Public typography and review carousel (2026-12-08): `pd-marketing-site` class in the marketing layout scopes self-hosted fonts from `public/fonts/marketing/`. Shared `review-photo-gallery.blade.php` supports scrolling with pause/resume; homepage opts in, Success Stories stays a grid. Original review images remain authoritative; see `ReviewPhotoGalleryTest.php`.
+
 Google migration: `public/robots.txt`, `public/sitemap.xml`, `tests/Feature/GoogleDomainIndexingTest.php` and `docs/google-domain-migration.md`. Sitemap includes only eight approved public canonical pages; Google account operations remain separate/manual.
 
 Doll After Dark: `/doll-after-dark`, `resources/views/marketing/doll-after-dark.blade.php`,
