@@ -225,3 +225,10 @@
 - Replaced old-domain robots/sitemap references, added Doll After Dark, excluded redirect-only /apply, and omitted inaccurate static dates. Public page layout, saved content, application/privacy/auth flows unchanged.
 - Added Google indexing regression tests and manual Search Console/Analytics migration guide. Not deployed; no external account settings changed.
 
+# 2026-12-07 — Homepage reference redesign
+
+- Reworked the public homepage toward Kayla's supplied blush/pink layout, including the selected creator lists, mission cards, Blueprint benefits and centered application. Kept existing application processing and legal consent.
+- Generated a replacement Blueprint laptop/mug/notebook illustration with the built-in image tool; stored at `public/images/brand/boss-doll-blueprint-course.png`. Prompt: pink photorealistic course laptop with white “Boss Doll Blueprint ♡” screen, pink mug/notebook, blurred office and heart light; no people or UI.
+- Local-only preview script backs up saved editor content before applying selected approved text. Production content is not seeded automatically.
+- Validation and review results are recorded in the local homepage review report; not deployed.
+

@@ -1,0 +1,40 @@
+<?php
+
+namespace Tests\Feature;
+
+use App\Models\SiteSetting;
+use App\Support\MarketingContent;
+use Illuminate\Foundation\Testing\RefreshDatabase;
+use Tests\TestCase;
+
+class HomepageRedesignTest extends TestCase
+{
+    use RefreshDatabase;
+
+    public function test_placeholder_title_has_readable_heading_and_original_application(): void
+    {
+        SiteSetting::set(MarketingContent::SETTINGS_KEY, ['home' => ['hero' => ['title' => '.']]]);
+        $this->get('/')->assertOk()->assertSee('Build Your Online Business')
+            ->assertSee('name="terms_accepted"', false)
+            ->assertSee('name="photos[]"', false)
+            ->assertSee('action="'.route('apply.store').'"', false);
+    }
+
+    public function test_saved_copy_is_retained_and_escaped(): void
+    {
+        SiteSetting::set(MarketingContent::SETTINGS_KEY, ['home' => ['hero' => ['title' => 'Custom <title>']]]);
+        $this->get('/')->assertOk()->assertSee('Custom &lt;title&gt;', false);
+    }
+
+    public function test_approved_reference_copy_renders_without_replacing_agreements_or_reviews(): void
+    {
+        $reference = require database_path('content/homepage-reference.php');
+        SiteSetting::set(MarketingContent::SETTINGS_KEY, ['home' => $reference]);
+        $this->get('/')->assertOk()->assertSee('Your Business. Our Expertise.')
+            ->assertSee('One Mission')->assertSee('Fancy Becoming a')->assertSee('Doll?')
+            ->assertSee('Step-by-Step Guides')->assertSee('Build Your Confidence')
+            ->assertSee('name="age_confirmed"', false)
+            ->assertSee('name="terms_accepted"', false)
+            ->assertSee('Boss Doll Creators application agreement');
+    }
+}

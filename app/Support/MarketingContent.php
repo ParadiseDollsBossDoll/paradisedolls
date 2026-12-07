@@ -11,6 +11,7 @@ class MarketingContent
 
     public static function pages(): array
     {
+        $homepageReference = require __DIR__.'/../../database/content/homepage-reference.php';
         return [
             'blank_page_1' => self::blankPage(1),
             'blank_page_2' => self::blankPage(2),
@@ -30,8 +31,8 @@ class MarketingContent
                     ['key' => 'hero.secondary_label', 'label' => 'Secondary button label', 'type' => 'text', 'default' => 'Boss Doll MultiStream'],
                     ['key' => 'hero.secondary_url', 'label' => 'Secondary button link', 'type' => 'url', 'default' => '/multistreaming'],
 
-                    ['key' => 'intro.eyebrow', 'label' => 'Intro eyebrow', 'type' => 'text', 'default' => 'Beginner Friendly'],
-                    ['key' => 'intro.title', 'label' => 'Intro title', 'type' => 'text', 'default' => 'Luxury support without the intimidating agency feeling'],
+                    ['key' => 'intro.eyebrow', 'label' => 'Intro eyebrow', 'type' => 'text', 'default' => 'Your Creator Journey'],
+                    ['key' => 'intro.title', 'label' => 'Intro title', 'type' => 'text', 'default' => 'For New & Experienced Creators'],
                     ['key' => 'intro.body', 'label' => 'Intro body', 'type' => 'textarea', 'default' => 'Boss Doll Creators is built for women from real backgrounds, not only influencers with huge followings. You bring ambition and consistency. The team brings systems, guidance, onboarding, account preparation, safety standards, and a clear learning path.'],
                     ['key' => 'intro.image', 'label' => 'Intro image', 'type' => 'image', 'default' => 'images/17.jpeg'],
                     ['key' => 'intro.agency_title', 'label' => 'Agency card title', 'type' => 'text', 'default' => 'The agency handles'],
@@ -42,7 +43,8 @@ class MarketingContent
                     ['key' => 'intro.badge_text', 'label' => 'Intro image badge text', 'type' => 'text', 'default' => 'from application to going live'],
 
                     ['key' => 'lifestyle.eyebrow', 'label' => 'Lifestyle eyebrow', 'type' => 'text', 'default' => 'Freedom & Lifestyle'],
-                    ['key' => 'lifestyle.title', 'label' => 'Lifestyle title', 'type' => 'text', 'default' => 'Work remotely, build income, and create a life that feels bigger'],
+                    ['key' => 'lifestyle.title', 'label' => 'Lifestyle title', 'type' => 'text', 'default' => 'From Your Own Space to Your Next Adventure'],
+                    ['key' => 'lifestyle.body', 'label' => 'Mission introduction', 'type' => 'textarea', 'default' => $homepageReference['lifestyle']['body']],
                     ['key' => 'lifestyle.cards', 'label' => 'Lifestyle cards', 'type' => 'cards', 'card_fields' => ['image' => 'image', 'title' => 'text', 'body' => 'textarea'], 'default' => [
                         ['image' => 'images/18.jpeg', 'title' => 'Paradise living', 'body' => 'Tropical locations, villas, cafes, beach clubs, and flexible schedules that make remote income feel tangible.'],
                         ['image' => 'images/16.jpeg', 'title' => 'Professional systems', 'body' => 'Walkthroughs, strategy, equipment guidance, and platform education designed to make the work practical.'],
@@ -61,8 +63,8 @@ class MarketingContent
                         ['title' => 'Opportunity became the mission', 'body' => 'Boss Doll Creators exists to help women step into income, travel, flexibility, and the most successful version of themselves.'],
                     ]],
 
-                    ['key' => 'system.eyebrow', 'label' => 'System eyebrow', 'type' => 'text', 'default' => 'The Core System'],
-                    ['key' => 'system.title', 'label' => 'System title', 'type' => 'text', 'default' => 'One stream. Multiple platforms. More visibility.'],
+                    ['key' => 'system.eyebrow', 'label' => 'System eyebrow', 'type' => 'text', 'default' => 'How We Help You Multi-Stream'],
+                    ['key' => 'system.title', 'label' => 'System title', 'type' => 'text', 'default' => "You're Going LIVE. Let's Make the Most of It."],
                     ['key' => 'system.body', 'label' => 'System body', 'type' => 'textarea', 'default' => 'Boss Doll Creators positions multistreaming as the main advantage: simultaneous visibility across platforms, diversified income, stronger traffic, and a smarter system for turning one live session into multiple opportunities.'],
                     ['key' => 'system.cards', 'label' => 'System cards', 'type' => 'cards', 'card_fields' => ['title' => 'text', 'body' => 'textarea'], 'default' => [
                         ['title' => 'Traffic', 'body' => 'Reach audiences across multiple platforms without multiplying your workload.'],
@@ -70,23 +72,27 @@ class MarketingContent
                         ['title' => 'Confidence', 'body' => 'Use walkthroughs to navigate controls, messages, platform tools, and live-stream flow.'],
                     ]],
 
-                    ['key' => 'blueprint.eyebrow', 'label' => 'Blueprint eyebrow', 'type' => 'text', 'default' => 'Private LMS'],
+                    ['key' => 'blueprint.eyebrow', 'label' => 'Blueprint eyebrow', 'type' => 'text', 'default' => 'Your Creator Training Area'],
                     ['key' => 'blueprint.title', 'label' => 'Blueprint title', 'type' => 'text', 'default' => 'Boss Doll Blueprint'],
+                    ['key' => 'blueprint.benefits', 'label' => 'Blueprint benefit cards', 'type' => 'cards', 'card_fields' => ['title' => 'text', 'body' => 'textarea'], 'default' => $homepageReference['blueprint']['benefits']],
                     ['key' => 'blueprint.body', 'label' => 'Blueprint body', 'type' => 'textarea', 'default' => 'The members area is designed as a luxury feminine streaming operating system, not a generic course library. The core is the walkthrough system: platform navigation, monetisation tools, stream controls, customer interaction, rankings, earnings systems, and customer retention.'],
                     ['key' => 'blueprint.formats', 'label' => 'Blueprint formats', 'type' => 'list', 'default' => ['PDF guides with screenshots', 'Canva-style presentations', 'Screen-recorded walkthroughs']],
                     ['key' => 'blueprint.order_title', 'label' => 'Blueprint order title', 'type' => 'text', 'default' => 'Academy order'],
                     ['key' => 'blueprint.order_items', 'label' => 'Blueprint order items', 'type' => 'list', 'default' => ['Introduction to Kayla & Boss Doll Creators', 'Safety & professionalism', 'Stream preparation', 'Equipment & setup guidance', 'Platform walkthrough systems', 'Customer psychology and conversion strategy', 'Passive income, content, and messaging income']],
 
-                    ['key' => 'grounded.eyebrow', 'label' => 'Grounded section eyebrow', 'type' => 'text', 'default' => 'Community, Safety, Professionalism'],
-                    ['key' => 'grounded.title', 'label' => 'Grounded section title', 'type' => 'text', 'default' => 'Glamorous, but grounded'],
+                    ['key' => 'grounded.eyebrow', 'label' => 'Grounded section eyebrow', 'type' => 'text', 'default' => 'The Things That Matter Here'],
+                    ['key' => 'grounded.title', 'label' => 'Grounded section title', 'type' => 'text', 'default' => 'Feel Supported. Be Yourself.'],
                     ['key' => 'grounded.cards', 'label' => 'Grounded cards', 'type' => 'cards', 'card_fields' => ['title' => 'text', 'body' => 'textarea'], 'default' => [
-                        ['title' => 'Safety guidance', 'body' => 'Clear standards around age, verification, privacy, and professional conduct.'],
-                        ['title' => 'Structured support', 'body' => 'Onboarding, checklists, mentorship, and admin review before training begins.'],
-                        ['title' => 'All-girl energy', 'body' => 'A motivating community that feels aspirational, feminine, and achievable.'],
+                        ['title' => 'Your Boundaries Come First', 'body' => "You decide what you're comfortable creating, and we support your choices."],
+                        ['title' => 'Ask Us, Honestly', 'body' => "Have a question, worry or idea? We're here for real, honest conversations."],
+                        ['title' => 'Room for Your Kind of Doll', 'body' => 'Different looks, personalities and backgrounds belong here. Be yourself and feel at home.'],
+                        ['title' => 'No Question Is a Silly Question', 'body' => "Whether it's a small detail or something you're unsure about, just ask. We're here to help."],
+                        ['title' => 'Honest Advice from the Start', 'body' => 'Get clear, practical guidance on setup, earnings and what to expect.'],
+                        ['title' => 'Refer a Friend', 'body' => 'Know someone who would like to join? Share your referral link and introduce them to the team.'],
                     ]],
 
                     ['key' => 'testimonials.eyebrow', 'label' => 'Success stories eyebrow', 'type' => 'text', 'default' => 'Success Stories'],
-                    ['key' => 'testimonials.title', 'label' => 'Testimonials title', 'type' => 'text', 'default' => 'Community wins make the opportunity feel real'],
+                    ['key' => 'testimonials.title', 'label' => 'Testimonials title', 'type' => 'text', 'default' => 'Their Experiences, in Their Own Words.'],
                     ['key' => 'testimonials.link_label', 'label' => 'Testimonials link label', 'type' => 'text', 'default' => 'View stories'],
 
                     ['key' => 'apply.eyebrow', 'label' => 'Application section eyebrow', 'type' => 'text', 'default' => 'Application'],

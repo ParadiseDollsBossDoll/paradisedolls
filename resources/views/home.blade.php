@@ -1,5 +1,5 @@
 <x-layouts.marketing
-    :transparentNav="true"
+    :transparentNav="false"
     :title="__('Boss Doll Creators Webcam Model Agency & Online Model Jobs')"
     :description="__('Boss Doll Creators is a luxury webcam model agency for women seeking online model jobs, webcam jobs, remote training, multistreaming support, and private onboarding.')"
     :keywords="['Boss Doll Creators', 'webcam jobs', 'webcam agency', 'model agency', 'online model jobs', 'webcam model agency']"
@@ -12,21 +12,20 @@
         $lifestyleCards = marketing_items('home.lifestyle.cards');
         $founderCards = marketing_items('home.founder.cards');
         $systemCards = marketing_items('home.system.cards');
-        $blueprintFormats = marketing_items('home.blueprint.formats');
-        $blueprintOrder = marketing_items('home.blueprint.order_items');
         $groundedCards = marketing_items('home.grounded.cards');
         $countryCallingCodes = config('country_calling_codes', []);
         $phoneCountries = \App\Support\CountryCallingCodes::phoneOptions($countryCallingCodes);
         $selectedPhoneCountry = \App\Support\CountryCallingCodes::normalizeSelection(old('phone_country', 'GB'), $phoneCountries);
     @endphp
 
-    <section class="pd-marketing-image-hero pd-home-hero overflow-hidden">
+    <div class="bdc-home">
+    <section class="bdc-banner">
         <div @class(['pd-home-hero-media', 'pd-home-hero-media-three' => $hasThreeModelMobileImage])>
             <picture>
                 @if ($hasThreeModelMobileImage)
-                    <source media="(max-width: 767px)" srcset="{{ asset('images/home/boss-doll-lounge-mobile-three.png') }}">
+                    <source media="(max-width: 767px)" srcset="{{ $workspaceImg }}">
                 @endif
-                <img src="{{ $heroImg }}" alt="" class="pd-home-hero-image" aria-hidden="true">
+                <img src="{{ $hasThreeModelMobileImage ? $workspaceImg : $heroImg }}" alt="" class="pd-home-hero-image" aria-hidden="true">
             </picture>
             <div class="pd-home-hero-overlay" aria-hidden="true"></div>
         </div>
@@ -36,25 +35,34 @@
                 @php
                     $heroTitle = trim((string) marketing_content('home.hero.title'));
                 @endphp
-                @if ($heroTitle !== '' && $heroTitle !== '.')
-                    <h1 class="pd-marketing-image-hero-title max-w-[15ch] text-balance font-display text-[clamp(2.8rem,5.2vw,4.8rem)] leading-[1.02] text-[#FFF8F6]">
+                @if ($heroTitle !== '' && $heroTitle !== '.' && $heroTitle !== 'Welcome to Boss Doll Creators')
+                    <h1 class="bdc-banner-title">
                         {{ $heroTitle }}
                     </h1>
+                @else
+                    <h1 class="bdc-banner-title">{{ __('Build Your Online Business') }}<br><span>{{ __('with Boss Doll Creators') }} ♡</span></h1>
                 @endif
-                <p class="pd-marketing-image-hero-body mt-7 max-w-2xl text-[1.05rem] leading-relaxed text-[#FFF8F6]/90">
+                <p class="bdc-banner-body">
                     @foreach ($heroParagraphs as $paragraph)
                         {{ $paragraph }}@if (! $loop->last)<br><br>@endif
                     @endforeach
                 </p>
                 <div class="pd-home-hero-actions mt-10 flex flex-wrap gap-3">
                     <a href="{{ marketing_link('home.hero.primary_url', '#apply') }}" class="pd-cta-primary px-9 py-3.5">{{ marketing_content('home.hero.primary_label') }}</a>
-                    <a href="{{ marketing_link('home.hero.secondary_url', route('multistreaming')) }}" class="rounded-md border border-white/40 px-9 py-3.5 text-[0.72rem] uppercase tracking-[0.16em] text-white transition-colors hover:border-white hover:bg-white hover:text-boss-dark">{{ marketing_content('home.hero.secondary_label') }}</a>
+                    <a href="#bdc-intro" class="bdc-secondary">{{ __('Explore Boss Doll Creators') }}</a>
                 </div>
             </div>
         </div>
     </section>
 
-    <section class="bg-white py-24">
+    <div class="bdc-support-strip" aria-label="{{ __('Creator support') }}">
+        <span>{{ __('Creator Mentorship') }}</span>
+        <span>{{ __('Creator Training') }}</span>
+        <span>{{ __('Multi-Streaming') }}</span>
+        <span>{{ __('Community Support') }}</span>
+    </div>
+
+    <section id="bdc-intro" class="bdc-intro bg-white py-24">
         <div class="mx-auto grid max-w-7xl grid-cols-1 gap-14 px-4 sm:px-6 lg:grid-cols-[1.05fr_0.95fr] lg:px-8">
             <div>
                 <p class="mb-4 text-[0.7rem] uppercase tracking-[0.3em] text-boss-rose">{{ marketing_content('home.intro.eyebrow') }}</p>
@@ -81,6 +89,7 @@
                         </ul>
                     </div>
                 </div>
+                <p class="bdc-intro-note">{{ __('No previous experience or existing following required.') }}</p>
             </div>
 
             <div class="relative">
@@ -88,18 +97,18 @@
                     <img src="{{ $workspaceImg }}" alt="" class="h-full w-full object-cover">
                 </div>
                 <div class="absolute -bottom-7 -left-4 bg-boss-pink px-7 py-5 shadow-luxe sm:-left-7">
-                    <p class="font-display text-[1.8rem] leading-none text-boss-dark">{{ marketing_content('home.intro.badge_title') }}</p>
-                    <p class="mt-1 text-[0.62rem] uppercase tracking-[0.16em] text-boss-dark/55">{{ marketing_content('home.intro.badge_text') }}</p>
+                    <p class="font-display leading-none text-boss-dark">{{ marketing_content('home.intro.badge_title') }}</p>
                 </div>
             </div>
         </div>
     </section>
 
-    <section class="bg-boss-cream py-24">
+    <section class="bdc-lifestyle bg-boss-cream py-24">
         <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
             <div class="mb-12 max-w-3xl">
                 <p class="mb-4 text-[0.7rem] uppercase tracking-[0.3em] text-boss-rose">{{ marketing_content('home.lifestyle.eyebrow') }}</p>
                 <h2 class="font-display text-[clamp(2rem,4vw,3rem)] leading-tight text-boss-dark">{{ marketing_content('home.lifestyle.title') }}</h2>
+                <p class="bdc-mission-body">{{ marketing_content('home.lifestyle.body') }}</p>
             </div>
 
             <div class="grid gap-5 lg:grid-cols-3">
@@ -118,7 +127,7 @@
         </div>
     </section>
 
-    <section class="bg-boss-dark py-24 text-boss-ivory">
+    <section class="bdc-founder bg-boss-dark py-24 text-boss-ivory">
         <div class="mx-auto grid max-w-7xl grid-cols-1 gap-14 px-4 sm:px-6 lg:grid-cols-[0.9fr_1.1fr] lg:px-8">
             <div class="border border-white/[0.07] bg-white/[0.035] p-7">
                 <p class="mb-4 text-[0.7rem] uppercase tracking-[0.3em] text-boss-gold">{{ marketing_content('home.founder.eyebrow') }}</p>
@@ -140,7 +149,7 @@
         </div>
     </section>
 
-    <section class="bg-white py-24">
+    <section class="bdc-system bg-white py-24">
         <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
             <div class="mb-12 grid gap-8 lg:grid-cols-[0.8fr_1.2fr] lg:items-end">
                 <div>
@@ -161,31 +170,31 @@
                     </div>
                 @endforeach
             </div>
+            <p class="bdc-package-note">{{ __('Chatter support is available with selected management packages.') }}</p>
         </div>
     </section>
 
-    <section class="bg-boss-muted py-24">
+    <section id="academy" class="bdc-blueprint bg-boss-muted py-24">
         <div class="mx-auto grid max-w-7xl grid-cols-1 gap-12 px-4 sm:px-6 lg:grid-cols-[1fr_1fr] lg:px-8">
             <div>
                 <p class="mb-4 text-[0.7rem] uppercase tracking-[0.3em] text-boss-rose">{{ marketing_content('home.blueprint.eyebrow') }}</p>
                 <h2 class="font-display text-[clamp(2rem,4vw,3rem)] leading-tight text-boss-dark">{{ marketing_content('home.blueprint.title') }}</h2>
+                <span class="bdc-free-label">{{ __('Free Online Course for Creators') }}</span>
                 <p class="mt-6 text-[0.95rem] leading-relaxed text-boss-dark/62">
                     {{ marketing_content('home.blueprint.body') }}
                 </p>
-                <div class="mt-8 grid gap-3 sm:grid-cols-3">
-                    @foreach ($blueprintFormats as $format)
-                        <div class="border border-boss-pink/70 bg-white p-4 text-[0.78rem] leading-relaxed text-boss-dark/62">{{ $format }}</div>
-                    @endforeach
-                </div>
+                <a class="pd-cta-primary px-6 py-3" href="{{ route('login') }}">{{ __('Start the Free Course') }} &rarr;</a>
             </div>
 
-            <div class="bg-boss-dark p-6 text-boss-ivory shadow-luxe">
-                <p class="mb-5 text-[0.66rem] uppercase tracking-[0.2em] text-boss-gold">{{ marketing_content('home.blueprint.order_title') }}</p>
+            <div class="bdc-course-panel">
+                <img src="{{ asset('images/brand/boss-doll-blueprint-course.png') }}" alt="{{ __('Boss Doll Blueprint course on a laptop beside a pink mug and notebook') }}" width="1536" height="1024" loading="lazy" decoding="async" class="bdc-course-artwork">
+            </div>
+            <div class="bdc-course-steps">
                 <div class="space-y-3">
-                    @foreach ($blueprintOrder as $step)
-                        <div class="flex gap-4 border border-white/[0.07] bg-white/[0.035] p-4">
-                            <span class="font-display text-boss-gold">{{ str_pad((string) $loop->iteration, 2, '0', STR_PAD_LEFT) }}</span>
-                            <p class="text-[0.86rem] text-boss-ivory/60">{{ $step }}</p>
+                    @foreach (marketing_items('home.blueprint.benefits') as $step)
+                        <div class="flex gap-4 border p-4">
+                            <span class="bdc-check" aria-hidden="true">&check;</span>
+                            <div><h3>{{ $step['title'] ?? '' }}</h3><p>{{ $step['body'] ?? '' }}</p></div>
                         </div>
                     @endforeach
                 </div>
@@ -193,7 +202,7 @@
         </div>
     </section>
 
-    <section class="bg-boss-pink py-20">
+    <section class="bdc-values bg-boss-pink py-20">
         <div class="mx-auto max-w-5xl px-4 text-center">
             <p class="mb-4 text-[0.7rem] uppercase tracking-[0.3em] text-boss-gold">{{ marketing_content('home.grounded.eyebrow') }}</p>
             <h2 class="font-display text-[clamp(2rem,4vw,3rem)] leading-tight text-boss-dark">{{ marketing_content('home.grounded.title') }}</h2>
@@ -209,7 +218,7 @@
     </section>
 
     @if (collect(marketing_items('success_stories.review_photos'))->contains(fn ($photo) => !empty($photo['image'])))
-    <section class="bg-[#f3f3f5] py-24">
+    <section class="bdc-reviews bg-[#f3f3f5] py-24">
         <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
             <div class="mb-12 flex flex-col justify-between gap-5 md:flex-row md:items-end">
                 <div class="max-w-3xl">
@@ -219,19 +228,20 @@
                 <a href="{{ route('success-stories') }}" class="text-[0.72rem] uppercase tracking-[0.16em] text-boss-rose hover:text-boss-dark">{{ marketing_content('home.testimonials.link_label') }} -></a>
             </div>
 
-            <x-review-photo-gallery :scrolling="true" />
+            <x-review-photo-gallery />
         </div>
     </section>
     @endif
 
-    <section id="apply" class="scroll-mt-24 bg-white py-24">
+    <section id="apply" class="bdc-apply scroll-mt-24 bg-white py-24">
         <div class="mx-auto max-w-2xl px-4">
-            <div class="mb-12 text-center">
+            <div class="bdc-apply-introduction mb-12 text-center">
                 <p class="mb-4 text-[0.7rem] uppercase tracking-[0.3em] text-boss-rose">{{ marketing_content('home.apply.eyebrow') }}</p>
-                <h2 class="font-display text-[clamp(1.9rem,4vw,2.75rem)] text-boss-dark">{{ marketing_content('home.apply.title') }}</h2>
+                <h2 class="font-display text-[clamp(1.9rem,4vw,2.75rem)] text-boss-dark">@if (marketing_content('home.apply.title') === 'Fancy Becoming a Doll?'){{ __('Fancy Becoming a') }} <span class="bdc-doll-word">{{ __('Doll?') }} ♡</span>@else{{ marketing_content('home.apply.title') }}@endif</h2>
                 <p class="mx-auto mt-4 max-w-xl text-[0.9rem] leading-relaxed text-boss-dark/56">{{ marketing_content('home.apply.body') }}</p>
             </div>
 
+            <div class="bdc-apply-content">
             @if (session('application_sent'))
                 <div class="py-14 text-center">
                     {{-- Gold tick icon with glow --}}
@@ -481,6 +491,8 @@
                     });
                 </script>
             @endif
+            </div>
         </div>
     </section>
+    </div>
 </x-layouts.marketing>

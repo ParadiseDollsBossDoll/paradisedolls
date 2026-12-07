@@ -35,7 +35,8 @@ class MarketingWithdrawalTest extends TestCase
             foreach (self::WITHDRAWN as $slug) {
                 $response->assertDontSee('href="'.url('/'.$slug).'"', false);
             }
-            $response->assertDontSeeText('Webcam Jobs')->assertDontSeeText('Guides');
+            $response->assertDontSeeText('Webcam Jobs');
+            $this->assertDoesNotMatchRegularExpression('/<a\b[^>]*>\s*Guides\s*<\/a>/i', $response->getContent());
         }
     }
 

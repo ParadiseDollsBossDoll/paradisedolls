@@ -1,5 +1,23 @@
 # Current State
 
+## Homepage Reference Styling In Progress (2026-12-07)
+
+- Follow-up: fixed header/hero overlap and dark-hero text inheritance, added fallback heading for placeholder title, tightened cards, added branded HTML Blueprint panel and login CTA, static original review gallery, and desktop side-by-side application introduction/form. Original content and application processing retained. Edge desktop and 440px responsive hero inspected; five feature tests passed (142 assertions), frontend build passed. Full design fidelity, original Blueprint artwork, approved shorter copy, full mobile/form interaction checks and review/scanner/CI gates remain outstanding. Not deployed.
+
+- Local homepage now has section-scoped blush styling, pink card outlines, dark plum founder section, wider application form and split desktop hero. Existing saved copy, form fields and review gallery are retained. New `resources/css/homepage.css` is imported through app.css.
+- Frontend build passed with font-runtime and chunk-size warnings. Visual browser review blocked by unavailable computer-use browser host. Full match to Kayla's reference, scanner/review gates and CI remain outstanding; not deployed or complete.
+
+## Kayla's Academy and Ecosystem Brief (2026-12-05)
+
+- Latest clarification (2026-12-06): separate academy site is only a marketing landing page linking back to Boss Doll Creators for registration; no separate accounts, dashboard, payments or course hosting. Repurpose Doll After Dark within Boss Doll Creators; independent applications, course access, forum, shop and recurring payments live in that platform under one account/dashboard. Client requests revised quote and estimated completion times; not yet agreed. Priority remains personal-site completion under existing ₱30,000 agreement and Boss Doll Creators homepage redesign under monthly maintenance.
+- User proposes ₱6,400 for the academy landing page and includes the existing course-area name/branding/layout update in maintenance. Canva/video editing and voiceovers are separately quoted per course; no amount or client acceptance confirmed.
+
+- Planning only; no implementation or deployment authorized by this note. Full brief and open decisions: `docs/ai/06-academy-ecosystem-brief.md`.
+- Kayla confirmed all courses remain in the existing Boss Doll Creators internal course area. A separate course-focused academy website will introduce the new academy and guide signups. Independent creators get the foot/Findom course free after onboarding and an active account with the recommended platform using her referral; agency creators can access the other courses too.
+- The referral platform is LoyalFans. Kayla wants applicants' full name and LoyalFans username for matching and says she receives an email after ID upload and full onboarding. Confirm the exact evidence of active status and the staff unlock procedure. She supplied two academy design references in the ecosystem brief.
+- Kayla supplied an approved desktop/mobile personal-site homepage brief. PDF reference pages 1–3 and the separate local WordPress root theme were inspected: four World and three Era cards exist, but the Meet Kayla homepage section is absent and other styling needs alignment. Active/live theme and runtime behavior remain unverified; see ecosystem brief.
+- Requested separately: homepage redesign, Boss Doll shop, academy add-on payments, private Skool-style forum on Boss Doll Creators, Canva course video/voiceovers, and completion of Kayla's personal site. Priorities, referral verification, access rules, payment-provider approval, and timelines remain open.
+
 ## Application Agreement PDFs (2026-12-02)
 
 - Accepted model applications have an admin-only downloadable PDF agreement containing the full accepted terms, accepted date, agreement version, applicant email, and legal name when onboarding has captured one. The original application name remains the fallback for applicants without a legal name.
@@ -90,6 +108,8 @@ Last updated: 2026-10-18
 - Production remains unchanged until an explicitly authorized deployment. Pushing `main` triggers production deployment; use the review branch.
 
 ## Recent Work In Progress
+
+- 2026-12-07: Homepage reference redesign implemented locally: blush split hero, outlined creator lists, One Mission photo cards, Blueprint artwork/checklist, and centered application with pink fields and wave footer. Local saved copy updated only for the four user-selected sections; original reviews, photos, legal agreements and form action remain. Original settings backup: `storage/app/homepage-before-reference-20261207-101448.json`. `scripts/preview-homepage-reference.php` is an explicit local-only helper, never a deployment step. Separately quoted shop/forum/payments/referral features are excluded. Desktop and 440px mobile form inspected in native Edge; tests/build passed before final polish. No deployment.
 
 - Two empty editable pages are available in Site Editor as Blank Page 1 and Blank Page 2. Both default to draft; public URLs return 404 until published, and admin previews are private/noindex. Page uploads use protected storage, with access withdrawn when unpublished. No public navigation/sitemap links are added. This feature is separate from domain cutover and preserves existing homepage content.
 
