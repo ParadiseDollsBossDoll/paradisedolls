@@ -1,5 +1,9 @@
 # Change Log
 
+## 2026-12-08 - Softer, Later Homepage Motion
+
+- Delay reveals until 15% of the target enters a viewport inset by 48px at the bottom; enforce visibility on the initial observer notification too. Reduce travel/scale and use a slower-starting ease over 800ms desktop / 600ms mobile. Added a regression for barely visible content triggering too early.
+
 ## 2026-12-07 - Homepage Scroll Reveals
 
 - Added homepage-only rise/fade, staggered card-settle and image reveals through native browser APIs. Preserve layout, saved content, original reviews, hero loading and application behavior.

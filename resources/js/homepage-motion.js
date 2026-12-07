@@ -8,19 +8,20 @@ export function initHomepageMotion(root, view = globalThis.window) {
     const mobile = view.matchMedia('(max-width: 767px)').matches;
     const pending = new Set(root.querySelectorAll('[data-home-motion]'));
     const active = new Map();
+    const revealThreshold = 0.15;
     let stopped = false;
 
     const observer = new view.IntersectionObserver((entries) => {
-        for (const { target, isIntersecting } of entries) {
-            if (stopped || !isIntersecting || !pending.has(target)) continue;
+        for (const { target, isIntersecting, intersectionRatio } of entries) {
+            if (stopped || !isIntersecting || intersectionRatio < revealThreshold || !pending.has(target)) continue;
             pending.delete(target);
             observer.unobserve(target);
             if (!target.animate || target.contains(root.ownerDocument.activeElement)) continue;
 
             const effect = target.dataset.homeMotion;
-            let transform = `translateY(${mobile ? 12 : 20}px)`;
-            if (effect === 'stack') transform += ' scale(.98)';
-            if (effect === 'image') transform = 'translateY(12px) scale(.985)';
+            let transform = `translateY(${mobile ? 8 : 14}px)`;
+            if (effect === 'stack') transform += ' scale(.99)';
+            if (effect === 'image') transform = 'translateY(8px) scale(.99)';
             if (effect === 'fade') transform = 'none';
             const order = Math.min(4, Math.max(0, Number.parseInt(target.dataset.homeOrder, 10) || 0));
 
@@ -29,9 +30,9 @@ export function initHomepageMotion(root, view = globalThis.window) {
                     { opacity: 0, transform },
                     { opacity: 1, transform: 'none' },
                 ], {
-                    duration: mobile ? 420 : 620,
+                    duration: mobile ? 600 : 800,
                     delay: mobile ? 0 : order * 70,
-                    easing: 'cubic-bezier(.22, 1, .36, 1)',
+                    easing: 'cubic-bezier(.25, .1, .25, 1)',
                     fill: 'backwards',
                 });
                 active.set(target, animation);
@@ -43,7 +44,7 @@ export function initHomepageMotion(root, view = globalThis.window) {
             }
         }
         if (!pending.size) observer.disconnect();
-    }, { threshold: 0.08 });
+    }, { threshold: revealThreshold, rootMargin: '0px 0px -48px 0px' });
 
     const revealFocused = ({ target }) => {
         for (const [element, animation] of active) {

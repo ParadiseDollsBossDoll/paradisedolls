@@ -2,6 +2,8 @@
 
 ## Homepage Reference Styling and Scroll Motion (2026-12-07)
 
+- 2026-12-08 tuning: reveals wait for 15% visibility inside a viewport inset 48px from the bottom (including the initial observer callback). Shorter travel and gentler easing over 800ms desktop / 600ms mobile replace the original timing below. Reduced-motion/focus behavior is retained.
+
 - User requested researched, brand-appropriate scroll motion after the reference redesign. Added native IntersectionObserver/Web Animations reveals scoped to `.bdc-home`: headings rise/fade, cards settle with a capped desktop stagger, images gently scale in, and application introduction fades. Hero and form controls stay static. One-shot effects, 620ms desktop / 420ms mobile, no mobile stagger. Reduced-motion disables reveals, cancels active effects on preference change, and disables homepage smooth scrolling/photo zoom. No animation dependency or saved-content change.
 - Native Edge Animations inspector captured 620ms desktop and 420ms at 375px; reduced-motion emulation showed readable new cards without captured reveals. Portrait form and landscape layout checked. Automated behavior tests cover once-only animation, unsupported APIs, preference changes, focus and failure cleanup. See `resources/js/homepage-motion.js` and `tests/homepage-motion.test.mjs`. Not deployed.
 

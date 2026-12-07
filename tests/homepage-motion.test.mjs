@@ -26,7 +26,11 @@ function fixture({ reduced = false, mobile = false } = {}) {
         matchMedia: (query) => query.includes('reduced-motion') ? media : { matches: mobile },
         IntersectionObserver: class {
             observed = new Set();
-            constructor(callback) { this.callback = callback; observer = this; }
+            constructor(callback, options) {
+                this.callback = (entries) => callback(entries.map((entry) => ({ intersectionRatio: 1, ...entry })));
+                this.options = options;
+                observer = this;
+            }
             observe(target) { this.observed.add(target); }
             unobserve(target) { this.observed.delete(target); }
             disconnect() { this.observed.clear(); }
@@ -59,6 +63,19 @@ test('reduced motion or unavailable APIs leave content untouched', () => {
     initHomepageMotion(f.root, {});
     initHomepageMotion(null, f.view);
     assert.ok(f.targets.every((target) => target.calls.length === 0));
+});
+
+test('a barely visible card waits until enough of it has entered the inset viewport', () => {
+    const f = fixture();
+    initHomepageMotion(f.root, f.view);
+    const observer = f.observer();
+    const target = f.targets[0];
+    observer.callback([{ target, isIntersecting: true, intersectionRatio: 0.01 }]);
+    assert.equal(target.calls.length, 0);
+    assert.ok(observer.observed.has(target));
+    observer.callback([{ target, isIntersecting: true, intersectionRatio: 0.25 }]);
+    assert.equal(target.calls.length, 1);
+    assert.match(observer.options.rootMargin, /-\d+px/);
 });
 
 test('switching to reduced motion cancels active effects and stops future reveals', () => {
