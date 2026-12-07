@@ -1,5 +1,11 @@
 # Decisions Log
 
+## 2026-12-07 - Homepage Scroll Motion
+
+- Keep the supplied layout and native scrolling. Use short once-only rise/fade and card-settle effects, capped stagger on desktop and no delay on mobile. Keep the hero, form inputs and legal controls static. No pinning, parallax, continuous loops, or new animation package.
+- Use IntersectionObserver and Element.animate with backwards fill: markup remains visible without JavaScript and no finished effect retains a transform. Cancel animation on keyboard focus and reduced-motion changes. Disable the shared gallery scroll effect on this homepage to avoid competing animation systems.
+- Research: [MDN IntersectionObserver](https://developer.mozilla.org/en-US/docs/Web/API/Intersection_Observer_API), [MDN Element.animate](https://developer.mozilla.org/en-US/docs/Web/API/Element/animate), [web.dev animation performance](https://web.dev/articles/animations-guide), [W3C animation from interactions](https://www.w3.org/WAI/WCAG21/Understanding/animation-from-interactions). UI/UX Pro Max search confirmed reduced-motion support and avoiding forced parallax. Existing browser APIs suffice; no skill or package installation needed.
+
 ## 2026-10-20 - CI Does Not Publish
 
 - Run tests and builds on GitHub without VPS credentials or production database access. Keep deployment explicitly manual and separate from CI success.

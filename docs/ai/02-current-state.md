@@ -1,6 +1,9 @@
 # Current State
 
-## Homepage Reference Styling In Progress (2026-12-07)
+## Homepage Reference Styling and Scroll Motion (2026-12-07)
+
+- User requested researched, brand-appropriate scroll motion after the reference redesign. Added native IntersectionObserver/Web Animations reveals scoped to `.bdc-home`: headings rise/fade, cards settle with a capped desktop stagger, images gently scale in, and application introduction fades. Hero and form controls stay static. One-shot effects, 620ms desktop / 420ms mobile, no mobile stagger. Reduced-motion disables reveals, cancels active effects on preference change, and disables homepage smooth scrolling/photo zoom. No animation dependency or saved-content change.
+- Native Edge Animations inspector captured 620ms desktop and 420ms at 375px; reduced-motion emulation showed readable new cards without captured reveals. Portrait form and landscape layout checked. Automated behavior tests cover once-only animation, unsupported APIs, preference changes, focus and failure cleanup. See `resources/js/homepage-motion.js` and `tests/homepage-motion.test.mjs`. Not deployed.
 
 - Follow-up: fixed header/hero overlap and dark-hero text inheritance, added fallback heading for placeholder title, tightened cards, added branded HTML Blueprint panel and login CTA, static original review gallery, and desktop side-by-side application introduction/form. Original content and application processing retained. Edge desktop and 440px responsive hero inspected; five feature tests passed (142 assertions), frontend build passed. Full design fidelity, original Blueprint artwork, approved shorter copy, full mobile/form interaction checks and review/scanner/CI gates remain outstanding. Not deployed.
 

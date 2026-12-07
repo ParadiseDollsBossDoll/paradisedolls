@@ -1,5 +1,10 @@
 # Change Log
 
+## 2026-12-07 - Homepage Scroll Reveals
+
+- Added homepage-only rise/fade, staggered card-settle and image reveals through native browser APIs. Preserve layout, saved content, original reviews, hero loading and application behavior.
+- Added reduced-motion/focus cancellation, mobile timing, visible no-JS fallback, and CI behavioral tests. Edge's Animations panel captured 620ms desktop and 420ms mobile effects; reduced-motion emulation showed no reveals. No deployment.
+
 ## 2026-12-02 - Downloadable Application Agreements
 
 - Added admin-only downloadable PDFs for accepted model applications, including the full agreement, accepted timestamp, readable agreement date, applicant email, electronic acceptance statement, and legal onboarding name when available.

@@ -8,6 +8,8 @@ Use this file as the first stop before changing a feature. Read the matching ent
 
 Homepage reference redesign (2026-12-07): `resources/css/homepage.css`, `resources/views/home.blade.php`, `database/content/homepage-reference.php`; local content preview helper `scripts/preview-homepage-reference.php`. Coverage: `tests/Feature/HomepageRedesignTest.php`. Existing saved editor settings take precedence; no automatic production content overwrite.
 
+Homepage motion: `resources/js/homepage-motion.js` (initialized from app.js), declarative `data-home-motion` attributes in home.blade.php, scoped reduced-motion styles in homepage.css. Native one-shot reveals only; test with `node --test tests/homepage-motion.test.mjs` (also in CI).
+
 Google migration: `public/robots.txt`, `public/sitemap.xml`, `tests/Feature/GoogleDomainIndexingTest.php` and `docs/google-domain-migration.md`. Sitemap includes only eight approved public canonical pages; Google account operations remain separate/manual.
 
 Doll After Dark: `/doll-after-dark`, `resources/views/marketing/doll-after-dark.blade.php`,

@@ -10,6 +10,14 @@
 .bdc-home .bdc-banner { position: relative; display: grid; grid-template-columns: 1fr 1fr; padding: 0; background: linear-gradient(115deg, #fff1f8, #ffd8eb); overflow: hidden; }
 .bdc-home { padding-top: 80px; }
 .bdc-home section[id] { scroll-margin-top: 96px; }
+/* The homepage uses one-shot JS reveals instead of the shared scroll scrub. */
+.bdc-home .pd-review-gallery { animation: none; }
+.bdc-home [data-home-motion] { transform-origin: center bottom; }
+@media (prefers-reduced-motion: reduce) {
+    html:has(.bdc-home) { scroll-behavior: auto; }
+    .bdc-home .bdc-lifestyle .group:hover img { transform: none; }
+    .bdc-home .bdc-lifestyle img { transition: none; }
+}
 .bdc-home .bdc-doll-word { color: #ed0075; font-style: italic; }
 .bdc-home .bdc-support-strip { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem; padding: 1rem max(1rem, calc((100vw - 1120px)/2)); background: #ffe6f0; }
 .bdc-support-strip span { display: flex; align-items: center; gap: .7rem; font-size: .75rem; font-weight: 700; }

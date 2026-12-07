@@ -57,8 +57,8 @@ jobs:
       - name: Check workflow safety contracts
         run: node --test tests/ci-workflow.test.mjs
 
-      - name: Check review upload controls
-        run: node --test tests/review-upload-editor.test.mjs
+      - name: Check review upload controls and homepage motion
+        run: node --test tests/review-upload-editor.test.mjs tests/homepage-motion.test.mjs
 
       - name: Check PHP and JavaScript syntax
         run: |
