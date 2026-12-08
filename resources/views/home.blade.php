@@ -6,7 +6,6 @@
 >
     @php
         $heroImg = marketing_image('home.hero.image');
-        $hasThreeModelMobileImage = marketing_content('home.hero.image') === 'images/home/boss-doll-lounge-extended.png';
         $workspaceImg = marketing_image('home.intro.image');
         $heroParagraphs = marketing_paragraphs('home.hero.body');
         $lifestyleCards = marketing_items('home.lifestyle.cards');
@@ -21,12 +20,9 @@
     <div class="bdc-home">
     <div class="bdc-opening-screen">
     <section class="bdc-banner">
-        <div @class(['pd-home-hero-media', 'pd-home-hero-media-three' => $hasThreeModelMobileImage])>
+        <div class="pd-home-hero-media">
             <picture>
-                @if ($hasThreeModelMobileImage)
-                    <source media="(max-width: 767px)" srcset="{{ $workspaceImg }}">
-                @endif
-                <img src="{{ $hasThreeModelMobileImage ? $workspaceImg : $heroImg }}" alt="" class="pd-home-hero-image" aria-hidden="true">
+                <img src="{{ $heroImg }}" alt="" @class(['pd-home-hero-image', 'bdc-original-hero' => marketing_content('home.hero.image') === 'images/home/creator-hero.png']) aria-hidden="true">
             </picture>
             <div class="pd-home-hero-overlay" aria-hidden="true"></div>
         </div>
@@ -37,7 +33,7 @@
                     $heroTitle = trim((string) marketing_content('home.hero.title'));
                 @endphp
                 @if ($heroTitle !== '' && $heroTitle !== '.' && $heroTitle !== 'Welcome to Boss Doll Creators')
-                    <x-home-heading :title="$heroTitle" accent="Starts Here." :level="1" class="bdc-banner-title" />
+                    <x-home-heading :title="$heroTitle" accent="Starts Here." :level="1" :script="true" :underline="true" class="bdc-banner-title" />
                 @else
                     <h1 class="bdc-banner-title">{{ __('Build Your Online Business') }}<br><span>{{ __('with Boss Doll Creators') }} ♡</span></h1>
                 @endif
@@ -70,7 +66,7 @@
         <div class="mx-auto grid max-w-7xl grid-cols-1 gap-14 px-4 sm:px-6 lg:grid-cols-[1.05fr_0.95fr] lg:px-8">
             <div>
                 <p data-home-motion="rise" class="mb-4 text-[0.7rem] uppercase tracking-[0.3em] text-boss-rose">{{ marketing_content('home.intro.eyebrow') }}</p>
-                <x-home-heading :title="marketing_content('home.intro.title')" accent="CREATORS" data-home-motion="glide" data-home-order="1" />
+                <x-home-heading :title="marketing_content('home.intro.title')" accent="CREATORS" :underline="true" data-home-motion="glide" data-home-order="1" />
                 <p data-home-motion="rise" data-home-order="2" class="mt-6 max-w-2xl text-[0.96rem] leading-relaxed text-boss-dark/62">
                     {{ marketing_content('home.intro.body') }}
                 </p>
@@ -111,8 +107,8 @@
         <x-home-wave class="bdc-section-wave" />
         <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
             <div data-home-motion="glide" class="mb-12 max-w-3xl">
-                <p class="mb-4 text-[0.7rem] uppercase tracking-[0.3em] text-boss-rose">{{ marketing_content('home.lifestyle.eyebrow') }}</p>
-                <x-home-heading :title="marketing_content('home.lifestyle.title')" accent="Your Next Adventure." />
+                <p class="bdc-section-eyebrow mb-4 text-[0.7rem] uppercase tracking-[0.3em] text-boss-rose">{{ marketing_content('home.lifestyle.eyebrow') }}</p>
+                <x-home-heading :title="marketing_content('home.lifestyle.title')" accent="Next Adventure." :underline="true" />
                 @if (marketing_content('home.lifestyle.body') !== '')<p class="bdc-mission-body">{{ marketing_content('home.lifestyle.body') }}</p>@endif
             </div>
 
@@ -136,7 +132,7 @@
     <section id="founder" class="bdc-founder bg-boss-dark py-24 text-boss-ivory">
         <div class="mx-auto grid max-w-7xl grid-cols-1 gap-14 px-4 sm:px-6 lg:grid-cols-[0.9fr_1.1fr] lg:px-8">
             <div data-home-motion="glide" class="bdc-founder-introduction">
-                <p class="mb-4 text-[0.7rem] uppercase tracking-[0.3em] text-boss-gold">{{ marketing_content('home.founder.eyebrow') }}</p>
+                <p class="bdc-section-eyebrow mb-4 text-[0.7rem] uppercase tracking-[0.3em] text-boss-gold">{{ marketing_content('home.founder.eyebrow') }}</p>
                 <x-home-heading :title="marketing_content('home.founder.title')" accent="Boss Doll Creators" />
                 <p class="mt-6 text-[0.92rem] leading-relaxed text-boss-ivory/55">
                     {{ marketing_content('home.founder.body') }}
@@ -161,8 +157,8 @@
         <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
             <div class="mb-12 grid gap-8 lg:grid-cols-[0.8fr_1.2fr] lg:items-end">
                 <div data-home-motion="glide">
-                    <p class="mb-4 text-[0.7rem] uppercase tracking-[0.3em] text-boss-rose">{{ marketing_content('home.system.eyebrow') }}</p>
-                    <x-home-heading :title="marketing_content('home.system.title')" accent="the Most of It." />
+                    <p class="bdc-section-eyebrow mb-4 text-[0.7rem] uppercase tracking-[0.3em] text-boss-rose">{{ marketing_content('home.system.eyebrow') }}</p>
+                    <x-home-heading :title="marketing_content('home.system.title')" accent="the Most of It." :underline="true" />
                 </div>
                 <p data-home-motion="rise" data-home-order="1" class="text-[0.95rem] leading-relaxed text-boss-dark/60">
                     {{ marketing_content('home.system.body') }}
@@ -185,7 +181,7 @@
     <section id="academy" class="bdc-blueprint bg-boss-muted py-24">
         <div class="mx-auto grid max-w-7xl grid-cols-1 gap-12 px-4 sm:px-6 lg:grid-cols-[1fr_1fr] lg:px-8">
             <div data-home-motion="glide">
-                <p class="mb-4 text-[0.7rem] uppercase tracking-[0.3em] text-boss-rose">{{ marketing_content('home.blueprint.eyebrow') }}</p>
+                <p class="bdc-section-eyebrow mb-4 text-[0.7rem] uppercase tracking-[0.3em] text-boss-rose">{{ marketing_content('home.blueprint.eyebrow') }}</p>
                 <x-home-heading :title="marketing_content('home.blueprint.title')" />
                 <span class="bdc-free-label">{{ __('Free Online Course for Creators') }}</span>
                 <p class="mt-6 text-[0.95rem] leading-relaxed text-boss-dark/62">
@@ -213,7 +209,7 @@
     <section id="values" class="bdc-values bdc-ribbon-section bg-boss-pink py-20">
         <x-home-wave class="bdc-section-wave" />
         <div class="mx-auto max-w-5xl px-4 text-center">
-            <p data-home-motion="rise" class="mb-4 text-[0.7rem] uppercase tracking-[0.3em] text-boss-gold">{{ marketing_content('home.grounded.eyebrow') }}</p>
+            <p data-home-motion="rise" class="bdc-section-eyebrow mb-4 text-[0.7rem] uppercase tracking-[0.3em] text-boss-gold">{{ marketing_content('home.grounded.eyebrow') }}</p>
             <x-home-heading :title="marketing_content('home.grounded.title')" accent="Be Yourself." data-home-motion="rise" data-home-order="1" />
             <div class="mt-10 grid gap-4 md:grid-cols-3">
                 @foreach ($groundedCards as $item)

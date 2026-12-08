@@ -1,8 +1,9 @@
 <?php
 
-// Homepage wording explicitly selected by the client; images and legal terms are retained.
+// Approved wording and original public photography from bossdollcreators.com; legal terms are retained.
 return [
     'hero' => [
+        'image' => 'images/home/creator-hero.png',
         'title' => 'Your Journey to Become a Boss Doll Starts Here.',
         'body' => ['From first-time creators to established influencers, we help women turn their ambition into a business opportunity with expert training, mentorship, multi-streaming and creator management.', 'All adult ages. All shapes. All backgrounds. One Boss Doll community.'],
         'secondary_label' => 'Explore Boss Doll Creators',
@@ -35,6 +36,7 @@ return [
         'link_label' => 'Read Their Stories',
     ],
     'intro' => [
+        'image' => 'images/home/creator-journey.jpg',
         'eyebrow' => 'Your Creator Journey',
         'title' => 'FOR NEW & EXPERIENCED CREATORS',
         'body' => "Starting fresh or ready for your next chapter? We help you set up, build and grow your online business with practical guidance and a supportive community. No huge following needed — just your ambition, and we’ll help you turn it into real income.",
@@ -50,9 +52,9 @@ return [
         'title' => 'From Your Own Space to Your Next Adventure.',
         'body' => '',
         'cards' => [
-            ['image' => 'images/18.jpeg', 'title' => 'Your Goals, Your Lifestyle', 'body' => 'Work from home, on the go or while travelling. We help you create a flexible income around your life, your goals and your freedom.'],
-            ['image' => 'images/16.jpeg', 'title' => 'Set Up, Go Live, Earn', 'body' => 'We guide you through your full set-up — from equipment and platforms to content, multi-streaming and confidence on camera.'],
-            ['image' => 'images/19.jpeg', 'title' => 'A Community Behind You', 'body' => 'Join a supportive community of like-minded creators. Share advice, celebrate wins, get motivation and grow together with the Boss Doll team.'],
+            ['image' => 'images/home/creator-lifestyle.png', 'title' => 'Your Goals, Your Lifestyle', 'body' => 'Work from home, on the go or while travelling. We help you create a flexible income around your life, your goals and your freedom.'],
+            ['image' => 'images/home/creator-studio.png', 'title' => 'Set Up, Go Live, Earn', 'body' => 'We guide you through your full set-up — from equipment and platforms to content, multi-streaming and confidence on camera.'],
+            ['image' => 'images/home/creator-community.png', 'title' => 'A Community Behind You', 'body' => 'Join a supportive community of like-minded creators. Share advice, celebrate wins, get motivation and grow together with the Boss Doll team.'],
         ],
     ],
     'founder' => [

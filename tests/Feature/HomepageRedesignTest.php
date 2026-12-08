@@ -11,6 +11,16 @@ class HomepageRedesignTest extends TestCase
 {
     use RefreshDatabase;
 
+    public function test_original_live_photos_and_reference_heading_treatments_are_used(): void
+    {
+        $this->assertSame('images/home/creator-hero.png', MarketingContent::value('home.hero.image'));
+        $this->assertSame('images/home/creator-journey.jpg', MarketingContent::value('home.intro.image'));
+        $this->get('/')->assertOk()->assertSee('creator-hero.png')
+            ->assertSee('creator-lifestyle.png')->assertSee('creator-studio.png')->assertSee('creator-community.png')
+            ->assertSee('bdc-heading-script', false)->assertSee('bdc-heading-brand', false)
+            ->assertSee('bdc-section-eyebrow', false);
+    }
+
     public function test_reference_sections_include_the_complete_overview_and_card_sets(): void
     {
         $this->assertCount(5, MarketingContent::items('home.system.cards'));
@@ -65,6 +75,13 @@ class HomepageRedesignTest extends TestCase
         $this->get('/')->assertOk()->assertSee('Custom &lt;title&gt;', false);
     }
 
+    public function test_saved_hero_photo_keeps_its_own_image_and_default_crop(): void
+    {
+        SiteSetting::set(MarketingContent::SETTINGS_KEY, ['home' => ['hero' => ['image' => 'images/16.jpeg']]]);
+        $this->get('/')->assertOk()->assertSee('src="'.asset('images/16.jpeg').'"', false)
+            ->assertDontSee('bdc-original-hero', false);
+    }
+
     public function test_saved_secondary_hero_action_is_retained(): void
     {
         SiteSetting::set(MarketingContent::SETTINGS_KEY, ['home' => ['hero' => [
@@ -81,7 +98,7 @@ class HomepageRedesignTest extends TestCase
         $reference = require database_path('content/homepage-reference.php');
         SiteSetting::set(MarketingContent::SETTINGS_KEY, ['home' => $reference]);
         $this->get('/')->assertOk()->assertSee('FOR NEW &amp; EXPERIENCED', false)
-            ->assertSee('Your Next Adventure.')->assertSee('Fancy Becoming a')->assertSee('Doll?')
+            ->assertSee('Next Adventure.')->assertSee('Fancy Becoming a')->assertSee('Doll?')
             ->assertSee('Step-by-Step Guides')->assertSee('Build Your Confidence')
             ->assertSee('name="age_confirmed"', false)
             ->assertSee('name="terms_accepted"', false)

@@ -2,6 +2,7 @@
 @font-face { font-family: 'BDC Inter'; src: url('/fonts/marketing/inter-latin.woff2') format('woff2'); font-weight: 400 700; font-style: normal; font-display: swap; }
 @font-face { font-family: 'BDC Poppins'; src: url('/fonts/marketing/poppins-700-latin.woff2') format('woff2'); font-weight: 700; font-style: normal; font-display: swap; }
 @font-face { font-family: 'BDC Poppins'; src: url('/fonts/marketing/poppins-800-latin.woff2') format('woff2'); font-weight: 800; font-style: normal; font-display: swap; }
+@font-face { font-family: 'BDC Allura'; src: url('/fonts/marketing/allura-regular.ttf') format('truetype'); font-weight: 400; font-style: normal; font-display: swap; }
 .pd-marketing-site.pd-premium-ui { font-family: 'BDC Inter', 'DejaVu Sans', Arial, sans-serif; }
 .pd-marketing-site :is(h1, h2, h3, .font-display) { font-family: 'BDC Poppins', 'DejaVu Sans', Arial, sans-serif; }
 .pd-marketing-site .bdc-home :is(h1, h2, h3) { font-weight: 800; letter-spacing: -.035em; }
@@ -156,6 +157,7 @@ html:has(.bdc-home) { --home-header-height: 64px; }
 .bdc-home .bdc-apply .bg-boss-cream { border-radius: .5rem; background: var(--home-blush); }
 .bdc-home .bdc-banner-body { font-size: .85rem; line-height: 1.55; }
 .bdc-home .bdc-banner .pd-home-hero-image { object-position: center 25%; }
+.bdc-home .bdc-banner .bdc-original-hero { object-position: right center; }
 .bdc-home .bdc-intro ul { margin-top: .75rem; font-size: .8rem; }
 .bdc-home .bdc-intro ul > li { margin-top: .5rem; }
 .bdc-home .bdc-package-note { font-size: .75rem; color: #775769; margin-top: 1rem; text-align: center; }
@@ -206,8 +208,8 @@ html:has(.bdc-home) { --home-header-height: 64px; }
 .bdc-home .bdc-apply > div { max-width: 680px; }
 .bdc-home .bdc-apply-introduction { text-align: center; }
 .bdc-home .bdc-apply-introduction p { margin-inline: auto; }
-.bdc-home .bdc-intro ul > li > span { width: 1rem; height: 1rem; margin-top: .15rem; background: transparent; border: 2px solid #ed0075; position: relative; }
-.bdc-home .bdc-intro ul > li > span::after { content: '\2713'; position: absolute; font-size: .65rem; line-height: .75rem; left: .07rem; top: -.05rem; color: #d9006c; }
+.bdc-home .bdc-intro ul > li > span { width: .85rem; height: .85rem; margin-top: .15rem; background: #ed0075; border: 0; position: relative; }
+.bdc-home .bdc-intro ul > li > span::after { content: '\2713'; position: absolute; font-size: .6rem; line-height: .85rem; left: .16rem; top: 0; color: #fff; }
 .bdc-home .bdc-intro h2 { max-width: 14ch; font-size: clamp(2rem, 3vw, 2.7rem); }
 .bdc-home .bdc-intro .absolute { width: fit-content; margin-inline: auto; background: #fff5fa; border: 1px solid #ff9ccb; box-shadow: 0 4px 8px #efb9d2; }
 .bdc-home .bdc-intro .absolute p { color: #d9006c; }
@@ -246,7 +248,16 @@ html:has(.bdc-home) { --home-header-height: 64px; }
 .bdc-reference-heading { text-wrap: balance; }
 .bdc-heading-heart { color: #ed0075; font-family: Arial, sans-serif; font-style: normal; font-weight: 400; margin-left: .15em; }
 .bdc-heading-accent { position: relative; display: inline; color: #d9006c; font-style: italic; }
-.bdc-heading-accent::after { content: ''; position: absolute; height: .3rem; border-bottom: 2px solid currentColor; border-radius: 50%; width: 80%; left: 0; bottom: -.35rem; transform: rotate(-3deg); }
+.bdc-heading-underlined .bdc-heading-accent::after { content: ''; position: absolute; height: .3rem; border-bottom: 2px solid currentColor; border-radius: 50%; width: 90%; left: 0; bottom: -.2rem; transform: rotate(-3deg); }
+.bdc-heading-accent { white-space: nowrap; }
+.bdc-heading-brand { display: block; white-space: normal; }
+.bdc-heading-script { display: block; width: fit-content; font-family: 'BDC Allura', cursive; font-weight: 400; font-style: normal; font-size: 1.65em; line-height: .9; letter-spacing: -.025em; padding-bottom: .15em; }
+.bdc-heading-script .bdc-heading-heart { font-size: .65em; }
+.bdc-home .bdc-section-eyebrow { display: flex; align-items: center; gap: 1rem; font-size: .65rem; font-weight: 700; letter-spacing: .18em; color: #ed0075; }
+.bdc-section-eyebrow::after { content: ''; width: 3rem; height: 1px; background: currentColor; flex-shrink: 0; }
+.bdc-home .bdc-values .bdc-section-eyebrow { justify-content: center; }
+.bdc-values .bdc-section-eyebrow::before { content: ''; width: 5rem; height: 1px; background: currentColor; }
+.bdc-values .bdc-section-eyebrow::after { width: 5rem; }
 .bdc-home .bdc-ribbon-section { position: relative; isolation: isolate; overflow: hidden; padding-bottom: 5rem; }
 .bdc-home .bdc-section-wave { position: absolute; width: 100%; height: 5rem; bottom: -1px; left: 0; z-index: -1; pointer-events: none; }
 .bdc-home .bdc-intro .border { border: 0; background: transparent; padding: 0; box-shadow: none; }
@@ -256,6 +267,7 @@ html:has(.bdc-home) { --home-header-height: 64px; }
 .bdc-home .bdc-intro .absolute p:first-of-type { font-size: .85rem; }
 .bdc-home .bdc-intro .absolute .bdc-line-icon { width: 2rem; height: 2rem; }
 .bdc-home .bdc-lifestyle .max-w-3xl { max-width: 32rem; }
+.bdc-home .bdc-lifestyle h2 { max-width: 24ch; }
 .bdc-home .bdc-lifestyle .group { box-shadow: none; text-align: center; overflow: visible; background: #fff9fc; }
 .bdc-home .bdc-lifestyle .aspect-\[4\/3\] { border-radius: .7rem .7rem 0 0; }
 .bdc-home .bdc-lifestyle .p-6 { position: relative; padding: 1.8rem 1.1rem 1rem; }
@@ -265,9 +277,11 @@ html:has(.bdc-home) { --home-header-height: 64px; }
 .bdc-home .bdc-founder { background: radial-gradient(ellipse at 10% 90%, #4a1238, transparent 60%), #240b1c; }
 .bdc-home .bdc-founder .bdc-heading-accent { color: #ff489e; }
 .bdc-home .bdc-founder h2 { max-width: 16ch; font-size: clamp(2rem, 3vw, 2.75rem); }
+.bdc-home .bdc-founder-introduction > p:not(.bdc-section-eyebrow) { max-width: 42ch; }
+.bdc-home .bdc-founder .bdc-section-eyebrow { color: #ff489e; }
 .bdc-home .bdc-founder-cards > .border { display: grid; grid-template-columns: 2.5rem 1fr; align-content: start; gap: .65rem; padding: 1.1rem; }
 .bdc-home .bdc-founder-cards > .border p { grid-column: 1/-1; margin-top: 0; line-height: 1.5; }
-.bdc-home .bdc-founder h3 { font-size: 1rem; letter-spacing: -.015em; }
+.bdc-home .bdc-founder h3 { max-width: 16ch; font-size: 1rem; letter-spacing: -.015em; }
 .bdc-home .bdc-founder .bdc-line-icon { color: #ff489e; }
 .bdc-home .bdc-system .lg\:items-end > p { border-left: 1px solid #ed83b7; padding-left: 1.75rem; }
 .bdc-home .bdc-system-cards { grid-template-columns: repeat(6, minmax(0, 1fr)); }
@@ -279,7 +293,7 @@ html:has(.bdc-home) { --home-header-height: 64px; }
 .bdc-home .bdc-blueprint h2 { font-size: clamp(2rem, 3vw, 2.6rem); }
 .bdc-home .bdc-values h2 { font-size: clamp(1.8rem, 3vw, 2.6rem); }
 .bdc-home .bdc-values .shadow-luxe { display: grid; grid-template-columns: 2.5rem 1fr; gap: .5rem; padding: 1.1rem; box-shadow: none; }
-.bdc-home .bdc-values h3 { font-size: 1rem; }
+.bdc-home .bdc-values h3 { max-width: 19ch; font-size: 1rem; }
 .bdc-home .bdc-values .shadow-luxe p { grid-column: 1/-1; margin: 0; font-size: .8rem; line-height: 1.5; text-align: center; }
 .bdc-overview-intro { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; align-items: center; margin-bottom: 1.5rem; }
 .bdc-overview-intro h2 { max-width: 17ch; }

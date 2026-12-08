@@ -1,5 +1,12 @@
 # Change Log
 
+## 2026-12-09 Original live photos and heading fidelity
+
+- Replaced substitute default/preview photos with the five unmodified public homepage assets downloaded from `https://bossdollcreators.com/storage/marketing/site-editor/`: hero `HL62MvpXkOPiA69gAKtVSBxv2lFmNsdigfFQGXWf.png`, intro `BIYwrqCZdi66g3fSAGNMrFsMlqMO2FF5821dcq5P.jpg`, villa `9lXPVBikPTGugAHgEBOEH4uUaYR7GCLl391vk1qT.png`, studio `gnUR4nQo4lt9QaciNHfe9nheWpSVbQ8SI2OAS9vI.png`, community `RauB3aEf5eI2pB4g9ciou8Jm00376P4WQ4037WNw.png`. Stored as descriptive `creator-*` files in `public/images/home/`. The live community photo has two women; it is intentionally retained rather than replacing it with the illustrative mock-up's three-person version.
+- Added self-hosted Allura for the hero script, selective curved underlines, founder brand line breaks, centered values eyebrow dividers and solid pink list ticks. Allura source: Google Fonts `https://fonts.gstatic.com/s/allura/v23/9oRPNYsQpS4zjuAPjA.ttf`; license retained beside the font (`google/fonts/ofl/allura/OFL.txt`). Font is a visual match, not a proven identification from the raster reference.
+- Saved Site Editor photo/copy selections still take precedence. Explicit local-only preview `--sync-reference-images` backs up settings before selecting reference photos; its default behavior preserves existing images. Original hero crop keeps both women visible; custom photos keep their default crop.
+- Desktop and 375px Edge checks covered hero, creator intro, lifestyle, founder and values. Sixteen homepage/review tests passed (138 assertions); frontend build passed with existing font-resolution/chunk warnings. No deployment or separately quoted features added.
+
 ## 2026-12-09 Individual homepage comparison layouts
 
 - Follow-up verification: 375px phone checks completed after capture recovered, including company overview, founder, multistreaming, course benefits, values and application consent/submit reachability. Code CI and deterministic scans passed. Independent reviewer agents hit an account quota; the independent review gate remains incomplete. No production deployment.

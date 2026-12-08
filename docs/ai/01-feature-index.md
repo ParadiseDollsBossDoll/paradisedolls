@@ -6,6 +6,8 @@ Use this file as the first stop before changing a feature. Read the matching ent
 
 ## Public Marketing Site And SEO
 
+Homepage photography/heading follow-up (2026-12-09): original public live photos are bundled in `public/images/home/creator-*`; source mapping and font provenance are in the change log. Local preview helper accepts explicit `--sync-reference-images`; normal CMS precedence remains. `home-heading` supports escaped script/underline treatments and the approved founder line breaks.
+
 Homepage reference redesign (2026-12-07): `resources/css/homepage.css`, `resources/views/home.blade.php`, `database/content/homepage-reference.php`; local content preview helper `scripts/preview-homepage-reference.php`. Coverage: `tests/Feature/HomepageRedesignTest.php`. Existing saved editor settings take precedence; no automatic production content overwrite.
 
 Individual proposed layouts (2026-12-09): pages 2–8 now supply the company overview/process/stats/slogan, creator lists, three lifestyle cards, four founder cards, five multistreaming cards, four Blueprint benefits below the artwork and six values cards. `home-company-overview`, `home-heading` and `home-icon` Blade components share the overview, escaped accent headings and native line icons. Home field defaults are mapped from the reference in `MarketingContent::pages()`; new overview fields remain editable. Preview helper backs up settings, retains lifestyle image selections and explicitly replaces selected copy/card lists only in local/testing environments.

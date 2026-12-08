@@ -1,5 +1,6 @@
 # Current State
 
+- 2026-12-09 photo/heading follow-up: local preview now uses the exact five public live-site photos, self-hosted hero script, section-specific accent/heart treatments, founder brand line breaks, eyebrow dividers and filled list ticks. Desktop and 375px layouts inspected in Edge. Original uploaded community photo retained (two women), despite the mock-up illustration showing three. Saved custom CMS selections retain precedence; local image sync is explicit and backed up. Not deployed.
 ## Homepage Reference Styling and Scroll Motion (2026-12-07)
 
 - 2026-12-09 final verification: phone preview recovered. Checked 375px founder, multistreaming, Blueprint 2×2 benefits, values, company opportunities/process/figures/slogan, and access to both legal consents and application submit. Desktop banner left ready at `http://127.0.0.1:8001/?sections=4`. Code CI passed on `ac095e8d` (run 48126777136), and gitleaks/semgrep scans passed. Independent greploop review did not complete: all three content agents hit the account usage limit; presentation panel was not dispatched after the same quota block. Do not claim a clean independent review or production readiness. Not deployed.

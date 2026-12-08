@@ -13,10 +13,15 @@ if (file_put_contents($backup, json_encode($settings, JSON_PRETTY_PRINT | JSON_T
     throw new RuntimeException('Backup failed; content was not updated.');
 }
 $reference = require __DIR__.'/../database/content/homepage-reference.php';
-foreach ($reference['lifestyle']['cards'] as $index => &$card) {
-    $card['image'] = $settings['home']['lifestyle']['cards'][$index]['image'] ?? $card['image'];
+if (! in_array('--sync-reference-images', $argv, true)) {
+    foreach (['hero', 'intro'] as $section) {
+        $reference[$section]['image'] = $settings['home'][$section]['image'] ?? $reference[$section]['image'];
+    }
+    foreach ($reference['lifestyle']['cards'] as $index => &$card) {
+        $card['image'] = $settings['home']['lifestyle']['cards'][$index]['image'] ?? $card['image'];
+    }
+    unset($card);
 }
-unset($card);
 $settings['home'] = array_replace_recursive($settings['home'] ?? [], $reference);
 // Replace selected card lists exactly, rather than retaining trailing rows from an older layout.
 foreach (['lifestyle', 'founder', 'system', 'grounded'] as $section) {
