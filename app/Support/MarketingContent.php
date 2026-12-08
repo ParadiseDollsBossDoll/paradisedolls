@@ -12,7 +12,7 @@ class MarketingContent
     public static function pages(): array
     {
         $homepageReference = require __DIR__.'/../../database/content/homepage-reference.php';
-        return [
+        $pages = [
             'blank_page_1' => self::blankPage(1),
             'blank_page_2' => self::blankPage(2),
             'doll_after_dark' => self::dollAfterDarkPage(),
@@ -30,6 +30,17 @@ class MarketingContent
                     ['key' => 'hero.primary_url', 'label' => 'Primary button link', 'type' => 'url', 'default' => '#apply'],
                     ['key' => 'hero.secondary_label', 'label' => 'Secondary button label', 'type' => 'text', 'default' => 'Boss Doll MultiStream'],
                     ['key' => 'hero.secondary_url', 'label' => 'Secondary button link', 'type' => 'url', 'default' => '/multistreaming'],
+
+                    ['key' => 'overview.eyebrow', 'label' => 'Company overview eyebrow', 'type' => 'text'],
+                    ['key' => 'overview.title', 'label' => 'Company overview heading', 'type' => 'text'],
+                    ['key' => 'overview.body', 'label' => 'Company overview description', 'type' => 'textarea'],
+                    ['key' => 'overview.opportunities', 'label' => 'Earning opportunities', 'type' => 'list'],
+                    ['key' => 'overview.process_eyebrow', 'label' => 'Process eyebrow', 'type' => 'text'],
+                    ['key' => 'overview.process_title', 'label' => 'Process heading', 'type' => 'text'],
+                    ['key' => 'overview.steps', 'label' => 'Process steps', 'type' => 'cards', 'card_fields' => ['title' => 'text', 'body' => 'textarea']],
+                    ['key' => 'overview.stats', 'label' => 'Company figures (client supplied)', 'type' => 'cards', 'card_fields' => ['title' => 'text', 'body' => 'text']],
+                    ['key' => 'overview.slogan_intro', 'label' => 'Brand slogan introduction', 'type' => 'text'],
+                    ['key' => 'overview.slogan', 'label' => 'Brand slogan', 'type' => 'text'],
 
                     ['key' => 'intro.eyebrow', 'label' => 'Intro eyebrow', 'type' => 'text', 'default' => 'Your Creator Journey'],
                     ['key' => 'intro.title', 'label' => 'Intro title', 'type' => 'text', 'default' => 'For New & Experienced Creators'],
@@ -415,6 +426,17 @@ class MarketingContent
                 ],
             ],
         ];
+
+        // The approved reference supplies defaults; saved editor values still take precedence.
+        foreach ($pages['home']['fields'] as &$field) {
+            $reference = data_get($homepageReference, $field['key']);
+            if ($reference !== null) {
+                $field['default'] = $reference;
+            }
+        }
+        unset($field);
+
+        return $pages;
     }
 
     public static function value(string $key, mixed $fallback = null): mixed

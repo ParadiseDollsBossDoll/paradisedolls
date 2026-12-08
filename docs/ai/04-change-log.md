@@ -1,5 +1,12 @@
 # Change Log
 
+## 2026-12-09 Individual homepage comparison layouts
+
+- Added company overview, earning opportunities, process, figures and slogan. Updated creator intro, three lifestyle cards, four founder values, five multistreaming benefits, four Blueprint benefit cards and six community values with native line icons and reference typography treatment.
+- Centralized approved defaults in `database/content/homepage-reference.php`, retained saved CMS precedence and added editable overview fields. Local preview update retains selected photos, backs up settings and replaces list rows exactly.
+- Fourteen homepage/review tests passed (125 assertions), twenty-two editor/homepage tests passed (159 assertions), frontend build passed. Desktop sections and phone intro inspected in Edge; remaining phone captures were intermittently unavailable. Not deployed.
+- Laravel helper source checked before using default lookup: `vendor/laravel/framework/src/Illuminate/Collections/helpers.php` (`data_get`); source located with `opensrc path laravel/framework`. PDF visual inspection used the existing isolated PyMuPDF install and its `tests/test_pixmap.py` source.
+
 ## 2026-12-08 Compact blush navbar and hero ribbon
 
 - Refined homepage navigation proportions/background and active-page indication. Unified header offsets and menu bounds using one responsive height token.

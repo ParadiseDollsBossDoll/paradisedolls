@@ -1,5 +1,11 @@
 # Decisions Log
 
+## 2026-12-09 - Individual Proposed Homepage Sections
+
+- Latest user-selected individual comparisons on PDF pages 2–8 supersede the earlier full-page mock-up wording/layout (including “One Mission” and side-column Blueprint benefits). Preserve the existing photos as the written PDF instructions require; mock-up artwork and type are illustrative, so do not replace original photos with generated comparison screenshots.
+- Include the full marketing company overview and use the written correction of 150+ active models. 15+ years and 25+ platform partners are client-supplied reference figures, not independent verification. Referral-reward wording is supplied marketing copy; this change does not implement referral payouts, shop, forum, payment or academy account features. Use “All adult ages” in place of “All ages” to remain consistent with the existing 18+ application requirement.
+- New overview fields and approved defaults remain editable. Do not automatically overwrite saved production content: the explicit local preview helper backs up settings and replaces selected reference copy/card lists, preserving saved lifestyle photos. Heading accents use escaped text, never raw client HTML.
+
 ## 2026-12-08 - Compact Header and Feathered Hero
 
 - User requested smaller blush navigation, blended photo edges and stronger curves like the PDF. Scope visual navbar changes to the homepage; retain original images, copy, routes, language controls and mobile menus. Reuse the existing decorative SVG ribbon rather than editing the source photo or adding a package.

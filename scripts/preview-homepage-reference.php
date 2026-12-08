@@ -13,21 +13,14 @@ if (file_put_contents($backup, json_encode($settings, JSON_PRETTY_PRINT | JSON_T
     throw new RuntimeException('Backup failed; content was not updated.');
 }
 $reference = require __DIR__.'/../database/content/homepage-reference.php';
-$settings['home'] = array_replace_recursive($settings['home'] ?? [], $reference);
-$cards = $settings['home']['lifestyle']['cards'] ?? [];
-$copy = [
-    ['Your Business. Your Lifestyle', 'Build your online business around your lifestyle, goals and personal boundaries.'],
-    ['Get Creator Ready', 'Equipment guidance, account setup, specialist training and multi-streaming support.'],
-    ['Your Boss Doll Community', 'Connect with fellow creators, share your wins, ask questions and receive ongoing support.'],
-];
-foreach ($cards as $index => &$card) {
-    if (isset($copy[$index])) {
-        [$card['title'], $card['body']] = $copy[$index];
-    }
+foreach ($reference['lifestyle']['cards'] as $index => &$card) {
+    $card['image'] = $settings['home']['lifestyle']['cards'][$index]['image'] ?? $card['image'];
 }
 unset($card);
-if ($cards !== []) {
-    $settings['home']['lifestyle']['cards'] = $cards;
+$settings['home'] = array_replace_recursive($settings['home'] ?? [], $reference);
+// Replace selected card lists exactly, rather than retaining trailing rows from an older layout.
+foreach (['lifestyle', 'founder', 'system', 'grounded'] as $section) {
+    $settings['home'][$section]['cards'] = $reference[$section]['cards'];
 }
 \App\Models\SiteSetting::set(\App\Support\MarketingContent::SETTINGS_KEY, $settings);
 echo 'Local homepage copy updated. Backup: '.$backup.PHP_EOL;

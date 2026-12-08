@@ -11,6 +11,30 @@ class HomepageRedesignTest extends TestCase
 {
     use RefreshDatabase;
 
+    public function test_reference_sections_include_the_complete_overview_and_card_sets(): void
+    {
+        $this->assertCount(5, MarketingContent::items('home.system.cards'));
+        $this->assertCount(6, MarketingContent::items('home.grounded.cards'));
+        $this->assertCount(4, MarketingContent::items('home.overview.steps'));
+        $this->get('/')->assertOk()->assertSee('Multiple Ways to Earn Online')
+            ->assertSee('Alternative Content Creation')->assertSee('150+')
+            ->assertSee('A Simple, Personalised Journey')->assertSee('Get Seen by More People')
+            ->assertSee('Your Boundaries Come First')->assertSee('Start the Free Course');
+    }
+
+    public function test_reference_defaults_do_not_replace_saved_cards_or_unescape_headings(): void
+    {
+        SiteSetting::set(MarketingContent::SETTINGS_KEY, ['home' => [
+            'system' => ['cards' => [['title' => 'Custom <card>', 'body' => 'Approved custom description']]],
+            'grounded' => ['title' => 'Feel <script>alert(1)</script> Be Yourself.'],
+        ]]);
+
+        $this->assertCount(1, MarketingContent::items('home.system.cards'));
+        $this->get('/')->assertOk()->assertSee('Custom &lt;card&gt;', false)
+            ->assertSee('Feel &lt;script&gt;alert(1)&lt;/script&gt;', false)
+            ->assertDontSee('Get Seen by More People');
+    }
+
     public function test_homepage_has_a_decorative_hero_ribbon_and_current_navigation(): void
     {
         $this->get('/')->assertOk()
@@ -23,7 +47,7 @@ class HomepageRedesignTest extends TestCase
     public function test_opening_screen_keeps_support_strip_inside_the_hero_frame(): void
     {
         $html = $this->get('/')->assertOk()->getContent();
-        $this->assertMatchesRegularExpression('/class="bdc-opening-screen".*?class="bdc-banner".*?class="bdc-support-strip".*?<\/div>\s*<\/div>\s*<section id="bdc-intro"/s', $html);
+        $this->assertMatchesRegularExpression('/class="bdc-opening-screen".*?class="bdc-banner".*?class="bdc-support-strip".*?<\/div>\s*<\/div>\s*<section id="company-overview"/s', $html);
     }
 
     public function test_placeholder_title_has_readable_heading_and_original_application(): void
@@ -56,8 +80,8 @@ class HomepageRedesignTest extends TestCase
     {
         $reference = require database_path('content/homepage-reference.php');
         SiteSetting::set(MarketingContent::SETTINGS_KEY, ['home' => $reference]);
-        $this->get('/')->assertOk()->assertSee('Your Business. Our Expertise.')
-            ->assertSee('One Mission')->assertSee('Fancy Becoming a')->assertSee('Doll?')
+        $this->get('/')->assertOk()->assertSee('FOR NEW &amp; EXPERIENCED', false)
+            ->assertSee('Your Next Adventure.')->assertSee('Fancy Becoming a')->assertSee('Doll?')
             ->assertSee('Step-by-Step Guides')->assertSee('Build Your Confidence')
             ->assertSee('name="age_confirmed"', false)
             ->assertSee('name="terms_accepted"', false)
