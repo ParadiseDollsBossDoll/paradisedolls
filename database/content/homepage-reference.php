@@ -2,6 +2,10 @@
 
 // Homepage wording explicitly selected by the client; images and legal terms are retained.
 return [
+    'testimonials' => [
+        'title' => 'Their Experiences, in Their Own Words.',
+        'link_label' => 'Read Their Stories',
+    ],
     'intro' => [
         'eyebrow' => 'For New & Experienced Creators',
         'title' => 'Your Business. Our Expertise.',

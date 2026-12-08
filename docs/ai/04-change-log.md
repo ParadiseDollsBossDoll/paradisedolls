@@ -1,5 +1,11 @@
 # Change Log
 
+## 2026-12-08 Compact homepage reviews
+
+- Replaced tall homepage review posters with compact branded excerpt cards, retaining original names and full-image links. Unknown uploaded reviews and the Success Stories gallery retain original images.
+- Removed visible pause/resume controls as requested; desktop hover/focus and reduced-motion behavior remain. Touch uses swipe without automatic movement. Added layered pink wave borders and reference heading/CTA.
+- Eleven homepage/review tests passed (104 assertions), including saved heading/CTA escaping. Edge desktop and 375px layouts inspected. No production deployment.
+
 ## 2026-12-08 - Uniform Public Primary Buttons
 
 - Promoted the course CTA appearance to one public marketing primary-button rule, including hover/focus/disabled states and matching submit spinner. Removed the course-specific duplicate. Header, hero and form-submit checked in Edge; text contrast is at least 4.83:1 on the gradient. No deployment.

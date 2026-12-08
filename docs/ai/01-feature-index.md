@@ -12,7 +12,7 @@ Homepage motion: `resources/js/homepage-motion.js` (initialized from app.js), de
 
 Screen-height sections: `bdc-opening-screen` groups hero/support strip in home.blade.php. Homepage CSS uses minimum viewport heights and optional desktop proximity snap; long content and phone layouts grow naturally. Regression: `HomepageRedesignTest::test_opening_screen_keeps_support_strip_inside_the_hero_frame`.
 
-Public typography and review carousel (2026-12-08): `pd-marketing-site` class in the marketing layout scopes self-hosted fonts from `public/fonts/marketing/`. Shared `review-photo-gallery.blade.php` supports scrolling with pause/resume; homepage opts in, Success Stories stays a grid. Original review images remain authoritative; see `ReviewPhotoGalleryTest.php`.
+Public typography and review carousel (2026-12-08): `pd-marketing-site` scopes self-hosted fonts from `public/fonts/marketing/`. Shared `review-photo-gallery.blade.php` supports scrolling and compact cards; homepage opts in, Success Stories stays an image grid. Excerpts in `database/content/review-excerpts.php` are checked against original images, which remain linked. Unknown uploads fall back to images. No visible pause control; hover/focus and reduced-motion pause remain, touch uses manual swipe. Decorative ribbons: `home-wave.blade.php`. See `ReviewPhotoGalleryTest.php`.
 
 Google migration: `public/robots.txt`, `public/sitemap.xml`, `tests/Feature/GoogleDomainIndexingTest.php` and `docs/google-domain-migration.md`. Sitemap includes only eight approved public canonical pages; Google account operations remain separate/manual.
 

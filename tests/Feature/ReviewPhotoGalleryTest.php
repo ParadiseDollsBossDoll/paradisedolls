@@ -18,7 +18,10 @@ class ReviewPhotoGalleryTest extends TestCase
                 ->assertSee($route === 'home' ? 'pd-review-moving-track' : 'pd-review-gallery', false);
             if ($route === 'home') {
                 $response->assertSee('aria-hidden="true" inert', false)
-                    ->assertSee('data-review-pause', false);
+                    ->assertDontSee('data-review-pause', false)
+                    ->assertSee('pd-review-card', false)
+                    ->assertSee('Since joining Boss Doll Creators, I’ve felt so supported by Kayla and the team.')
+                    ->assertSee('Read full review');
             }
             foreach (range(1, 5) as $number) {
                 $response->assertSee("images/reviews/review-{$number}.jpeg", false);
@@ -38,6 +41,22 @@ class ReviewPhotoGalleryTest extends TestCase
             ->assertSee('Client review headline')
             ->assertSee('marketing/site-editor/new-review.png', false)
             ->assertDontSee('images/reviews/review-1.jpeg', false);
+
+        $this->get(route('home'))->assertOk()
+            ->assertSee('marketing/site-editor/new-review.png', false)
+            ->assertDontSee('Since joining Boss Doll Creators, I’ve felt so supported by Kayla and the team.')
+            ->assertDontSee('pd-review-card-logo', false);
+    }
+
+    public function test_compact_homepage_keeps_saved_review_heading_and_action(): void
+    {
+        SiteSetting::set(MarketingContent::SETTINGS_KEY, ['home' => ['testimonials' => [
+            'title' => 'Our <creators>', 'link_label' => 'Meet our <team>',
+        ]]]);
+
+        $this->get(route('home'))->assertOk()
+            ->assertSee('Our &lt;creators&gt;', false)
+            ->assertSee('Meet our &lt;team&gt;', false);
     }
 
     public function test_four_additional_reviews_appear_on_both_public_pages(): void

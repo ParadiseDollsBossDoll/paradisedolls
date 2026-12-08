@@ -166,11 +166,40 @@
 .bdc-home .bdc-reviews .pd-review-photo { width: clamp(16rem, 27vw, 21rem); height: 27rem; flex: 0 0 auto; padding: .65rem; border: 1px solid #f3adcf; background: #fff; border-radius: .85rem; box-shadow: 0 5px 15px rgb(176 0 88 / 7%); }
 .bdc-home .bdc-reviews .pd-review-photo img { width: 100%; height: 100%; object-fit: contain; }
 .bdc-home .pd-review-moving-track { animation-duration: 85s; }
-.pd-review-marquee.is-paused .pd-review-moving-track { animation-play-state: paused; }
-.pd-review-controls { display: flex; justify-content: flex-end; margin-bottom: .5rem; }
-.pd-review-controls button { min-height: 44px; padding: .5rem .85rem; border: 1px solid #ed9fc8; border-radius: 999px; font-size: .75rem; color: #a61560; background: #fff5fa; }
-.pd-review-controls button:focus-visible { outline: 2px solid #b00058; outline-offset: 3px; }
-@media (prefers-reduced-motion: reduce) { .pd-review-controls { display: none; } }
+.bdc-home .bdc-reviews { position: relative; isolation: isolate; overflow: hidden; }
+.bdc-home .bdc-reviews > .bdc-home-wave { position: absolute; width: 100%; height: clamp(3rem, 7vw, 6rem); pointer-events: none; z-index: -1; }
+.bdc-home .bdc-reviews-wave-top { top: 0; transform: rotate(180deg); }
+.bdc-home .bdc-reviews-wave-bottom { bottom: 0; }
+.bdc-home .bdc-review-heading { margin-bottom: 1.1rem; }
+.bdc-home .bdc-review-heading h2 { font-size: clamp(1.35rem, 2.2vw, 1.9rem); line-height: 1.15; text-wrap: balance; }
+.bdc-home .bdc-review-eyebrow { margin-bottom: .4rem; font-size: .7rem; font-weight: 700; text-transform: uppercase; letter-spacing: .14em; color: #c60061; }
+.bdc-home .bdc-review-heading > a { flex-shrink: 0; }
+.bdc-home .pd-review-compact .pd-review-viewport { -webkit-mask-image: none; mask-image: none; }
+.bdc-home .pd-review-compact .pd-review-group { gap: 1.2rem; padding-right: 1.2rem; }
+.bdc-home .pd-review-compact .pd-review-card {
+    display: flex; flex-direction: column; align-items: center; width: clamp(19rem, 26vw, 22rem);
+    height: auto; min-height: 17rem; padding: 1rem 1.2rem .8rem;
+    border: 1px solid #f3adcf; border-radius: 1rem; color: #30232b;
+    background: linear-gradient(135deg, #fffafd, #ffeaf4); box-shadow: 0 4px 10px rgb(176 0 88 / 5%);
+    text-decoration: none; transition: border-color .2s, box-shadow .2s;
+}
+.bdc-home .pd-review-compact .pd-review-card:hover { transform: none; border-color: #d9006c; box-shadow: 0 5px 16px rgb(176 0 88 / 12%); }
+.bdc-home .pd-review-compact .pd-review-card:focus-visible { outline: 3px solid #b00058; outline-offset: 3px; }
+.bdc-home .pd-review-compact .pd-review-card .pd-review-card-logo { width: 9rem; height: 2.8rem; object-fit: contain; }
+.bdc-home .pd-review-card-label { margin: .25rem 0 .65rem; font-size: .55rem; font-weight: 700; text-transform: uppercase; letter-spacing: .3em; }
+.bdc-home .pd-review-card blockquote { display: flex; gap: .4rem; margin: 0 0 .8rem; flex: 1; align-self: stretch; }
+.bdc-home .pd-review-quote { color: #ed0075; font: 700 2.8rem/1 Georgia, serif; }
+.bdc-home .pd-review-card blockquote p { font-size: .8rem; line-height: 1.45; margin: 0; }
+.bdc-home .pd-review-card-name { color: #c60061; font-size: .95rem; font-weight: 700; }
+.bdc-home .pd-review-card-role { font-size: .55rem; font-weight: 600; letter-spacing: .2em; text-transform: uppercase; }
+.bdc-home .pd-review-card-read { margin-top: .4rem; color: #a61560; font-size: .65rem; text-decoration: underline; text-underline-offset: .15rem; }
+.bdc-home .pd-review-compact .pd-review-card > img:not(.pd-review-card-logo) { width: 100%; height: 15rem; object-fit: contain; }
+@media (hover: none), (pointer: coarse) {
+    .bdc-home .pd-review-compact .pd-review-moving-track { animation: none; }
+    .bdc-home .pd-review-compact .pd-review-group[aria-hidden="true"] { display: none; }
+    .bdc-home .pd-review-compact .pd-review-viewport { scroll-snap-type: x proximity; }
+    .bdc-home .pd-review-compact .pd-review-card { scroll-snap-align: start; }
+}
 .bdc-home .bdc-apply > div { max-width: 680px; }
 .bdc-home .bdc-apply-introduction { text-align: center; }
 .bdc-home .bdc-apply-introduction p { margin-inline: auto; }
@@ -219,7 +248,7 @@
     .bdc-banner .pd-home-hero-media { order: 0; min-height: 0; aspect-ratio: 4/3; }
     .bdc-banner .pd-home-hero-content { padding: 1.5rem 1rem 2.5rem; }
     .bdc-banner .pd-home-hero-actions { display: flex; }
-    .bdc-home .bdc-reviews .pd-review-photo { width: min(78vw, 20rem); height: 26rem; }
+    .bdc-home .pd-review-compact .pd-review-card { width: min(82vw, 22rem); }
     .bdc-home .bdc-intro .absolute { position: static; margin-top: .75rem; }
     .bdc-home .bdc-intro .mt-10 { margin-top: 1.5rem; }
     .bdc-home .bdc-apply .mb-12 { margin-bottom: 1.5rem; }
