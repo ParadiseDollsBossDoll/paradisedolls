@@ -5,6 +5,44 @@
 .pd-marketing-site.pd-premium-ui { font-family: 'BDC Inter', 'DejaVu Sans', Arial, sans-serif; }
 .pd-marketing-site :is(h1, h2, h3, .font-display) { font-family: 'BDC Poppins', 'DejaVu Sans', Arial, sans-serif; }
 .pd-marketing-site .bdc-home :is(h1, h2, h3) { font-weight: 800; letter-spacing: -.035em; }
+/* One primary-button treatment across the public website, matching the course CTA. */
+.pd-marketing-site {
+    --marketing-button-top: #df006b;
+    --marketing-button-bottom: #c60060;
+    --marketing-button-text: #fff;
+    --marketing-button-border: #f56cae;
+    --marketing-button-shadow: rgb(176 0 88 / 24%);
+}
+.pd-marketing-site.pd-premium-ui :is(.pd-cta-primary, .pd-btn-primary) {
+    min-height: 44px;
+    padding: .65rem 1rem;
+    border: 1px solid var(--marketing-button-border);
+    border-radius: .6rem;
+    background: linear-gradient(var(--marketing-button-top), var(--marketing-button-bottom));
+    color: var(--marketing-button-text);
+    font-family: 'BDC Poppins', 'DejaVu Sans', Arial, sans-serif;
+    font-size: .9rem;
+    font-weight: 700;
+    line-height: 1.3;
+    letter-spacing: 0;
+    text-transform: none;
+    box-shadow: inset 0 1px 0 rgb(255 255 255 / 75%), 0 10px 24px var(--marketing-button-shadow);
+}
+.pd-marketing-site.pd-premium-ui :is(.pd-cta-primary, .pd-btn-primary):hover {
+    background: linear-gradient(#cf0064, #ae0054);
+    color: var(--marketing-button-text);
+    box-shadow: inset 0 1px 0 rgb(255 255 255 / 75%), 0 12px 28px var(--marketing-button-shadow);
+}
+.pd-marketing-site.pd-premium-ui :is(.pd-cta-primary, .pd-btn-primary):focus-visible {
+    outline: 3px solid #96004b;
+    outline-offset: 3px;
+}
+.pd-marketing-site.pd-premium-ui :is(.pd-cta-primary, .pd-btn-primary):is(:disabled, [aria-disabled="true"]) {
+    background: linear-gradient(var(--marketing-button-top), var(--marketing-button-bottom));
+    transform: none;
+    box-shadow: none;
+}
+.pd-marketing-site [data-submit-spinner] { border-color: rgb(255 255 255 / 35%); border-top-color: var(--marketing-button-text); }
 /* Kayla's homepage reference: pale blush bands, pink outlines and dark plum story. */
 .bdc-home {
     --home-blush: #ffe6f0;
@@ -151,7 +189,6 @@
 .bdc-home .bdc-blueprint h2 { max-width: 15ch; line-height: 1.05; font-size: clamp(1.7rem, 2.3vw, 2rem); }
 .bdc-home .bdc-blueprint h2::after { content: ' \2661'; color: #ed0075; }
 .bdc-home .bdc-blueprint .bdc-free-label + p { margin-top: .25rem; font-size: .82rem; line-height: 1.45; }
-.bdc-home .bdc-blueprint .pd-cta-primary { color: #fff; background: linear-gradient(#df006b, #c60060); font-size: .9rem; letter-spacing: 0; text-transform: none; min-height: 44px; padding: .65rem 1rem; border-radius: .6rem; }
 .bdc-home .bdc-course-steps { border: 1px solid #f3adcf; border-radius: .75rem; padding: .5rem 1rem; }
 .bdc-home .bdc-course-steps .border { border: 0; border-bottom: 1px solid #f3adcf; border-radius: 0; padding: .8rem 0; background: transparent; }
 .bdc-home .bdc-course-steps .border:last-child { border-bottom: 0; }

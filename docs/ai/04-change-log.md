@@ -1,5 +1,9 @@
 # Change Log
 
+## 2026-12-08 - Uniform Public Primary Buttons
+
+- Promoted the course CTA appearance to one public marketing primary-button rule, including hover/focus/disabled states and matching submit spinner. Removed the course-specific duplicate. Header, hero and form-submit checked in Edge; text contrast is at least 4.83:1 on the gradient. No deployment.
+
 ## 2026-12-08 - Screen-height Homepage Composition
 
 - Grouped the hero and support strip in one opening screen. Added full-screen minimum section heights beneath the fixed navbar, centered content and desktop proximity snapping; preserved natural growth for long/mobile content and the application form.
