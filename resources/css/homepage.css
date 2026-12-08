@@ -11,12 +11,22 @@
     --home-paper: #fff5fa;
     --home-ink: #29212a;
     --home-plum: #2d1025;
+    --home-header-height: 80px;
     color: var(--home-ink);
     background: var(--home-paper);
 }
 .bdc-home .bdc-banner { position: relative; display: grid; grid-template-columns: 1fr 1fr; padding: 0; background: linear-gradient(115deg, #fff1f8, #ffd8eb); overflow: hidden; }
-.bdc-home { padding-top: 80px; }
-.bdc-home section[id] { scroll-margin-top: 96px; }
+.bdc-home { padding-top: var(--home-header-height); }
+.bdc-home section[id] { scroll-margin-top: var(--home-header-height); }
+.bdc-opening-screen { display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: 1fr auto; min-height: calc(100svh - var(--home-header-height)); }
+.bdc-home > section { display: grid; grid-template-columns: minmax(0, 1fr); align-items: center; min-height: calc(100svh - var(--home-header-height)); }
+.bdc-home > section > div { width: 100%; min-width: 0; }
+/* Proximity snapping helps desktop sections settle without locking the scroll. */
+@media (min-width: 1024px) and (min-height: 600px) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+    html:has(.bdc-home) { scroll-snap-type: y proximity; scroll-padding-top: 80px; }
+    .bdc-opening-screen, .bdc-home > section { scroll-snap-align: start; }
+    .bdc-home section[id] { scroll-margin-top: 0; }
+}
 /* The homepage uses one-shot JS reveals instead of the shared scroll scrub. */
 .bdc-home .pd-review-gallery { animation: none; }
 .bdc-home [data-home-motion] { transform-origin: center bottom; }
@@ -165,7 +175,7 @@
     .bdc-home .bdc-lifestyle .p-6 { padding: 1.25rem; }
 }
 @media (max-width: 767px) {
-    .bdc-home { padding-top: 64px; }
+    .bdc-home { --home-header-height: 64px; }
     .bdc-home .bdc-support-strip { grid-template-columns: repeat(2, 1fr); gap: .8rem; }
     .bdc-home .bdc-support-strip span { font-size: .7rem; }
     .bdc-home .bdc-banner { display: flex; flex-direction: column; }

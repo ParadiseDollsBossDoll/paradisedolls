@@ -1,5 +1,10 @@
 # Change Log
 
+## 2026-12-08 - Screen-height Homepage Composition
+
+- Grouped the hero and support strip in one opening screen. Added full-screen minimum section heights beneath the fixed navbar, centered content and desktop proximity snapping; preserved natural growth for long/mobile content and the application form.
+- Kept snap disabled for touch, short viewports and reduced motion; constrained grid tracks so the review carousel cannot widen the page. Added a structural homepage regression. No deployment.
+
 ## 2026-12-08 - Review Cards, Feathered Artwork and Public Fonts
 
 - Restored the original moving homepage review carousel as individual cards, with a pause/resume control and original review images/names retained.

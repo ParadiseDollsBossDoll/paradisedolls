@@ -1,5 +1,10 @@
 # Decisions Log
 
+## 2026-12-08 - Screen-height Homepage Sections
+
+- User requested one section per screen. Use header-aware minimum heights (100svh minus 80px desktop / 64px phone), rather than fixed heights; long content, expanded agreements and zoom must remain reachable. Hero and support strip form a single opening frame.
+- Use native proximity snapping only on desktop fine-pointer screens at least 600px tall and when motion is allowed. Do not intercept wheel/touch/keyboard events, use mandatory snap or add nested scroll containers. Touch/mobile and reduced-motion users retain normal scrolling.
+
 ## 2026-12-08 - Review Carousel and Public Typography
 
 - User supersedes the static homepage review grid: restore the moving carousel using original review images, preserving all wording/names and full-size links. Keep duplicate loop content inert/hidden from assistive technology, supply pause/resume, and retain reduced-motion handling.

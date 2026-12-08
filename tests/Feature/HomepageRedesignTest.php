@@ -11,6 +11,12 @@ class HomepageRedesignTest extends TestCase
 {
     use RefreshDatabase;
 
+    public function test_opening_screen_keeps_support_strip_inside_the_hero_frame(): void
+    {
+        $html = $this->get('/')->assertOk()->getContent();
+        $this->assertMatchesRegularExpression('/class="bdc-opening-screen".*?class="bdc-banner".*?class="bdc-support-strip".*?<\/div>\s*<\/div>\s*<section id="bdc-intro"/s', $html);
+    }
+
     public function test_placeholder_title_has_readable_heading_and_original_application(): void
     {
         SiteSetting::set(MarketingContent::SETTINGS_KEY, ['home' => ['hero' => ['title' => '.']]]);

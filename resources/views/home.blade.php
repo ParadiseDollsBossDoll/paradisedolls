@@ -19,6 +19,7 @@
     @endphp
 
     <div class="bdc-home">
+    <div class="bdc-opening-screen">
     <section class="bdc-banner">
         <div @class(['pd-home-hero-media', 'pd-home-hero-media-three' => $hasThreeModelMobileImage])>
             <picture>
@@ -60,6 +61,7 @@
         <span>{{ __('Creator Training') }}</span>
         <span>{{ __('Multi-Streaming') }}</span>
         <span>{{ __('Community Support') }}</span>
+    </div>
     </div>
 
     <section id="bdc-intro" class="bdc-intro bg-white py-24">
