@@ -2,6 +2,8 @@
 
 ## 2026-12-09 Individual homepage comparison layouts
 
+- Follow-up verification: 375px phone checks completed after capture recovered, including company overview, founder, multistreaming, course benefits, values and application consent/submit reachability. Code CI and deterministic scans passed. Independent reviewer agents hit an account quota; the independent review gate remains incomplete. No production deployment.
+
 - Added company overview, earning opportunities, process, figures and slogan. Updated creator intro, three lifestyle cards, four founder values, five multistreaming benefits, four Blueprint benefit cards and six community values with native line icons and reference typography treatment.
 - Centralized approved defaults in `database/content/homepage-reference.php`, retained saved CMS precedence and added editable overview fields. Local preview update retains selected photos, backs up settings and replaces list rows exactly.
 - Fourteen homepage/review tests passed (125 assertions), twenty-two editor/homepage tests passed (159 assertions), frontend build passed. Desktop sections and phone intro inspected in Edge; remaining phone captures were intermittently unavailable. Not deployed.
