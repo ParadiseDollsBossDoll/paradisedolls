@@ -8,6 +8,8 @@ Use this file as the first stop before changing a feature. Read the matching ent
 
 Homepage reference redesign (2026-12-07): `resources/css/homepage.css`, `resources/views/home.blade.php`, `database/content/homepage-reference.php`; local content preview helper `scripts/preview-homepage-reference.php`. Coverage: `tests/Feature/HomepageRedesignTest.php`. Existing saved editor settings take precedence; no automatic production content overwrite.
 
+Homepage header/hero (2026-12-08): homepage-scoped compact blush navbar, shared `--home-header-height` (64px desktop / 60px phone), CSS photo masks and reused `home-wave.blade.php` ribbon. Shared navbar supplies current-page semantics; routing/menu behavior retained. Header/hero regression coverage is in `HomepageRedesignTest.php`.
+
 Homepage motion: `resources/js/homepage-motion.js` (initialized from app.js), declarative `data-home-motion` attributes in home.blade.php, scoped reduced-motion styles in homepage.css. Native one-shot rise/glide/image/card reveals with capped sequencing; shorter movement/timing on phones. Form controls remain static. Test with `node --test tests/homepage-motion.test.mjs` (also in CI).
 
 Screen-height sections: `bdc-opening-screen` groups hero/support strip in home.blade.php. Homepage CSS uses minimum viewport heights and optional desktop proximity snap; long content and phone layouts grow naturally. Regression: `HomepageRedesignTest::test_opening_screen_keeps_support_strip_inside_the_hero_frame`.

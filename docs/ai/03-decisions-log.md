@@ -1,5 +1,10 @@
 # Decisions Log
 
+## 2026-12-08 - Compact Header and Feathered Hero
+
+- User requested smaller blush navigation, blended photo edges and stronger curves like the PDF. Scope visual navbar changes to the homepage; retain original images, copy, routes, language controls and mobile menus. Reuse the existing decorative SVG ribbon rather than editing the source photo or adding a package.
+- Supersedes the earlier 80px/64px homepage offsets: define one inherited header-height token at the root (64px desktop / 60px phone) for navbar height, content offset, viewport frames, anchor snapping and mobile menu bounds. Keep action targets at least 44px and allow long hero content to grow naturally. Phone image uses only bottom feathering; ribbon stays clear of buttons.
+
 ## 2026-12-08 - Match & Move Inspired Scroll Reveals
 
 - User requested the smooth element movement in [the supplied Canva transition short](https://www.youtube.com/shorts/ek26pIhX25s). Inspected the video in Edge; adapt the direction and easing to scrolling rather than implementing Canva page transitions or replacing the approved layout.

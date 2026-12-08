@@ -11,6 +11,15 @@ class HomepageRedesignTest extends TestCase
 {
     use RefreshDatabase;
 
+    public function test_homepage_has_a_decorative_hero_ribbon_and_current_navigation(): void
+    {
+        $this->get('/')->assertOk()
+            ->assertSee('bdc-hero-wave', false)
+            ->assertSee('aria-current="page"', false)
+            ->assertSee('aria-controls="marketing-mobile-menu"', false)
+            ->assertSee('aria-controls="marketing-explore-menu"', false);
+    }
+
     public function test_opening_screen_keeps_support_strip_inside_the_hero_frame(): void
     {
         $html = $this->get('/')->assertOk()->getContent();

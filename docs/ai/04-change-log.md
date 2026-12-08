@@ -1,5 +1,11 @@
 # Change Log
 
+## 2026-12-08 Compact blush navbar and hero ribbon
+
+- Refined homepage navigation proportions/background and active-page indication. Unified header offsets and menu bounds using one responsive height token.
+- Feathered the existing hero photo into blush and added a full-width layered pink ribbon. Removed an older padding override that let the ribbon overlap phone CTAs.
+- Twelve homepage/review tests passed (109 assertions), frontend build passed, and Edge desktop/mobile menu and hero spacing checks completed. No deployment.
+
 ## 2026-12-08 Smoother section reveals
 
 - Adapted the user's video reference into eased text/image glides and staggered card reveals. Added motion to supporting intro copy, section descriptions and review CTA/carousel wrapper, keeping form inputs static.

@@ -54,6 +54,7 @@
                 </div>
             </div>
         </div>
+        <x-home-wave class="bdc-hero-wave" />
     </section>
 
     <div class="bdc-support-strip" aria-label="{{ __('Creator support') }}">

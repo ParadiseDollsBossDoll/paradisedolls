@@ -43,17 +43,39 @@
     box-shadow: none;
 }
 .pd-marketing-site [data-submit-spinner] { border-color: rgb(255 255 255 / 35%); border-top-color: var(--marketing-button-text); }
+/* Compact homepage navigation; other public page headers retain their own spacing. */
+html:has(.bdc-home) { --home-header-height: 64px; }
+.pd-marketing-site:has(.bdc-home) [data-pd-marketing-navbar] {
+    background: linear-gradient(110deg, rgb(255 247 251 / 97%), rgb(255 231 243 / 96%));
+    border-bottom: 1px solid #f8c9df;
+    box-shadow: inset 0 1px 0 #fff, 0 4px 20px rgb(135 28 81 / 6%);
+    backdrop-filter: blur(16px);
+}
+.pd-marketing-site:has(.bdc-home) [data-pd-marketing-navbar] > div { max-width: 1280px; }
+.pd-marketing-site:has(.bdc-home) .pd-marketing-navbar-row { height: var(--home-header-height); gap: 1.25rem; }
+.pd-marketing-site:has(.bdc-home) .pd-marketing-navbar-logo img { width: 124px; }
+.pd-marketing-site:has(.bdc-home) .pd-marketing-navbar-links { gap: clamp(.8rem, 1.5vw, 1.5rem); }
+.pd-marketing-site:has(.bdc-home) .pd-marketing-navbar-link { position: relative; font-size: .63rem; letter-spacing: .08em; }
+.pd-marketing-site:has(.bdc-home) .pd-marketing-navbar-link[aria-current="page"]::after {
+    content: ''; position: absolute; height: 2px; width: 1.25rem; bottom: 5px; border-radius: 2px; background: #d9006c;
+}
+.pd-marketing-site:has(.bdc-home) .pd-marketing-navbar-link:focus-visible { outline: 2px solid #b00058; outline-offset: 2px; border-radius: .2rem; }
+.pd-marketing-site:has(.bdc-home) .pd-marketing-navbar-actions { gap: .65rem; }
+.pd-marketing-site:has(.bdc-home) [data-pd-marketing-navbar] [data-pd-language-selector] { height: 44px; }
+.pd-marketing-site:has(.bdc-home) .pd-marketing-navbar-apply { min-width: 0; font-size: .75rem; padding-inline: .9rem; box-shadow: inset 0 1px 0 rgb(255 255 255 / 75%), 0 5px 14px var(--marketing-button-shadow); }
+.pd-marketing-site:has(.bdc-home) .pd-marketing-navbar-login { min-width: 4.5rem; padding-inline: .9rem; background: rgb(255 255 255 / 50%); border-color: #a96b8b; }
+.pd-marketing-site:has(.bdc-home) #marketing-mobile-menu { max-height: calc(100dvh - var(--home-header-height)); background: #fff5fa; }
+.pd-marketing-site:has(.bdc-home) [data-pd-marketing-navbar] > button { top: var(--home-header-height); }
 /* Kayla's homepage reference: pale blush bands, pink outlines and dark plum story. */
 .bdc-home {
     --home-blush: #ffe6f0;
     --home-paper: #fff5fa;
     --home-ink: #29212a;
     --home-plum: #2d1025;
-    --home-header-height: 80px;
     color: var(--home-ink);
     background: var(--home-paper);
 }
-.bdc-home .bdc-banner { position: relative; display: grid; grid-template-columns: 1fr 1fr; padding: 0; background: linear-gradient(115deg, #fff1f8, #ffd8eb); overflow: hidden; }
+.bdc-home .bdc-banner { position: relative; display: grid; grid-template-columns: 1fr 1fr; padding: 0; background: radial-gradient(ellipse at 15% 25%, #fff7fb, transparent 65%), linear-gradient(115deg, #fff1f8, #ffd8eb); overflow: hidden; }
 .bdc-home { padding-top: var(--home-header-height); }
 .bdc-home section[id] { scroll-margin-top: var(--home-header-height); }
 .bdc-opening-screen { display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: 1fr auto; min-height: calc(100svh - var(--home-header-height)); }
@@ -61,7 +83,7 @@
 .bdc-home > section > div { width: 100%; min-width: 0; }
 /* Proximity snapping helps desktop sections settle without locking the scroll. */
 @media (min-width: 1024px) and (min-height: 600px) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
-    html:has(.bdc-home) { scroll-snap-type: y proximity; scroll-padding-top: 80px; }
+    html:has(.bdc-home) { scroll-snap-type: y proximity; scroll-padding-top: var(--home-header-height); }
     .bdc-opening-screen, .bdc-home > section { scroll-snap-align: start; }
     .bdc-home section[id] { scroll-margin-top: 0; }
 }
@@ -74,21 +96,21 @@
     .bdc-home .bdc-lifestyle img { transition: none; }
 }
 .bdc-home .bdc-doll-word { color: #ed0075; font-style: italic; }
-.bdc-home .bdc-support-strip { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem; padding: 1rem max(1rem, calc((100vw - 1120px)/2)); background: #ffe6f0; }
+.bdc-home .bdc-support-strip { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem; padding: .8rem max(1rem, calc((100vw - 1120px)/2)) 1rem; background: var(--home-paper); }
 .bdc-support-strip span { display: flex; align-items: center; gap: .7rem; font-size: .75rem; font-weight: 700; }
 .bdc-support-strip span::before { content: '\2713'; display: grid; place-items: center; width: 1.7rem; height: 1.7rem; border: 1px solid #ed0075; border-radius: 50%; color: #d9006c; flex-shrink: 0; }
-.bdc-banner .pd-home-hero-media { order: 2; min-height: 24rem; position: relative; }
+.bdc-banner .pd-home-hero-media { order: 2; min-height: 24rem; position: relative; -webkit-mask-image: linear-gradient(90deg, transparent, #000 14%), linear-gradient(0deg, transparent, #000 18%); mask-image: linear-gradient(90deg, transparent, #000 14%), linear-gradient(0deg, transparent, #000 18%); -webkit-mask-composite: source-in; mask-composite: intersect; }
 .bdc-banner .pd-home-hero-media picture { display: block; height: 100%; }
 .bdc-banner .pd-home-hero-image { width: 100%; height: 100%; position: absolute; inset: 0; object-fit: cover; object-position: center 35%; }
 .bdc-banner .pd-home-hero-overlay { display: none; }
-.bdc-banner .pd-home-hero-content { padding: 3rem 2rem 3rem max(2rem, calc((100vw - 1160px)/2)); display: flex; align-items: center; }
+.bdc-banner .pd-home-hero-content { padding: 3rem 2rem 5rem max(2rem, calc((100vw - 1160px)/2)); display: flex; align-items: center; }
 .bdc-banner .pd-home-hero-content::before { display: none; }
 .bdc-home .bdc-banner-title { font-size: clamp(1.9rem, 2.7vw, 2.7rem); line-height: 1.1; color: var(--home-ink); max-width: 24ch; margin: 0; text-shadow: none; }
 .bdc-banner-title span { color: #d9006c; }
 .bdc-home .bdc-banner-body { color: #4c3543; font-size: .9rem; margin-top: 1rem; line-height: 1.6; text-shadow: none; }
 .bdc-banner .bdc-secondary { border: 1px solid #b33b77; border-radius: .4rem; color: #29212a; padding: .85rem 1.15rem; font-size: .75rem; display: inline-flex; align-items: center; }
 .bdc-home .pd-home-hero-actions > a { min-height: 44px; }
-.bdc-home .bdc-banner::after { content: ''; position: absolute; pointer-events: none; left: -5%; bottom: -1.7rem; width: 110%; height: 3rem; border-top: .35rem solid #ffabd3; border-radius: 50%; background: var(--home-paper); }
+.bdc-home .bdc-hero-wave { position: absolute; z-index: 2; pointer-events: none; bottom: -1px; left: 0; width: 100%; height: clamp(4rem, 7vw, 7rem); }
 .bdc-home > section:not(.bdc-banner) { padding-block: clamp(2rem, 3vw, 3rem); }
 .bdc-home > section > .max-w-7xl { max-width: 1160px; }
 .bdc-home h1, .bdc-home h2, .bdc-home h3 { font-weight: 700; letter-spacing: -.035em; }
@@ -135,7 +157,6 @@
 .bdc-home .bdc-apply .pd-label-light { color: #a61560; }
 .bdc-home .bdc-apply [data-photo-dropzone] { border-radius: .6rem; background: var(--home-paper); }
 .bdc-home .bdc-apply .bg-boss-cream { border-radius: .5rem; background: var(--home-blush); }
-.bdc-home .bdc-banner .pd-home-hero-content { padding-block: 2rem; }
 .bdc-home .bdc-banner-body { font-size: .85rem; line-height: 1.55; }
 .bdc-home .bdc-banner .pd-home-hero-image { object-position: center 25%; }
 .bdc-home .bdc-intro h2 { max-width: 19ch; }
@@ -241,12 +262,13 @@
     .bdc-home .bdc-lifestyle .p-6 { padding: 1.25rem; }
 }
 @media (max-width: 767px) {
-    .bdc-home { --home-header-height: 64px; }
+    html:has(.bdc-home) { --home-header-height: 60px; }
+    .pd-marketing-site:has(.bdc-home) .pd-marketing-navbar-logo img { width: 112px; }
     .bdc-home .bdc-support-strip { grid-template-columns: repeat(2, 1fr); gap: .8rem; }
     .bdc-home .bdc-support-strip span { font-size: .7rem; }
     .bdc-home .bdc-banner { display: flex; flex-direction: column; }
-    .bdc-banner .pd-home-hero-media { order: 0; min-height: 0; aspect-ratio: 4/3; }
-    .bdc-banner .pd-home-hero-content { padding: 1.5rem 1rem 2.5rem; }
+    .bdc-banner .pd-home-hero-media { order: 0; min-height: 0; aspect-ratio: 4/3; -webkit-mask-image: linear-gradient(0deg, transparent, #000 22%); mask-image: linear-gradient(0deg, transparent, #000 22%); }
+    .bdc-banner .pd-home-hero-content { padding: .5rem 1rem 5rem; }
     .bdc-banner .pd-home-hero-actions { display: flex; }
     .bdc-home .pd-review-compact .pd-review-card { width: min(82vw, 22rem); }
     .bdc-home .bdc-intro .absolute { position: static; margin-top: .75rem; }

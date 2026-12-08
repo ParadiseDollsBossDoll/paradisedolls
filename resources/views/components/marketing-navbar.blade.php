@@ -88,6 +88,7 @@
                     <a
                         href="{{ route($link['route']) }}"
                         title="{{ $link['label'] }}"
+                        @if (request()->routeIs($link['route'])) aria-current="page" @endif
                         class="pd-marketing-navbar-link uppercase transition-colors duration-200 hover:text-boss-gold {{ request()->routeIs($link['route']) ? 'text-boss-gold' : '' }}"
                         x-bind:class="transparent && !scrolled && !navOpen ? 'text-white/90' : 'text-boss-dark'"
                     >
