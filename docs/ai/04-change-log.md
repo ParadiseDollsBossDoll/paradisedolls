@@ -1,5 +1,10 @@
 # Change Log
 
+## 2026-12-08 Smoother section reveals
+
+- Adapted the user's video reference into eased text/image glides and staggered card reveals. Added motion to supporting intro copy, section descriptions and review CTA/carousel wrapper, keeping form inputs static.
+- Eight native-motion tests, eleven homepage/review tests (104 assertions) and frontend build passed. Desktop and 375px preview layouts inspected. New timing/reduced-motion/focus behavior covered by automated tests; exact timing was not independently measured in the browser inspector. Not deployed.
+
 ## 2026-12-08 Compact homepage reviews
 
 - Replaced tall homepage review posters with compact branded excerpt cards, retaining original names and full-image links. Unknown uploaded reviews and the Success Stories gallery retain original images.

@@ -1,5 +1,10 @@
 # Decisions Log
 
+## 2026-12-08 - Match & Move Inspired Scroll Reveals
+
+- User requested the smooth element movement in [the supplied Canva transition short](https://www.youtube.com/shorts/ek26pIhX25s). Inspected the video in Edge; adapt the direction and easing to scrolling rather than implementing Canva page transitions or replacing the approved layout.
+- Supersedes the earlier short-rise/no-mobile-delay tuning: use opposing text/image glides and card sequences, 1100ms desktop / 750ms phone, delays capped at 440ms / 90ms. No animation package or scroll interception. Keep hero and application controls static, preserve once-only triggers, visible fallback content, focus cancellation and reduced-motion support.
+
 ## 2026-12-08 - Screen-height Homepage Sections
 
 - User requested one section per screen. Use header-aware minimum heights (100svh minus 80px desktop / 64px phone), rather than fixed heights; long content, expanded agreements and zoom must remain reachable. Hero and support strip form a single opening frame.

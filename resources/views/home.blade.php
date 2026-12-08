@@ -67,14 +67,14 @@
     <section id="bdc-intro" class="bdc-intro bg-white py-24">
         <div class="mx-auto grid max-w-7xl grid-cols-1 gap-14 px-4 sm:px-6 lg:grid-cols-[1.05fr_0.95fr] lg:px-8">
             <div>
-                <p class="mb-4 text-[0.7rem] uppercase tracking-[0.3em] text-boss-rose">{{ marketing_content('home.intro.eyebrow') }}</p>
-                <h2 data-home-motion="rise" class="font-display text-[clamp(2.1rem,4vw,3.35rem)] leading-tight text-boss-dark">{{ marketing_content('home.intro.title') }}</h2>
-                <p class="mt-6 max-w-2xl text-[0.96rem] leading-relaxed text-boss-dark/62">
+                <p data-home-motion="rise" class="mb-4 text-[0.7rem] uppercase tracking-[0.3em] text-boss-rose">{{ marketing_content('home.intro.eyebrow') }}</p>
+                <h2 data-home-motion="glide" data-home-order="1" class="font-display text-[clamp(2.1rem,4vw,3.35rem)] leading-tight text-boss-dark">{{ marketing_content('home.intro.title') }}</h2>
+                <p data-home-motion="rise" data-home-order="2" class="mt-6 max-w-2xl text-[0.96rem] leading-relaxed text-boss-dark/62">
                     {{ marketing_content('home.intro.body') }}
                 </p>
 
                 <div class="mt-10 grid gap-4 md:grid-cols-2">
-                    <div data-home-motion="stack" class="border border-boss-pink/60 bg-boss-muted p-6">
+                    <div data-home-motion="stack" data-home-order="3" class="border border-boss-pink/60 bg-boss-muted p-6">
                         <h3 class="font-display text-[1.25rem] text-boss-dark">{{ marketing_content('home.intro.agency_title') }}</h3>
                         <ul class="mt-5 space-y-3 text-[0.86rem] text-boss-dark/62">
                             @foreach (marketing_items('home.intro.agency_items') as $item)
@@ -82,7 +82,7 @@
                             @endforeach
                         </ul>
                     </div>
-                    <div data-home-motion="stack" data-home-order="1" class="border border-boss-pink/60 bg-boss-muted p-6">
+                    <div data-home-motion="stack" data-home-order="4" class="border border-boss-pink/60 bg-boss-muted p-6">
                         <h3 class="font-display text-[1.25rem] text-boss-dark">{{ marketing_content('home.intro.learn_title') }}</h3>
                         <ul class="mt-5 space-y-3 text-[0.86rem] text-boss-dark/62">
                             @foreach (marketing_items('home.intro.learn_items') as $item)
@@ -91,10 +91,10 @@
                         </ul>
                     </div>
                 </div>
-                <p class="bdc-intro-note">{{ __('No previous experience or existing following required.') }}</p>
+                <p data-home-motion="fade" data-home-order="4" class="bdc-intro-note">{{ __('No previous experience or existing following required.') }}</p>
             </div>
 
-            <div data-home-motion="image" class="relative">
+            <div data-home-motion="image" data-home-order="1" class="relative">
                 <div class="aspect-[4/5] overflow-hidden">
                     <img src="{{ $workspaceImg }}" alt="" class="h-full w-full object-cover">
                 </div>
@@ -107,7 +107,7 @@
 
     <section class="bdc-lifestyle bg-boss-cream py-24">
         <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-            <div data-home-motion="rise" class="mb-12 max-w-3xl">
+            <div data-home-motion="glide" class="mb-12 max-w-3xl">
                 <p class="mb-4 text-[0.7rem] uppercase tracking-[0.3em] text-boss-rose">{{ marketing_content('home.lifestyle.eyebrow') }}</p>
                 <h2 class="font-display text-[clamp(2rem,4vw,3rem)] leading-tight text-boss-dark">{{ marketing_content('home.lifestyle.title') }}</h2>
                 <p class="bdc-mission-body">{{ marketing_content('home.lifestyle.body') }}</p>
@@ -115,7 +115,7 @@
 
             <div class="grid gap-5 lg:grid-cols-3">
                 @foreach ($lifestyleCards as $card)
-                    <div data-home-motion="stack" data-home-order="{{ $loop->index }}" class="group overflow-hidden bg-white shadow-luxe">
+                    <div data-home-motion="stack" data-home-order="{{ $loop->iteration }}" class="group overflow-hidden bg-white shadow-luxe">
                         <div class="aspect-[4/3] overflow-hidden">
                             <img src="{{ \App\Support\MarketingContent::imageUrl($card['image'] ?? '') }}" alt="" class="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105">
                         </div>
@@ -131,7 +131,7 @@
 
     <section class="bdc-founder bg-boss-dark py-24 text-boss-ivory">
         <div class="mx-auto grid max-w-7xl grid-cols-1 gap-14 px-4 sm:px-6 lg:grid-cols-[0.9fr_1.1fr] lg:px-8">
-            <div data-home-motion="rise" class="border border-white/[0.07] bg-white/[0.035] p-7">
+            <div data-home-motion="glide" class="border border-white/[0.07] bg-white/[0.035] p-7">
                 <p class="mb-4 text-[0.7rem] uppercase tracking-[0.3em] text-boss-gold">{{ marketing_content('home.founder.eyebrow') }}</p>
                 <h2 class="font-display text-[clamp(2rem,4vw,3rem)] leading-tight">{{ marketing_content('home.founder.title') }}</h2>
                 <p class="mt-6 text-[0.92rem] leading-relaxed text-boss-ivory/55">
@@ -142,7 +142,7 @@
 
             <div class="grid gap-4 md:grid-cols-2">
                 @foreach ($founderCards as $item)
-                    <div data-home-motion="stack" data-home-order="{{ $loop->index }}" class="border border-white/[0.07] bg-boss-panel p-6">
+                    <div data-home-motion="stack" data-home-order="{{ $loop->iteration }}" class="border border-white/[0.07] bg-boss-panel p-6">
                         <h3 class="font-display text-[1.15rem] text-boss-gold-light">{{ $item['title'] ?? '' }}</h3>
                         <p class="mt-3 text-[0.84rem] leading-relaxed text-boss-ivory/48">{{ $item['body'] ?? '' }}</p>
                     </div>
@@ -154,33 +154,33 @@
     <section class="bdc-system bg-white py-24">
         <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
             <div class="mb-12 grid gap-8 lg:grid-cols-[0.8fr_1.2fr] lg:items-end">
-                <div>
+                <div data-home-motion="glide">
                     <p class="mb-4 text-[0.7rem] uppercase tracking-[0.3em] text-boss-rose">{{ marketing_content('home.system.eyebrow') }}</p>
-                    <h2 data-home-motion="rise" class="font-display text-[clamp(2rem,4vw,3rem)] leading-tight text-boss-dark">{{ marketing_content('home.system.title') }}</h2>
+                    <h2 class="font-display text-[clamp(2rem,4vw,3rem)] leading-tight text-boss-dark">{{ marketing_content('home.system.title') }}</h2>
                 </div>
-                <p class="text-[0.95rem] leading-relaxed text-boss-dark/60">
+                <p data-home-motion="rise" data-home-order="1" class="text-[0.95rem] leading-relaxed text-boss-dark/60">
                     {{ marketing_content('home.system.body') }}
                 </p>
             </div>
 
             <div class="grid gap-4 md:grid-cols-3">
                 @foreach ($systemCards as $item)
-                    <div data-home-motion="stack" data-home-order="{{ $loop->index }}" class="border border-boss-pink/60 bg-boss-muted p-7">
+                    <div data-home-motion="stack" data-home-order="{{ $loop->iteration + 1 }}" class="border border-boss-pink/60 bg-boss-muted p-7">
                         <span class="text-[0.65rem] uppercase tracking-[0.18em] text-boss-rose">{{ __('Multistreaming') }}</span>
                         <h3 class="mt-4 font-display text-[1.35rem] text-boss-dark">{{ $item['title'] ?? '' }}</h3>
                         <p class="mt-3 text-[0.86rem] leading-relaxed text-boss-dark/58">{{ $item['body'] ?? '' }}</p>
                     </div>
                 @endforeach
             </div>
-            <p class="bdc-package-note">{{ __('Chatter support is available with selected management packages.') }}</p>
+            <p data-home-motion="fade" data-home-order="4" class="bdc-package-note">{{ __('Chatter support is available with selected management packages.') }}</p>
         </div>
     </section>
 
     <section id="academy" class="bdc-blueprint bg-boss-muted py-24">
         <div class="mx-auto grid max-w-7xl grid-cols-1 gap-12 px-4 sm:px-6 lg:grid-cols-[1fr_1fr] lg:px-8">
-            <div>
+            <div data-home-motion="glide">
                 <p class="mb-4 text-[0.7rem] uppercase tracking-[0.3em] text-boss-rose">{{ marketing_content('home.blueprint.eyebrow') }}</p>
-                <h2 data-home-motion="rise" class="font-display text-[clamp(2rem,4vw,3rem)] leading-tight text-boss-dark">{{ marketing_content('home.blueprint.title') }}</h2>
+                <h2 class="font-display text-[clamp(2rem,4vw,3rem)] leading-tight text-boss-dark">{{ marketing_content('home.blueprint.title') }}</h2>
                 <span class="bdc-free-label">{{ __('Free Online Course for Creators') }}</span>
                 <p class="mt-6 text-[0.95rem] leading-relaxed text-boss-dark/62">
                     {{ marketing_content('home.blueprint.body') }}
@@ -188,13 +188,13 @@
                 <a class="pd-cta-primary px-6 py-3" href="{{ route('login') }}">{{ __('Start the Free Course') }} &rarr;</a>
             </div>
 
-            <div data-home-motion="image" class="bdc-course-panel">
+            <div data-home-motion="image" data-home-order="1" class="bdc-course-panel">
                 <img src="{{ asset('images/brand/boss-doll-blueprint-course.png') }}" alt="{{ __('Boss Doll Blueprint course on a laptop beside a pink mug and notebook') }}" width="1536" height="1024" loading="lazy" decoding="async" class="bdc-course-artwork">
             </div>
             <div class="bdc-course-steps">
                 <div class="space-y-3">
                     @foreach (marketing_items('home.blueprint.benefits') as $step)
-                        <div data-home-motion="rise" data-home-order="{{ $loop->index }}" class="flex gap-4 border p-4">
+                        <div data-home-motion="rise" data-home-order="{{ $loop->index + 2 }}" class="flex gap-4 border p-4">
                             <span class="bdc-check" aria-hidden="true">&check;</span>
                             <div><h3>{{ $step['title'] ?? '' }}</h3><p>{{ $step['body'] ?? '' }}</p></div>
                         </div>
@@ -206,11 +206,11 @@
 
     <section class="bdc-values bg-boss-pink py-20">
         <div class="mx-auto max-w-5xl px-4 text-center">
-            <p class="mb-4 text-[0.7rem] uppercase tracking-[0.3em] text-boss-gold">{{ marketing_content('home.grounded.eyebrow') }}</p>
-            <h2 data-home-motion="rise" class="font-display text-[clamp(2rem,4vw,3rem)] leading-tight text-boss-dark">{{ marketing_content('home.grounded.title') }}</h2>
+            <p data-home-motion="rise" class="mb-4 text-[0.7rem] uppercase tracking-[0.3em] text-boss-gold">{{ marketing_content('home.grounded.eyebrow') }}</p>
+            <h2 data-home-motion="rise" data-home-order="1" class="font-display text-[clamp(2rem,4vw,3rem)] leading-tight text-boss-dark">{{ marketing_content('home.grounded.title') }}</h2>
             <div class="mt-10 grid gap-4 md:grid-cols-3">
                 @foreach ($groundedCards as $item)
-                    <div data-home-motion="stack" data-home-order="{{ $loop->index }}" class="bg-white p-6 text-left shadow-luxe">
+                    <div data-home-motion="stack" data-home-order="{{ $loop->iteration + 1 }}" class="bg-white p-6 text-left shadow-luxe">
                         <h3 class="font-display text-[1.2rem] text-boss-dark">{{ $item['title'] ?? '' }}</h3>
                         <p class="mt-3 text-[0.84rem] leading-relaxed text-boss-dark/58">{{ $item['body'] ?? '' }}</p>
                     </div>
@@ -225,21 +225,23 @@
         <x-home-wave class="bdc-reviews-wave-bottom" />
         <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
             <div class="bdc-review-heading flex flex-col justify-between gap-5 md:flex-row md:items-end">
-                <div class="max-w-3xl">
+                <div data-home-motion="glide" class="max-w-3xl">
                     <p class="bdc-review-eyebrow">{{ __('Success Stories') }}</p>
-                    <h2 data-home-motion="rise" class="font-display leading-tight text-boss-dark">{{ marketing_content('home.testimonials.title') }}</h2>
+                    <h2 class="font-display leading-tight text-boss-dark">{{ marketing_content('home.testimonials.title') }}</h2>
                 </div>
-                <a href="{{ route('success-stories') }}" class="pd-cta-primary">{{ marketing_content('home.testimonials.link_label') }} <span aria-hidden="true">→</span></a>
+                <a data-home-motion="rise" data-home-order="1" href="{{ route('success-stories') }}" class="pd-cta-primary">{{ marketing_content('home.testimonials.link_label') }} <span aria-hidden="true">→</span></a>
             </div>
 
-            <x-review-photo-gallery :scrolling="true" :compact="true" />
+            <div data-home-motion="rise" data-home-order="2">
+                <x-review-photo-gallery :scrolling="true" :compact="true" />
+            </div>
         </div>
     </section>
     @endif
 
     <section id="apply" class="bdc-apply scroll-mt-24 bg-white py-24">
         <div class="mx-auto max-w-2xl px-4">
-            <div data-home-motion="fade" class="bdc-apply-introduction mb-12 text-center">
+            <div data-home-motion="rise" class="bdc-apply-introduction mb-12 text-center">
                 <p class="mb-4 text-[0.7rem] uppercase tracking-[0.3em] text-boss-rose">{{ marketing_content('home.apply.eyebrow') }}</p>
                 <h2 class="font-display text-[clamp(1.9rem,4vw,2.75rem)] text-boss-dark">@if (marketing_content('home.apply.title') === 'Fancy Becoming a Doll?'){{ __('Fancy Becoming a') }} <span class="bdc-doll-word">{{ __('Doll?') }} ♡</span>@else{{ marketing_content('home.apply.title') }}@endif</h2>
                 <p class="mx-auto mt-4 max-w-xl text-[0.9rem] leading-relaxed text-boss-dark/56">{{ marketing_content('home.apply.body') }}</p>

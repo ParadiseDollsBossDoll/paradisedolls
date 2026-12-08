@@ -50,7 +50,7 @@ test('scroll entries animate once, with bounded stagger and no permanent style c
     observer.callback(entries);
     assert.ok(f.targets.every((target) => target.calls.length === 1));
     assert.ok(f.targets[1].calls[0].options.delay > f.targets[0].calls[0].options.delay);
-    assert.ok(f.targets[7].calls[0].options.delay <= 280);
+    assert.ok(f.targets[7].calls[0].options.delay <= 440);
     assert.equal(f.targets[0].calls[0].options.fill, 'backwards');
     assert.equal(observer.observed.size, 0);
     assert.equal(f.targets[0].style, undefined);
@@ -97,15 +97,34 @@ test('keyboard focus reveals the focused card immediately', () => {
     assert.equal(f.targets[0].calls[0].animation.canceled, true);
 });
 
-test('mobile uses shorter movement and no delayed card sequence', () => {
+test('mobile uses shorter movement and a tightly bounded sequence', () => {
     const desktop = fixture();
     const mobile = fixture({ mobile: true });
     for (const f of [desktop, mobile]) {
         initHomepageMotion(f.root, f.view);
         f.observer().callback([{ target: f.targets[7], isIntersecting: true }]);
     }
-    assert.equal(mobile.targets[7].calls[0].options.delay, 0);
+    assert.ok(mobile.targets[7].calls[0].options.delay <= 90);
     assert.ok(mobile.targets[7].calls[0].options.duration < desktop.targets[7].calls[0].options.duration);
+});
+
+test('text, images and cards glide into their natural layout without permanent transforms', () => {
+    const f = fixture();
+    f.targets[0].dataset.homeMotion = 'glide';
+    f.targets[1].dataset.homeMotion = 'image';
+    initHomepageMotion(f.root, f.view);
+    f.observer().callback(f.targets.slice(0, 3).map((target) => ({ target, isIntersecting: true })));
+
+    assert.match(f.targets[0].calls[0].frames[0].transform, /translateX\(-/);
+    assert.match(f.targets[1].calls[0].frames[0].transform, /translateX\(/);
+    assert.match(f.targets[2].calls[0].frames[0].transform, /translateY\(/);
+    for (const target of f.targets.slice(0, 3)) {
+        const { frames, options } = target.calls[0];
+        assert.equal(frames.at(-1).transform, 'none');
+        assert.equal(frames.at(-1).opacity, 1);
+        assert.equal(options.fill, 'backwards');
+        assert.ok(options.duration >= 1000);
+    }
 });
 
 test('a failed animation leaves other cards working and cleanup cancels active effects', () => {
