@@ -2,6 +2,8 @@
 
 ## 2026-12-09 Original live photos and heading fidelity
 
+- Validation on `fb12e00`: gitleaks and semgrep scans clean; independent correctness/security reviewers each returned 5/5 with no findings. The quality reviewer failed on account usage quota, so the required full review panel remains incomplete. Evidence is in ignored `.greploop/photo-heading-report.md` and `.scanloop-homepage/report.json`.
+
 - Replaced substitute default/preview photos with the five unmodified public homepage assets downloaded from `https://bossdollcreators.com/storage/marketing/site-editor/`: hero `HL62MvpXkOPiA69gAKtVSBxv2lFmNsdigfFQGXWf.png`, intro `BIYwrqCZdi66g3fSAGNMrFsMlqMO2FF5821dcq5P.jpg`, villa `9lXPVBikPTGugAHgEBOEH4uUaYR7GCLl391vk1qT.png`, studio `gnUR4nQo4lt9QaciNHfe9nheWpSVbQ8SI2OAS9vI.png`, community `RauB3aEf5eI2pB4g9ciou8Jm00376P4WQ4037WNw.png`. Stored as descriptive `creator-*` files in `public/images/home/`. The live community photo has two women; it is intentionally retained rather than replacing it with the illustrative mock-up's three-person version.
 - Added self-hosted Allura for the hero script, selective curved underlines, founder brand line breaks, centered values eyebrow dividers and solid pink list ticks. Allura source: Google Fonts `https://fonts.gstatic.com/s/allura/v23/9oRPNYsQpS4zjuAPjA.ttf`; license retained beside the font (`google/fonts/ofl/allura/OFL.txt`). Font is a visual match, not a proven identification from the raster reference.
 - Saved Site Editor photo/copy selections still take precedence. Explicit local-only preview `--sync-reference-images` backs up settings before selecting reference photos; its default behavior preserves existing images. Original hero crop keeps both women visible; custom photos keep their default crop.
