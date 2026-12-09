@@ -2,6 +2,7 @@
 
 ## 2026-12-09 Original live photos and heading fidelity
 
+- Full CI exposed an older Site Editor test that expected the retired hero-to-intro image substitution. Updated it to assert that an explicitly saved legacy hero is rendered as the hero on all widths, without applying the new original-photo crop. No runtime changes were needed.
 - Validation on `fb12e00`: gitleaks and semgrep scans clean; independent correctness/security reviewers each returned 5/5 with no findings. The quality reviewer failed on account usage quota, so the required full review panel remains incomplete. Evidence is in ignored `.greploop/photo-heading-report.md` and `.scanloop-homepage/report.json`.
 
 - Replaced substitute default/preview photos with the five unmodified public homepage assets downloaded from `https://bossdollcreators.com/storage/marketing/site-editor/`: hero `HL62MvpXkOPiA69gAKtVSBxv2lFmNsdigfFQGXWf.png`, intro `BIYwrqCZdi66g3fSAGNMrFsMlqMO2FF5821dcq5P.jpg`, villa `9lXPVBikPTGugAHgEBOEH4uUaYR7GCLl391vk1qT.png`, studio `gnUR4nQo4lt9QaciNHfe9nheWpSVbQ8SI2OAS9vI.png`, community `RauB3aEf5eI2pB4g9ciou8Jm00376P4WQ4037WNw.png`. Stored as descriptive `creator-*` files in `public/images/home/`. The live community photo has two women; it is intentionally retained rather than replacing it with the illustrative mock-up's three-person version.

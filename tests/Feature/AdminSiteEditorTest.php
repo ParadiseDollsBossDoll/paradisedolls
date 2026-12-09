@@ -95,16 +95,16 @@ class AdminSiteEditorTest extends TestCase
             ->assertSee('pd-home-hero-content', false);
     }
 
-    public function test_reference_hero_uses_creator_workspace_when_original_default_is_selected(): void
+    public function test_explicitly_saved_legacy_hero_is_not_replaced_with_the_intro_photo(): void
     {
         SiteSetting::set(MarketingContent::SETTINGS_KEY, [
             'home' => ['hero' => ['image' => 'images/home/boss-doll-lounge-extended.png']],
         ]);
 
         $this->get(route('home'))->assertOk()
-            ->assertSee('media="(max-width: 767px)"', false)
-            ->assertSee(marketing_image('home.intro.image'), false)
-            ->assertDontSee('images/home/boss-doll-lounge-extended.png', false);
+            ->assertSee('src="'.asset('images/home/boss-doll-lounge-extended.png').'" alt="" class="pd-home-hero-image"', false)
+            ->assertDontSee('bdc-original-hero', false)
+            ->assertDontSee('media="(max-width: 767px)"', false);
     }
 
     public function test_home_hero_hides_the_site_editor_title_placeholder(): void
