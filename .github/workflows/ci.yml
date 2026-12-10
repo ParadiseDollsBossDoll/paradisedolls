@@ -58,7 +58,7 @@ jobs:
         run: node --test tests/ci-workflow.test.mjs
 
       - name: Check review upload controls and homepage motion
-        run: node --test tests/review-upload-editor.test.mjs tests/homepage-motion.test.mjs
+        run: node --test tests/review-upload-editor.test.mjs tests/homepage-motion.test.mjs tests/realtime-startup.test.mjs
 
       - name: Check PHP and JavaScript syntax
         run: |
