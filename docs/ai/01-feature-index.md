@@ -56,6 +56,8 @@ Withdrawal pending deployment (2026-10-04): eight SEO/guide URLs are disabled in
 
 ## Applications And Applicant Review
 
+Validation rendering (2026-12-11): shared `resources/views/components/input-error.blade.php` flattens wildcard/nested message groups, including `photos.*`, before escaped output. `tests/Feature/InputErrorRenderingTest.php` covers the component and failed upload returning a readable homepage instead of HTTP 500. This is separate from Resend DNS verification failures.
+
 Start here:
 
 - `app/Http/Controllers/ApplyController.php`

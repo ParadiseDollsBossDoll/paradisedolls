@@ -1,5 +1,12 @@
 # Change Log
 
+## 2026-12-11 Application validation error rendering
+
+- Production logs identified `htmlspecialchars(): ... array given` in `input-error.blade.php` when invalid upload errors are returned by `MessageBag::get('photos.*')` as nested arrays.
+- Flatten the message groups with Laravel's existing `Arr::flatten` before rendering; Blade escaping and validation rules are unchanged. No migration, dependencies, CSS/JS build or account changes required.
+- Regression tests reproduced the component failure and the actual invalid-photo POST/redirect/GET HTTP 500 before the fix; coverage also preserves ordinary/empty messages and escapes HTML.
+- Resend sender-domain rejection is a separate DNS issue. The dashboard marks the DKIM TXT and sending MX/TXT records failed; public lookup found the domain delegated to Wix nameservers. Restore exact dashboard record values at the authoritative DNS provider without replacing existing Google mail records. Do not claim email restored until a real delivery is checked.
+
 ## 2026-12-11 Shared menu startup and navbar logo
 
 - Finished the paused server-rendered pink logo fix for solid marketing headers. Transparent headers retain their white/pink switching; five branding tests passed (32 assertions).
