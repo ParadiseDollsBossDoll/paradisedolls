@@ -66,16 +66,18 @@
                 class="pd-marketing-navbar-logo inline-flex items-center transition-opacity duration-300 hover:opacity-85"
                 aria-label="{{ config('brand.name') }}"
             >
-                <x-brand-logo
-                    variant="horizontal_white"
-                    class="w-[112px] sm:w-[136px] lg:w-[148px]"
-                    x-show="transparent && !scrolled && !navOpen"
-                />
+                @if ($transparent)
+                    <x-brand-logo
+                        variant="horizontal_white"
+                        class="w-[112px] sm:w-[136px] lg:w-[148px]"
+                        x-show="!scrolled && !navOpen"
+                    />
+                @endif
                 <x-brand-logo
                     variant="horizontal_pink"
                     class="w-[112px] sm:w-[136px] lg:w-[148px]"
-                    x-cloak
-                    x-show="!transparent || scrolled || navOpen"
+                    :x-cloak="$transparent"
+                    :x-show="$transparent ? 'scrolled || navOpen' : null"
                 />
             </a>
 

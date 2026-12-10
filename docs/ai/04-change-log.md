@@ -1,5 +1,12 @@
 # Change Log
 
+## 2026-12-11 Shared menu startup and navbar logo
+
+- Finished the paused server-rendered pink logo fix for solid marketing headers. Transparent headers retain their white/pink switching; five branding tests passed (32 assertions).
+- Shared realtime startup guard was previously pushed in fd94699 with CI and gitleaks/semgrep checks passing. Read-only live bundle inspection still found the old unguarded app-B5ETIpgH.js; failed activation had rolled back. No production activation performed by this agent.
+- Local Edge 440px phone preview verified pink logo, public menu opening and Members navigation, admin sidebar opening/backdrop dismissal, notification panel opening and profile access. Success Stories also verified white logo at the top, pink on menu open and after scrolling. Physical Safari/model-account checks remain outstanding. Ten homepage tests (56 assertions), five branding tests (32 assertions) and fourteen frontend tests passed; Vite build passed. Independent scoped review returned no blocking or major findings.
+- Earlier root umask 077 activation instructions made generated caches root-only and caused HTTP 500. User repaired generated file ownership/modes and confirmed homepage HTTP 200. Subsequent activation must retain cache ownership; build with production settings and do not recache as root under a restrictive umask.
+
 ## 2026-12-09 Original live photos and heading fidelity
 
 - Full CI exposed an older Site Editor test that expected the retired hero-to-intro image substitution. Updated it to assert that an explicitly saved legacy hero is rendered as the hero on all widths, without applying the new original-photo crop. No runtime changes were needed.

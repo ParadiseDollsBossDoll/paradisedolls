@@ -13,6 +13,30 @@ class VisibleBrandingTest extends TestCase
 {
     use RefreshDatabase;
 
+    public function test_solid_home_navbar_renders_the_pink_logo_without_javascript(): void
+    {
+        $html = $this->get(route('home'))->assertOk()->getContent();
+        preg_match('/<a[^>]*class="pd-marketing-navbar-logo[^>]*>(.*?)<\/a>/s', $html, $logo);
+
+        $this->assertArrayHasKey(1, $logo);
+        $this->assertStringContainsString('boss-doll-creators-logo-horizontal-pink.png', $logo[1]);
+        $this->assertStringNotContainsString('horizontal-white.png', $logo[1]);
+        $this->assertStringNotContainsString('x-cloak', $logo[1]);
+        $this->assertStringNotContainsString('x-show', $logo[1]);
+    }
+
+    public function test_transparent_navbar_retains_both_logo_variants_and_scroll_switching(): void
+    {
+        $html = $this->get(route('success-stories'))->assertOk()->getContent();
+        preg_match('/<a[^>]*class="pd-marketing-navbar-logo[^>]*>(.*?)<\/a>/s', $html, $logo);
+
+        $this->assertArrayHasKey(1, $logo);
+        $this->assertStringContainsString('horizontal-white.png', $logo[1]);
+        $this->assertStringContainsString('horizontal-pink.png', $logo[1]);
+        $this->assertStringContainsString('x-show="!scrolled && !navOpen"', $logo[1]);
+        $this->assertStringContainsString('x-show="scrolled || navOpen"', $logo[1]);
+    }
+
     public function test_public_pages_use_boss_doll_creators_branding_and_keep_existing_links(): void
     {
         $this->get(route('home'))

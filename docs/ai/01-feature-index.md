@@ -6,6 +6,8 @@ Use this file as the first stop before changing a feature. Read the matching ent
 
 ## Public Marketing Site And SEO
 
+Navbar startup/logo fix (2026-12-11): `resources/js/echo.js` isolates optional realtime initialization so missing build settings cannot stop Alpine. `tests/realtime-startup.test.mjs` covers absent/throwing/configured setup. Solid marketing headers render the pink logo without JavaScript; transparent variants retain scroll/menu switching. Coverage: `VisibleBrandingTest.php`. Deployment notes: `docs/mobile-navigation-startup-fix.md`.
+
 Homepage photography/heading follow-up (2026-12-09): original public live photos are bundled in `public/images/home/creator-*`; source mapping and font provenance are in the change log. Local preview helper accepts explicit `--sync-reference-images`; normal CMS precedence remains. `home-heading` supports escaped script/underline treatments and the approved founder line breaks.
 
 Homepage reference redesign (2026-12-07): `resources/css/homepage.css`, `resources/views/home.blade.php`, `database/content/homepage-reference.php`; local content preview helper `scripts/preview-homepage-reference.php`. Coverage: `tests/Feature/HomepageRedesignTest.php`. Existing saved editor settings take precedence; no automatic production content overwrite.
