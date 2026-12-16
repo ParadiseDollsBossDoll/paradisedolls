@@ -36,3 +36,12 @@ if (! function_exists('marketing_link')) {
         return MarketingContent::link($key, $fallback);
     }
 }
+
+if (! function_exists('marketing_contact_url')) {
+    function marketing_contact_url(): string
+    {
+        $fallback = config('brand.contact_url');
+
+        return marketing_link('shared.footer.whatsapp_url', $fallback) ?: $fallback;
+    }
+}

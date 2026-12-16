@@ -98,6 +98,12 @@
                     </a>
                 @endforeach
 
+                <x-marketing-contact-link
+                    data-business-contact="desktop"
+                    class="pd-marketing-navbar-link uppercase transition-colors duration-200 hover:text-boss-gold"
+                    x-bind:class="transparent && !scrolled && !navOpen ? 'text-white/90' : 'text-boss-dark'"
+                />
+
                 <div class="relative" @click.outside="exploreOpen = false">
                     <button
                         type="button"
@@ -206,6 +212,7 @@
                         {{ $link['label'] }}
                     </a>
                 @endforeach
+                <x-marketing-contact-link data-business-contact="mobile" class="justify-start rounded px-4 py-3 text-sm font-semibold text-boss-dark hover:bg-boss-muted hover:text-boss-gold" @click="navOpen = false" />
             </div>
 
             <div @class(['grid gap-3 border-t border-boss-pink/60 px-4 pt-4 sm:px-6', 'sm:grid-cols-2' => ! $isAuthenticated])>

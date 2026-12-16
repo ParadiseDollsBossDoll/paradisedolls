@@ -1,5 +1,10 @@
 # Decisions Log
 
+## 2026-12-16 - Direct business contact
+
+- User confirmed https://wa.me/447346924436?s=p for general/brand enquiries. Reuse the existing shared footer WhatsApp editor field across all contact actions, with one brand-config fallback; saved custom destinations take precedence. No new application/contact form or mail configuration change. The user requested the actual Creators logo on the existing course laptop; retain original artwork alongside the edited derivative.
+
+
 ## 2026-12-09 - Individual Proposed Homepage Sections
 
 - Latest user-selected individual comparisons on PDF pages 2–8 supersede the earlier full-page mock-up wording/layout (including “One Mission” and side-column Blueprint benefits). Preserve the existing photos as the written PDF instructions require; mock-up artwork and type are illustrative, so do not replace original photos with generated comparison screenshots.

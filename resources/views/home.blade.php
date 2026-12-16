@@ -46,6 +46,9 @@
                     <a href="{{ marketing_link('home.hero.primary_url', '#apply') }}" class="pd-cta-primary px-9 py-3.5">{{ marketing_content('home.hero.primary_label') }}</a>
                     <a href="{{ marketing_link('home.hero.secondary_url', route('multistreaming')) }}" class="bdc-secondary">{{ marketing_content('home.hero.secondary_label') }}</a>
                 </div>
+                <div class="mt-4">
+                    <x-marketing-contact-link label="Contact Us on WhatsApp" data-business-contact="hero" class="bdc-secondary" />
+                </div>
             </div>
         </div>
         <x-home-wave class="bdc-hero-wave" />
@@ -191,7 +194,7 @@
             </div>
 
             <div data-home-motion="image" data-home-order="1" class="bdc-course-panel">
-                <img src="{{ asset('images/brand/boss-doll-blueprint-course.png') }}" alt="{{ __('Boss Doll Blueprint course on a laptop beside a pink mug and notebook') }}" width="1536" height="1024" loading="lazy" decoding="async" class="bdc-course-artwork">
+                <img src="{{ asset('images/brand/boss-doll-creators-course-laptop.png') }}" alt="{{ __('Boss Doll Creators logo on a course laptop beside a pink mug and notebook') }}" width="1536" height="1024" loading="lazy" decoding="async" class="bdc-course-artwork">
             </div>
             <div class="bdc-course-steps">
                 <div class="bdc-course-benefits">

@@ -3,6 +3,8 @@
 return [
     'name' => 'Boss Doll Creators',
 
+    'contact_url' => 'https://wa.me/447346924436?s=p',
+
     // Keep the current legal identity until the client confirms a legal-name change.
     'legal_name' => 'Paradise Dolls',
 

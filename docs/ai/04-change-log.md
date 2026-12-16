@@ -1,5 +1,12 @@
 # Change Log
 
+## 2026-12-16 - WhatsApp contact and course screen logo
+
+- Added Contact Us actions in the hero, desktop/mobile public navigation and footer, sharing one existing editable WhatsApp field and safe configured fallback.
+- Course laptop screen now uses the supplied white Boss Doll Creators logo as its edit reference; original course artwork retained. Built-in image_gen output saved as `public/images/brand/boss-doll-creators-course-laptop.png`.
+- Feature tests cover all placements, custom URL precedence and unsafe URL fallback. Local relevant suite: 18 tests/101 assertions passed; Vite build passed with existing font/chunk warnings. Desktop hero/navigation/course and 393px mobile hero/menu inspected; external wa.me chat check stopped at browser certificate error. No bypass, message send, deployment or email/DNS changes.
+
+
 ## 2026-12-11 Application validation error rendering
 
 - Production logs identified `htmlspecialchars(): ... array given` in `input-error.blade.php` when invalid upload errors are returned by `MessageBag::get('photos.*')` as nested arrays.

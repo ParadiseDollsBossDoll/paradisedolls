@@ -13,10 +13,7 @@
         ['route' => 'success-stories', 'label' => marketing_content('shared.nav.success_stories_label')],
     ];
 
-    $whatsappUrl = marketing_link('shared.footer.whatsapp_url', 'https://api.whatsapp.com/send?phone=447346924436');
-    if (preg_match('/^https?:\/\/wa\.me\/447346924436\/?$/i', $whatsappUrl)) {
-        $whatsappUrl = 'https://api.whatsapp.com/send?phone=447346924436';
-    }
+    $whatsappUrl = marketing_contact_url();
 
     $facebookUrl = marketing_link('shared.footer.facebook_url', 'https://www.facebook.com/share/19BBXuqjvS/?mibextid=wwXIfr');
     $facebookUrl = str_replace('19BXuqjvS', '19BBXuqjvS', $facebookUrl);
@@ -140,6 +137,7 @@
                             </a>
                         </li>
                     @endforeach
+                    <li><x-marketing-contact-link data-business-contact="footer" class="text-[0.8rem] text-white/70 transition-colors hover:text-boss-gold" /></li>
                 </ul>
             </div>
 

@@ -419,7 +419,7 @@ class MarketingContent
                     ['key' => 'footer.tiktok_url', 'label' => 'Footer TikTok URL', 'type' => 'url', 'default' => 'https://www.tiktok.com/@paradisedollsstreaming'],
                     ['key' => 'footer.snapchat_url', 'label' => 'Footer Snapchat URL', 'type' => 'url', 'default' => 'https://snapchat.com/t/XDWG3Kkz'],
                     ['key' => 'footer.instagram_url', 'label' => 'Footer Instagram URL', 'type' => 'url', 'default' => 'https://www.instagram.com/barbiebossdoll/'],
-                    ['key' => 'footer.whatsapp_url', 'label' => 'Footer WhatsApp URL', 'type' => 'url', 'default' => 'https://api.whatsapp.com/send?phone=447346924436'],
+                    ['key' => 'footer.whatsapp_url', 'label' => 'WhatsApp business contact URL (all public contact buttons)', 'type' => 'url', 'default' => config('brand.contact_url')],
                     ['key' => 'footer.telegram_url', 'label' => 'Footer Telegram URL', 'type' => 'url', 'default' => 'https://t.me/paradisedolls26'],
                     ['key' => 'footer.facebook_url', 'label' => 'Footer Facebook URL', 'type' => 'url', 'default' => 'https://www.facebook.com/share/19BBXuqjvS/?mibextid=wwXIfr'],
                     ['key' => 'footer.made_with_care', 'label' => 'Footer closing line', 'type' => 'text', 'default' => 'Made with care for members worldwide'],

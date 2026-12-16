@@ -6,6 +6,9 @@ Use this file as the first stop before changing a feature. Read the matching ent
 
 ## Public Marketing Site And SEO
 
+Business contact (2026-12-16): `marketing-contact-link` and `marketing_contact_url()` share the existing WhatsApp editor field for homepage hero, desktop/mobile navigation and footer. Confirmed fallback lives in `config/brand.php`. Course illustration uses `public/images/brand/boss-doll-creators-course-laptop.png`. Coverage: `MarketingContactTest.php`. See `docs/homepage-contact-update.md`.
+
+
 Navbar startup/logo fix (2026-12-11): `resources/js/echo.js` isolates optional realtime initialization so missing build settings cannot stop Alpine. `tests/realtime-startup.test.mjs` covers absent/throwing/configured setup. Solid marketing headers render the pink logo without JavaScript; transparent variants retain scroll/menu switching. Coverage: `VisibleBrandingTest.php`. Deployment notes: `docs/mobile-navigation-startup-fix.md`.
 
 Homepage photography/heading follow-up (2026-12-09): original public live photos are bundled in `public/images/home/creator-*`; source mapping and font provenance are in the change log. Local preview helper accepts explicit `--sync-reference-images`; normal CMS precedence remains. `home-heading` supports escaped script/underline treatments and the approved founder line breaks.
