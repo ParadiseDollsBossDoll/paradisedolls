@@ -132,7 +132,7 @@ class AdminSiteEditorTest extends TestCase
             ->assertSee('https://www.tiktok.com/@paradisedollsstreaming', false)
             ->assertSee('https://snapchat.com/t/XDWG3Kkz', false)
             ->assertSee('https://www.instagram.com/barbiebossdoll/', false)
-            ->assertSee('https://api.whatsapp.com/send?phone=447346924436', false)
+            ->assertSee('https://wa.me/447346924436?s=p', false)
             ->assertSee('https://t.me/paradisedolls26', false)
             ->assertSee('https://www.facebook.com/share/19BBXuqjvS/?mibextid=wwXIfr', false)
             ->assertSee('Open TikTok')
