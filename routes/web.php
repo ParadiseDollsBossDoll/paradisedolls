@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\AcademyPreviewController;
 use App\Http\Controllers\Admin\AdminAcademyFileController;
 use App\Http\Controllers\Admin\AdminApplicationController;
 use App\Http\Controllers\Admin\AdminChatterHoursController;
@@ -30,6 +31,7 @@ use App\Http\Controllers\Community\CommunityMessageController;
 use App\Http\Controllers\Community\CommunityModerationController;
 use App\Http\Controllers\Community\CommunityPresenceController;
 use App\Http\Controllers\Community\MessageReactionController;
+use App\Http\Controllers\EditablePageController;
 use App\Http\Controllers\HomeController;
 use App\Http\Controllers\MarketingPreferenceController;
 use App\Http\Controllers\Member\CourseAssetController;
@@ -51,9 +53,11 @@ use Illuminate\Support\Facades\Route;
 
 Route::get('/', HomeController::class)->name('home');
 
-Route::get('/pages/{page}', [\App\Http\Controllers\EditablePageController::class, 'show'])
+Route::get('/academy', AcademyPreviewController::class)->name('academy.preview');
+
+Route::get('/pages/{page}', [EditablePageController::class, 'show'])
     ->where('page', 'blank_page_[12]')->name('editable-page');
-Route::get('/pages/{page}/assets/{file}', [\App\Http\Controllers\EditablePageController::class, 'asset'])
+Route::get('/pages/{page}/assets/{file}', [EditablePageController::class, 'asset'])
     ->where(['page' => 'blank_page_[12]', 'file' => '[a-zA-Z0-9_-]+\.(?:jpg|jpeg|png|webp)'])->name('editable-page.asset');
 
 Route::get('/email-preferences/unsubscribe/{user}', [MarketingPreferenceController::class, 'show'])
@@ -273,7 +277,7 @@ Route::middleware(['auth', 'verified', 'admin'])->prefix('admin')->name('admin.'
         Route::patch('/chatter-reviews/{review}', [AdminChatterPerformanceReviewController::class, 'update'])->name('chatter-reviews.update');
     });
     Route::get('/site-editor', [AdminSettingsController::class, 'editMarketingContent'])->name('site-editor.edit');
-    Route::get('/site-editor/{page}/preview', [\App\Http\Controllers\EditablePageController::class, 'preview'])
+    Route::get('/site-editor/{page}/preview', [EditablePageController::class, 'preview'])
         ->where('page', 'blank_page_[12]')->name('site-editor.preview');
     Route::put('/site-editor', [AdminSettingsController::class, 'updateMarketingContent'])
         ->middleware('throttle:admin-actions')

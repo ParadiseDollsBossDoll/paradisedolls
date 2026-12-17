@@ -6,6 +6,9 @@ Use this file as the first stop before changing a feature. Read the matching ent
 
 ## Public Marketing Site And SEO
 
+Academy private preview (2026-12-18): `/academy`, `AcademyPreviewController`, `marketing/academy.blade.php`, scoped `academy.css`. Existing full application is shared through `partials/mentorship-application.blade.php`. Referral CTAs and independent form are disabled pending the URL; production preview is admin-only. Coverage: `AcademyPreviewTest`. See `docs/academy-preview.md`.
+
+
 Business contact (2026-12-16): `marketing-contact-link` and `marketing_contact_url()` share the existing WhatsApp editor field for homepage hero, desktop/mobile navigation and footer. Confirmed fallback lives in `config/brand.php`. Course illustration uses `public/images/brand/boss-doll-creators-course-laptop.png`. Coverage: `MarketingContactTest.php`. See `docs/homepage-contact-update.md`.
 
 

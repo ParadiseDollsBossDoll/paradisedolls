@@ -1,5 +1,9 @@
 # Change Log
 
+## 2026-12-18 ? Academy private preview
+
+Added the separate Academy page from the 16 December PDF, retaining homepage copy/layout, shared navigation/footer and full mentorship application processing. Referral URL remains missing, so the independent intake is a disabled visual preview with no account creation or course grants. Dark referral explanation and light pathway cards follow the written brief. Current photos and missing Why introduction are interim. Relevant 55 tests/325 assertions passed; build and targeted Pint passed. Desktop and 393px phone hero/pathways/form anchor inspected. Not deployed.
+
 ## 2026-12-16 - WhatsApp contact and course screen logo
 
 - Added Contact Us actions in the hero, desktop/mobile public navigation and footer, sharing one existing editable WhatsApp field and safe configured fallback.
