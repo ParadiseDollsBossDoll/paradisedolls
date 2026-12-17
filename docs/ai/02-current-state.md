@@ -1,5 +1,7 @@
 # Current State
 
+- 2026-12-18: Academy private preview implemented at `/academy` from Kayla's 16 December PDF. Existing homepage retained; full application extracted unchanged into a shared partial. Referral URL missing: both referral CTAs and independent intake are disabled previews, with no account creation or course grants. Production preview is admin-only; no navigation/sitemap exposure. Existing photos and missing Why introduction remain interim. Relevant 55 tests/325 assertions, targeted Pint, Vite build, desktop/393px browser anchors and CI 50146378020 passed. Scoped gitleaks/Semgrep passed configured checks. Not deployed. See `docs/academy-preview.md`.
+
 - 2026-12-16: Added general/business WhatsApp contact in homepage hero, desktop/mobile public navigation and footer, sharing the existing editor field and confirmed brand fallback. Course laptop displays the Creators logo using an edited illustration; original retained. Relevant18tests/101assertions and build passed; desktop/mobile placement checked. External wa.me browser check hit a certificate error. Configured scoped security checks and independent review5/5 passed; CI tracks the task branch head. Not deployed. See docs/homepage-contact-update.md.
 
 
