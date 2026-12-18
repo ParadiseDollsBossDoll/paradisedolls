@@ -14,6 +14,7 @@ class AcademyPreviewTest extends TestCase
     {
         $response = $this->get('/academy');
         $response->assertOk()->assertHeader('X-Robots-Tag', 'noindex, nofollow');
+        $response->assertDontSee('Academy preview · Final logo and replacement photos');
         $html = $response->getContent();
         $position = -1;
         foreach (['BOSS DOLL ACADEMY', 'How the Academy Works', 'Why Boss Doll Academy', 'The Art of Being Spoiled.', 'Real Knowledge. Real Experience.', 'Discover Your Possibilities', 'Free Means Free.', 'id="academy-register"', 'Choose Your Own Path, Doll.', 'id="apply"'] as $section) {

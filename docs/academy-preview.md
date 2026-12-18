@@ -21,3 +21,7 @@ Detailed follow-up plan and source provenance: `docs/academy-referral-completion
 ## Security scan scope
 
 The code commit passed the configured current-diff gitleaks and Semgrep checks. The required full-history scan found six historical credential findings in old `.env` / `.env.example` commits. Prior notes report old credentials revoked, but this run does not independently verify revocation. These historical findings remain unresolved release checks; the full history is not described as clean. No current credentials or private uploads were committed.
+
+## Preview notice removal
+
+Removed the visible approval/photo notice at the user's request. Preview access restrictions remain unchanged. The existing page-render regression failed while the notice was present, then all four Academy preview tests passed (52 assertions) after removal.

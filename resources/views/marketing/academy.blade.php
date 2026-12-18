@@ -1,8 +1,5 @@
 <x-layouts.marketing :transparentNav="false" :title="config('academy.published') ? 'Boss Doll Academy' : 'Boss Doll Academy — Private Preview'" description="Free online creator training with Boss Doll Academy.">
     <div class="bdc-academy">
-        @unless (config('academy.published'))
-            <aside class="academy-preview-note" aria-label="Preview status">Academy preview · Final logo and replacement photos are awaiting Kayla’s approval.</aside>
-        @endunless
         <section class="academy-hero">
             <img class="academy-hero-photo" src="{{ marketing_image('academy.hero.image') }}" alt="" fetchpriority="high">
             <div class="academy-wrap academy-hero-copy">
