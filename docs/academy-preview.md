@@ -11,3 +11,11 @@ Preview limitations: no referral URL supplied. Independent registration is a dis
 No deployment or public navigation link is authorized. Production access is restricted to administrators; local/testing environments support guest preview. The route sends noindex headers. Existing mentorship submissions continue through the existing application endpoint.
 
 Package source consulted: installed Laravel `vendor/laravel/framework/src/Illuminate/View/Concerns/ManagesComponents.php` (Blade composition); no new dependency.
+
+## Validation and review status
+
+Code commit `46f3bc4`: relevant PHPUnit run passed (55 tests, 325 assertions); Academy rerun passed (3 tests, 44 assertions). Targeted Pint and Vite production build passed. Desktop and 393px phone hero, pathway cards and mentorship anchor checked in Edge. Shared application section was compared exactly against the previous homepage. No production deployment.
+
+Scanloop passed configured gitleaks and Semgrep checks on the code commit; no dependency files changed, so dependency scanning was not applicable. Runtime reviewers reported 5/5 with no findings for correctness, security and quality; the security reply coverage format was rejected by the review runner. The remaining presentation panel and security schema correction could not finish because the reviewer account reached its usage limit. The full independent review gate is therefore INCOMPLETE, not passed.
+
+CI passed on code commit `46f3bc4` and notes commit `dbc9f0f` (run 50147671337). Referral intake, staff notifications, approval and independent course access are not implemented by this visual preview. Publication still needs the URL, referral terms check, final photos/intro and completed review.
