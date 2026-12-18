@@ -2,7 +2,7 @@
 
 ## 2026-12-18 ? Academy referral and intake follow-up
 
-Wired the exact supplied referral URL to both actions, replaced active Doll After Dark navigation/editor/route with Academy, and applied the confirmed introduction. Added separate registration and business enquiries with durable admin inbox, business email queueing, consent, CSRF/throttle/honeypot validation and evidence-based manual review statuses. No automatic accounts or course grants. Existing full mentorship processing retained. 69 relevant tests/452 assertions, Pint and build passed. Local-only additive migration applied. Fresh browser checks blocked by computer-use timeout; actual mailbox delivery and third-party signup unverified. Not deployed.
+Wired the exact supplied referral URL to both actions, replaced active Doll After Dark navigation/editor/route with Academy, and applied the confirmed introduction. Added separate registration and business enquiries with durable admin inbox, business email queueing, consent, CSRF/throttle/honeypot validation and evidence-based manual review statuses. No automatic accounts or course grants. Existing full mentorship processing retained. 69 relevant tests/452 assertions, Pint and build passed. Local-only additive migration applied. Browser connection recovered: desktop/393px enabled registration/enquiry layouts checked. Fixed minor staff validation input recovery with failing-then-passing coverage. Actual mailbox delivery and third-party signup unverified. Current-diff scanners passed; full history retains six older credential findings and remaining review panel is quota-blocked. Not deployed.
 
 ## 2026-12-18 ? Academy private preview
 

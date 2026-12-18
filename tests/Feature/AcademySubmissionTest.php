@@ -106,6 +106,24 @@ class AcademySubmissionTest extends TestCase
         Mail::assertNothingQueued();
     }
 
+    public function test_invalid_staff_review_keeps_input_only_on_its_own_record(): void
+    {
+        Mail::fake();
+        $this->post('/academy/register', $this->registration());
+        $first = AcademySubmission::firstOrFail();
+        $this->post('/academy/register', $this->registration());
+        $second = AcademySubmission::latest('id')->firstOrFail();
+        $this->actingAs(User::factory()->create(['role' => 'admin']));
+        $notes = str_repeat('Evidence ', 260);
+        $this->from('/admin/academy-submissions')->patch('/admin/academy-submissions/'.$first->id, [
+            'submission_id' => (string) $first->id, 'status' => 'verified', 'review_notes' => $notes,
+        ])->assertSessionHasErrors('review_notes');
+        $html = $this->get('/admin/academy-submissions')->assertOk()->getContent();
+        $this->assertMatchesRegularExpression('/id="submission-status-'.$first->id.'"[^>]*>\s*<option value="pending"[^>]*>Pending<\/option>\s*<option value="verified"\s+selected/s', $html);
+        $this->assertStringContainsString(trim($notes), $html);
+        $this->assertMatchesRegularExpression('/id="submission-status-'.$second->id.'"[^>]*>\s*<option value="pending"\s+selected/s', $html);
+    }
+
     public function test_submission_throttling_and_provider_failure_do_not_lose_the_inbox_record(): void
     {
         Mail::fake();

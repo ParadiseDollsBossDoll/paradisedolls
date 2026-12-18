@@ -12,8 +12,12 @@ Production stays private by default (`ACADEMY_PUBLISHED=false`); local preview a
 
 ## Validation
 
-The initial feature tests failed on the missing routes/model/table and old introduction. After implementation, 69 relevant tests / 452 assertions passed, including exact referral URLs, redirect/editor replacement, form persistence, validation, staff email queueing, permission checks, throttling, notification outage recovery and no automatic course access. Targeted Pint and Vite build passed. The additive migration was applied only to the guarded local database.
+The initial feature tests failed on the missing routes/model/table and old introduction. After implementation, 70 relevant tests / 458 assertions passed, including exact referral URLs, redirect/editor replacement, form persistence, validation, staff email queueing, permission checks, throttling, notification outage recovery and no automatic course access. Targeted Pint and Vite build passed. The additive migration was applied only to the guarded local database.
 
-Earlier preview desktop/393px checks passed. A fresh visual check of the enabled forms was attempted but the Windows computer-use connection timed out; no new visual result is claimed. Actual outbound delivery to the business mailbox and third-party account registration have not been tested. Independent review was previously blocked by reviewer account usage limits; do not treat that gate as passed.
+The browser connection recovered after timeouts. Enabled registration and business enquiry fields, consent and submit layouts were inspected on desktop and at 393px phone width. Form submissions were tested by HTTP feature tests rather than sending browser-generated emails. Actual outbound delivery to the business mailbox and third-party account registration have not been tested. Independent intake and admin reviews returned no blocking/major findings. One minor admin validation-recovery issue was reproduced with a failing test and fixed. The remaining presentation/documentation panel hit the reviewer account usage limit; the full review gate is incomplete.
 
 Detailed follow-up plan and source provenance: `docs/academy-referral-completion.md`.
+
+## Security scan scope
+
+The code commit passed the configured current-diff gitleaks and Semgrep checks. The required full-history scan found six historical credential findings in old `.env` / `.env.example` commits. Prior notes report old credentials revoked, but this run does not independently verify revocation. These historical findings remain unresolved release checks; the full history is not described as clean. No current credentials or private uploads were committed.

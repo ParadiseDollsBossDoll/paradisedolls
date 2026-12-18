@@ -10,6 +10,11 @@
         @if (session('status'))<p role="status">{{ session('status') }}</p>@endif
         <x-input-error :messages="$errors->all()" />
         @forelse ($submissions as $submission)
+            @php
+                $recoverReview = (string) old('submission_id') === (string) $submission->id;
+                $reviewStatus = $recoverReview ? old('status', $submission->status) : $submission->status;
+                $reviewNotes = $recoverReview ? old('review_notes', $submission->review_notes) : $submission->review_notes;
+            @endphp
             <article class="rounded-xl border border-white/20 bg-boss-panel p-6 space-y-4">
                 <h2 class="text-xl font-bold">{{ $submission->name }} · {{ ucfirst($submission->type) }}</h2>
                 <dl class="space-y-2 break-words">
@@ -22,14 +27,15 @@
                 </dl>
                 <form method="POST" action="{{ route('admin.academy-submissions.update', $submission) }}" class="space-y-4">
                     @csrf @method('PATCH')
+                    <input type="hidden" name="submission_id" value="{{ $submission->id }}">
                     <label class="block" for="submission-status-{{ $submission->id }}">Status</label>
                     <select class="pd-input" name="status" id="submission-status-{{ $submission->id }}">
                         @foreach ($submission->type === 'registration' ? ['pending', 'verified', 'rejected'] : ['pending', 'resolved'] as $status)
-                            <option value="{{ $status }}" @selected($submission->status === $status)>{{ ucfirst($status) }}</option>
+                            <option value="{{ $status }}" @selected($reviewStatus === $status)>{{ ucfirst($status) }}</option>
                         @endforeach
                     </select>
                     <label class="block" for="submission-review-{{ $submission->id }}">Review notes / verification evidence</label>
-                    <textarea class="pd-input w-full" name="review_notes" id="submission-review-{{ $submission->id }}" rows="3" maxlength="2000">{{ $submission->review_notes }}</textarea>
+                    <textarea class="pd-input w-full" name="review_notes" id="submission-review-{{ $submission->id }}" rows="3" maxlength="2000">{{ $reviewNotes }}</textarea>
                     <button class="pd-btn-primary" type="submit">Save Review</button>
                 </form>
             </article>
