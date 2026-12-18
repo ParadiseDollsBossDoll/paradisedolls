@@ -10,85 +10,50 @@ use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\Storage;
 use Tests\TestCase;
 
+// Retains the legacy test path while checking its replacement and saved-data preservation.
 class DollAfterDarkEditorTest extends TestCase
 {
     use RefreshDatabase;
 
-    public function test_admin_can_open_doll_after_dark_editor(): void
+    public function test_editor_replaces_the_retired_page_with_academy(): void
     {
+        $this->assertArrayNotHasKey('doll_after_dark', MarketingContent::pages());
         $this->actingAs(User::factory()->create(['role' => 'admin']))
-            ->get(route('admin.site-editor.edit', ['page' => 'doll_after_dark']))
-            ->assertOk()->assertSee('name="content[doll_after_dark][hero__body]"', false)
-            ->assertSee('name="image_files[doll_after_dark][angel__image]"', false)
-            ->assertSee('name="content[doll_after_dark][faq__items][0][question]"', false);
+            ->get(route('admin.site-editor.edit', ['page' => 'academy']))
+            ->assertOk()->assertSee('name="content[academy][introduction]"', false)
+            ->assertSee('name="image_files[academy][hero__image]"', false)
+            ->assertDontSee('Doll After Dark');
+        $this->get(route('doll-after-dark'))->assertRedirect(route('academy.preview'));
     }
 
-    public function test_saved_text_lists_faqs_and_images_reach_public_page_without_changing_other_pages(): void
+    public function test_saved_academy_content_and_image_render_without_overwriting_home_or_legacy_data(): void
     {
         Storage::fake('public');
-        SiteSetting::set(MarketingContent::SETTINGS_KEY, ['home' => ['hero' => ['title' => 'Keep home']]]);
+        SiteSetting::set(MarketingContent::SETTINGS_KEY, ['home' => ['hero' => ['title' => 'Keep home']], 'doll_after_dark' => ['hero' => ['title' => 'Retained archive']]]);
         $input = [];
-        foreach (MarketingContent::pages()['doll_after_dark']['fields'] ?? [] as $field) {
-            $value = $field['default'];
-            $input[MarketingContent::fieldId($field['key'])] = $field['type'] === 'list' ? implode("\n", $value) : $value;
+        foreach (MarketingContent::pages()['academy']['fields'] as $field) {
+            $input[MarketingContent::fieldId($field['key'])] = $field['default'];
         }
-        $input['hero__body'] = 'An updated introduction';
-        $input['styles__items'] = "First style\nSecond style";
-        $input['faq__items'] = [['question' => 'Updated question?', 'answer' => 'Updated answer.']];
+        $input['introduction'] = 'Updated Academy introduction';
+        $input['why__body'] = 'Updated Academy mission';
         $this->actingAs(User::factory()->create(['role' => 'admin']))
             ->put(route('admin.site-editor.update'), [
-                '_page' => 'doll_after_dark',
-                'content' => ['doll_after_dark' => $input],
-                'image_files' => ['doll_after_dark' => ['hero__image' => UploadedFile::fake()->createWithContent('hero.png', base64_decode('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+aD1sAAAAASUVORK5CYII='))]],
-            ])->assertSessionHasNoErrors()->assertRedirect(route('admin.site-editor.edit', ['page' => 'doll_after_dark']));
+                '_page' => 'academy', 'content' => ['academy' => $input],
+                'image_files' => ['academy' => ['hero__image' => UploadedFile::fake()->createWithContent('hero.png', base64_decode('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+aD1sAAAAASUVORK5CYII='))]],
+            ])->assertSessionHasNoErrors()->assertRedirect(route('admin.site-editor.edit', ['page' => 'academy']));
         $settings = SiteSetting::get(MarketingContent::SETTINGS_KEY, []);
         $this->assertSame('Keep home', data_get($settings, 'home.hero.title'));
-        $image = data_get($settings, 'doll_after_dark.hero.image');
+        $this->assertSame('Retained archive', data_get($settings, 'doll_after_dark.hero.title'));
+        $image = data_get($settings, 'academy.hero.image');
         Storage::disk('public')->assertExists($image);
-        $this->get(route('doll-after-dark'))->assertOk()
-            ->assertSee('An updated introduction')->assertSee('First style')->assertSee('Second style')
-            ->assertSee('Updated question?')->assertSee('Updated answer.')
-            ->assertSee('/storage/'.$image, false)->assertSee('data-pd-marketing-navbar', false)
-            ->assertSee('href="'.route('apply').'"', false)
-            ->assertSee('COURSE COMING SOON')->assertSee('disabled', false);
+        $this->get('/academy')->assertOk()->assertSee('Updated Academy introduction')->assertSee('Updated Academy mission')->assertSee('/storage/'.$image, false)->assertDontSee('Retained archive');
     }
 
-    public function test_non_admin_cannot_edit_the_page(): void
+    public function test_non_admin_cannot_edit_and_saved_content_is_escaped(): void
     {
         $this->actingAs(User::factory()->create(['role' => 'model']))
-            ->put(route('admin.site-editor.update'), ['_page' => 'doll_after_dark'])
-            ->assertForbidden();
-    }
-
-    public function test_all_editor_fields_are_rendered_and_html_is_escaped(): void
-    {
-        $settings = [];
-        $expected = [];
-        foreach (MarketingContent::pages()['doll_after_dark']['fields'] as $index => $field) {
-            $marker = 'Edited field '.$index;
-            $value = $marker;
-            if ($field['type'] === 'image') {
-                $value = 'images/custom-'.$index.'.png';
-            } elseif ($field['type'] === 'list') {
-                $value = [$marker];
-            } elseif ($field['type'] === 'cards') {
-                $value = [['question' => $marker, 'answer' => 'Edited answer']];
-            }
-            data_set($settings, 'doll_after_dark.'.$field['key'], $value);
-            $expected[] = $field['type'] === 'image' ? 'images/custom-'.$index.'.png' : $marker;
-        }
-        SiteSetting::set(MarketingContent::SETTINGS_KEY, $settings);
-        $response = $this->get(route('doll-after-dark'))->assertOk();
-        foreach ($expected as $value) {
-            $response->assertSee($value);
-        }
-        data_set($settings, 'doll_after_dark.hero.body', '<script>alert(1)</script>');
-        data_set($settings, 'doll_after_dark.faq.items', [['question' => '<img src=x onerror=alert(1)>', 'answer' => '<b>Plain text</b>']]);
-        SiteSetting::set(MarketingContent::SETTINGS_KEY, $settings);
-        $this->get(route('doll-after-dark'))->assertOk()
-            ->assertSee('&lt;script&gt;alert(1)&lt;/script&gt;', false)
-            ->assertSee('&lt;img src=x onerror=alert(1)&gt;', false)
-            ->assertDontSee('<script>alert(1)</script>', false)
-            ->assertDontSee('<img src=x onerror=alert(1)>', false);
+            ->put(route('admin.site-editor.update'), ['_page' => 'academy'])->assertForbidden();
+        SiteSetting::set(MarketingContent::SETTINGS_KEY, ['academy' => ['introduction' => '<script>alert(1)</script>', 'why' => ['body' => '<img src=x onerror=alert(1)>']]]);
+        $this->get('/academy')->assertOk()->assertSee('&lt;script&gt;alert(1)&lt;/script&gt;', false)->assertSee('&lt;img src=x onerror=alert(1)&gt;', false)->assertDontSee('<script>alert(1)</script>', false);
     }
 }

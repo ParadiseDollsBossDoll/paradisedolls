@@ -1,5 +1,9 @@
 # Change Log
 
+## 2026-12-18 ? Academy referral and intake follow-up
+
+Wired the exact supplied referral URL to both actions, replaced active Doll After Dark navigation/editor/route with Academy, and applied the confirmed introduction. Added separate registration and business enquiries with durable admin inbox, business email queueing, consent, CSRF/throttle/honeypot validation and evidence-based manual review statuses. No automatic accounts or course grants. Existing full mentorship processing retained. 69 relevant tests/452 assertions, Pint and build passed. Local-only additive migration applied. Fresh browser checks blocked by computer-use timeout; actual mailbox delivery and third-party signup unverified. Not deployed.
+
 ## 2026-12-18 ? Academy private preview
 
 Added the separate Academy page from the 16 December PDF, retaining homepage copy/layout, shared navigation/footer and full mentorship application processing. Referral URL remains missing, so the independent intake is a disabled visual preview with no account creation or course grants. Dark referral explanation and light pathway cards follow the written brief. Current photos and missing Why introduction are interim. Relevant 55 tests/325 assertions passed; build and targeted Pint passed. Desktop and 393px phone hero/pathways/form anchor inspected. Not deployed.

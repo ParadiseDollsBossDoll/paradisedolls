@@ -1,21 +1,19 @@
-# Academy preview — 18 December 2026
+# Academy review preview
 
-Goal: a separate private Academy preview following Kayla's 16 December PDF, with the existing marketing brand, photos, navigation and footer. Homepage appearance and application processing stay unchanged.
+## Current state ? 18 December 2026
 
-Files: Academy controller/route, Blade view and scoped CSS, shared mentorship form partial, feature tests and project memory.
+Kayla's exact creator referral URL is configured in `config/academy.php` and used by both external registration actions in new tabs. Public labels use ?our designated referral link?. The introduction is ?Boss Doll Creators Presents Boss Doll Academy.?
 
-Checks: prove the missing route fails first; cover preview access, referral buttons disabled, section order, full shared mentorship fields and homepage regression; run relevant application tests, Pint, Vite build, desktop/phone browser checks, scanloop and independent review, then push and check CI.
+The Academy replaces the active Doll After Dark page: the legacy URL redirects to `/academy`; navigation and Site Editor use Boss Doll Academy. Retired settings and original photo files are retained without being rendered. The old URL has been removed from the static sitemap; add Academy's canonical URL only at approved publication.
 
-Preview limitations: no referral URL supplied. Independent registration is a disabled form preview; it does not collect data, notify staff or grant training access. Real referral intake and manual approval must be implemented/tested before publication. Referral payout wording needs checking against the platform terms. The separate original Why Academy introduction is missing; use the supplied mission copy as interim wording. All photos are interim existing assets.
+The independent registration and business enquiry forms save to the admin-only Academy Inbox, validate separately and use CSRF, consent, honeypot and throttling. Submissions notify admins and queue email to `admin@bossdollcreators.com`, independently of the legacy onboarding recipient. Notification outages do not remove saved submissions. Staff record the referral check and mark verified/rejected; enquiries can be resolved. Neither submission nor verification creates accounts, enrolments or managed-model applications. Staff must arrange member access separately after verification. The full existing mentorship form still posts through its original workflow.
 
-No deployment or public navigation link is authorized. Production access is restricted to administrators; local/testing environments support guest preview. The route sends noindex headers. Existing mentorship submissions continue through the existing application endpoint.
+Production stays private by default (`ACADEMY_PUBLISHED=false`); local preview and authenticated administrators can review it. Both GET and POST share the same access rule. Publication requires a separate explicit deployment decision, final logo/photos, payout-terms confirmation and completed review. This change does not migrate the whole system's mail identities, DNS, passwords or legal identity.
 
-Package source consulted: installed Laravel `vendor/laravel/framework/src/Illuminate/View/Concerns/ManagesComponents.php` (Blade composition); no new dependency.
+## Validation
 
-## Validation and review status
+The initial feature tests failed on the missing routes/model/table and old introduction. After implementation, 69 relevant tests / 452 assertions passed, including exact referral URLs, redirect/editor replacement, form persistence, validation, staff email queueing, permission checks, throttling, notification outage recovery and no automatic course access. Targeted Pint and Vite build passed. The additive migration was applied only to the guarded local database.
 
-Code commit `46f3bc4`: relevant PHPUnit run passed (55 tests, 325 assertions); Academy rerun passed (3 tests, 44 assertions). Targeted Pint and Vite production build passed. Desktop and 393px phone hero, pathway cards and mentorship anchor checked in Edge. Shared application section was compared exactly against the previous homepage. No production deployment.
+Earlier preview desktop/393px checks passed. A fresh visual check of the enabled forms was attempted but the Windows computer-use connection timed out; no new visual result is claimed. Actual outbound delivery to the business mailbox and third-party account registration have not been tested. Independent review was previously blocked by reviewer account usage limits; do not treat that gate as passed.
 
-Scanloop passed configured gitleaks and Semgrep checks on the code commit; no dependency files changed, so dependency scanning was not applicable. Runtime reviewers reported 5/5 with no findings for correctness, security and quality; the security reply coverage format was rejected by the review runner. The remaining presentation panel and security schema correction could not finish because the reviewer account reached its usage limit. The full independent review gate is therefore INCOMPLETE, not passed.
-
-CI passed on code commit `46f3bc4` and notes commit `dbc9f0f` (run 50147671337). Referral intake, staff notifications, approval and independent course access are not implemented by this visual preview. Publication still needs the URL, referral terms check, final photos/intro and completed review.
+Detailed follow-up plan and source provenance: `docs/academy-referral-completion.md`.

@@ -1,7 +1,9 @@
 <?php
 
 use App\Http\Controllers\AcademyPreviewController;
+use App\Http\Controllers\AcademySubmissionController;
 use App\Http\Controllers\Admin\AdminAcademyFileController;
+use App\Http\Controllers\Admin\AdminAcademySubmissionController;
 use App\Http\Controllers\Admin\AdminApplicationController;
 use App\Http\Controllers\Admin\AdminChatterHoursController;
 use App\Http\Controllers\Admin\AdminChatterHoursExportController;
@@ -54,6 +56,8 @@ use Illuminate\Support\Facades\Route;
 Route::get('/', HomeController::class)->name('home');
 
 Route::get('/academy', AcademyPreviewController::class)->name('academy.preview');
+Route::post('/academy/register', [AcademySubmissionController::class, 'register'])->middleware('throttle:5,1')->name('academy.register');
+Route::post('/academy/contact', [AcademySubmissionController::class, 'contact'])->middleware('throttle:5,1')->name('academy.contact');
 
 Route::get('/pages/{page}', [EditablePageController::class, 'show'])
     ->where('page', 'blank_page_[12]')->name('editable-page');
@@ -74,7 +78,7 @@ Route::view('/work-from-home', 'marketing.work-from-home')->name('work-from-home
 Route::view('/work-from-paradise', 'marketing.work-from-paradise')->name('work-from-paradise');
 Route::view('/perks', 'marketing.perks')->name('perks');
 Route::view('/multistreaming', 'marketing.multistreaming')->name('multistreaming');
-Route::view('/doll-after-dark', 'marketing.doll-after-dark')->name('doll-after-dark');
+Route::get('/doll-after-dark', fn () => redirect()->route('academy.preview'))->name('doll-after-dark');
 // Withdrawn pending client/head-office approval; retain templates for private review.
 foreach ([
     'webcam-jobs',
@@ -246,6 +250,8 @@ Route::middleware(['auth', 'verified'])->prefix('notifications')->name('notifica
 });
 
 Route::middleware(['auth', 'verified', 'admin'])->prefix('admin')->name('admin.')->group(function () {
+    Route::get('/academy-submissions', [AdminAcademySubmissionController::class, 'index'])->name('academy-submissions.index');
+    Route::patch('/academy-submissions/{submission}', [AdminAcademySubmissionController::class, 'update'])->middleware('throttle:admin-actions')->name('academy-submissions.update');
     Route::get('/', AdminDashboardController::class)->name('dashboard');
     Route::get('/chatter-hours', [AdminChatterHoursController::class, 'index'])->name('chatter-hours.index');
     Route::get('/chatter-hours/attendance', [AdminChatterHoursController::class, 'attendance'])->name('chatter-hours.attendance');

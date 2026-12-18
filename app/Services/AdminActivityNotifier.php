@@ -22,6 +22,7 @@ class AdminActivityNotifier
         ?string $emailSubject = null,
         array $details = [],
         string $actionLabel = 'Open in admin',
+        ?string $emailRecipient = null,
     ): void {
         User::query()
             ->where('role', 'admin')
@@ -36,7 +37,7 @@ class AdminActivityNotifier
             return;
         }
 
-        $email = config('paradise.onboarding_email');
+        $email = $emailRecipient ?? config('paradise.onboarding_email');
         if (! filled($email)) {
             return;
         }

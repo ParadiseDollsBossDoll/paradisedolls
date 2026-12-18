@@ -1,5 +1,9 @@
 # Decisions Log
 
+## 2026-12-18 ? Academy replaces the legacy creator page
+
+Kayla's follow-up clarifies that the homepage is the layout master while the current Doll After Dark entry becomes Academy. Preserve the actual homepage. Use the exact user-supplied creator referral URL in both buttons, with generic public labels. Independent submissions record pending referrals for staff; do not create managed accounts or grant courses automatically. New Academy enquiry/registration notices use the confirmed business mailbox; global mail/DNS migration is separate. Original retired settings/assets remain archived rather than deleted. Publication remains gated pending approval.
+
 ## 2026-12-16 - Direct business contact
 
 - User confirmed https://wa.me/447346924436?s=p for general/brand enquiries. Reuse the existing shared footer WhatsApp editor field across all contact actions, with one brand-config fallback; saved custom destinations take precedence. No new application/contact form or mail configuration change. The user requested the actual Creators logo on the existing course laptop; retain original artwork alongside the edited derivative.

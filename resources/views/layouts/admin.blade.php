@@ -10,6 +10,13 @@
 
     $links = [
         [
+            'route' => 'admin.academy-submissions.index',
+            'label' => __('Academy Inbox'),
+            'active' => request()->routeIs('admin.academy-submissions.*'),
+            'icon' => 'applications',
+            'count' => 0,
+        ],
+        [
             'route'  => 'admin.dashboard',
             'label'  => __('Overview'),
             'active' => request()->routeIs('admin.dashboard'),

@@ -6,7 +6,7 @@ Use this file as the first stop before changing a feature. Read the matching ent
 
 ## Public Marketing Site And SEO
 
-Academy private preview (2026-12-18): `/academy`, `AcademyPreviewController`, `marketing/academy.blade.php`, scoped `academy.css`. Existing full application is shared through `partials/mentorship-application.blade.php`. Referral CTAs and independent form are disabled pending the URL; production preview is admin-only. Coverage: `AcademyPreviewTest`. See `docs/academy-preview.md`.
+Academy replacement/referral (2026-12-18): `/academy` replaces the active Doll After Dark entry; legacy URL redirects and original settings remain archived. `AcademyPreviewController`, `AcademySubmissionController`, `AdminAcademySubmissionController`, `AcademySubmission`, `Support/Academy`, `config/academy.php`, `academy-intake-form` and `admin/academy-submissions/index` own the preview, two intakes and manual review. New forms notify the confirmed business inbox, never grant access/create accounts. Additive `create_academy_submissions_table` migration required. Private by default; no deployment. Tests: `AcademySubmissionTest`, `AcademyPreviewTest`, retained legacy page/editor contract tests. See `docs/academy-preview.md`.
 
 
 Business contact (2026-12-16): `marketing-contact-link` and `marketing_contact_url()` share the existing WhatsApp editor field for homepage hero, desktop/mobile navigation and footer. Confirmed fallback lives in `config/brand.php`. Course illustration uses `public/images/brand/boss-doll-creators-course-laptop.png`. Coverage: `MarketingContactTest.php`. See `docs/homepage-contact-update.md`.
@@ -30,10 +30,7 @@ Public typography and review carousel (2026-12-08): `pd-marketing-site` scopes s
 
 Google migration: `public/robots.txt`, `public/sitemap.xml`, `tests/Feature/GoogleDomainIndexingTest.php` and `docs/google-domain-migration.md`. Sitemap includes only eight approved public canonical pages; Google account operations remain separate/manual.
 
-Doll After Dark: `/doll-after-dark`, `resources/views/marketing/doll-after-dark.blade.php`,
-`resources/css/doll-after-dark.css`, and client-supplied `public/images/doll-after-dark/`.
-Uses shared navigation; agency CTA links to the existing application and the course is not purchasable.
-Site Editor fields/defaults live in `MarketingContent::dollAfterDarkPage()`; the public template reads the shared marketing helpers. Regression coverage: `tests/Feature/DollAfterDarkEditorTest.php`.
+Legacy creator page: `/doll-after-dark` now redirects to Academy. Its original template/photos and stored content are retained as archives; the active editor definition is `MarketingContent::academyPage()`.
 
 Start here:
 

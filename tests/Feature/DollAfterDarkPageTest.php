@@ -9,16 +9,17 @@ class DollAfterDarkPageTest extends TestCase
 {
     use RefreshDatabase;
 
-    public function test_page_uses_shared_navigation_and_real_application_link(): void
+    public function test_legacy_page_redirects_to_academy_with_shared_navigation_and_full_application(): void
     {
-        $this->get('/doll-after-dark')->assertOk()
+        $this->get('/doll-after-dark')->assertRedirect(route('academy.preview'));
+        $this->get('/academy')->assertOk()
             ->assertSee('data-pd-marketing-navbar', false)
-            ->assertSee('Doll After Dark')
-            ->assertSee('Which Doll are you?')
-            ->assertSee('href="'.route('apply').'"', false)
-            ->assertSee('APPLY TO THE AGENCY')
-            ->assertSee('COURSE COMING SOON')
-            ->assertSee('disabled', false)
+            ->assertSee('BOSS DOLL ACADEMY')
+            ->assertDontSee('Doll After Dark')
+            ->assertSee('action="'.route('apply.store').'"', false)
+            ->assertSee('Apply for Mentorship')
+            ->assertSee('action="'.route('academy.register').'"', false)
+            ->assertSee('action="'.route('academy.contact').'"', false)
             ->assertDontSee('JOIN THE COURSE WAITLIST')
             ->assertDontSee('Show layout notes')
             ->assertDontSee('PRIVATE PAGE CONCEPT');

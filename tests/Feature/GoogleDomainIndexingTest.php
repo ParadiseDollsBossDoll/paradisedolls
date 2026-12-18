@@ -9,7 +9,7 @@ class GoogleDomainIndexingTest extends TestCase
 {
     use RefreshDatabase;
 
-    private const PATHS = ['', '/our-story', '/work-from-home', '/work-from-paradise', '/perks', '/multistreaming', '/success-stories', '/doll-after-dark'];
+    private const PATHS = ['', '/our-story', '/work-from-home', '/work-from-paradise', '/perks', '/multistreaming', '/success-stories'];
 
     public function test_sitemap_contains_only_the_new_domain_public_canonical_pages(): void
     {

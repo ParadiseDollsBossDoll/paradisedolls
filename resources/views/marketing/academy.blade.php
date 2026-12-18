@@ -1,16 +1,19 @@
-<x-layouts.marketing :transparentNav="false" title="Boss Doll Academy — Private Preview" description="Free online creator training with Boss Doll Academy.">
+<x-layouts.marketing :transparentNav="false" :title="config('academy.published') ? 'Boss Doll Academy' : 'Boss Doll Academy — Private Preview'" description="Free online creator training with Boss Doll Academy.">
     <div class="bdc-academy">
-        <aside class="academy-preview-note" aria-label="Preview status">Private preview · Referral registration is not yet available. Existing photos are interim.</aside>
+        @unless (config('academy.published'))
+            <aside class="academy-preview-note" aria-label="Preview status">Academy preview · Final logo and replacement photos are awaiting Kayla’s approval.</aside>
+        @endunless
         <section class="academy-hero">
-            <img class="academy-hero-photo" src="{{ marketing_image('home.hero.image') }}" alt="" fetchpriority="high">
+            <img class="academy-hero-photo" src="{{ marketing_image('academy.hero.image') }}" alt="" fetchpriority="high">
             <div class="academy-wrap academy-hero-copy">
-                <p class="academy-eyebrow">FREE ONLINE CREATOR TRAINING</p>
+                <p class="academy-eyebrow">{{ marketing_content('academy.introduction') }}</p>
                 <h1>BOSS DOLL ACADEMY</h1>
                 <p class="academy-script">Step into your Boss Doll era. ♡</p>
                 <h2>Stop paying to learn how to earn.</h2>
                 <p>Free online creator training. Discover feet content, Goddess and Femdom branding, faceless creation and AI.</p>
                 <strong class="academy-fees">£0 COURSE FEES</strong>
                 <a class="pd-cta-primary" href="#academy-pathways">Start Your Free Course →</a>
+                <div class="academy-actions mt-4"><x-marketing-contact-link label="Contact Us on WhatsApp" class="academy-secondary" /><a href="#academy-contact" class="academy-secondary">Business Enquiries</a></div>
             </div>
             <x-home-wave class="academy-wave" />
         </section>
@@ -44,7 +47,7 @@
                 <img class="academy-photo" src="{{ asset('images/home/creator-journey.jpg') }}" alt="Creator working on her online business" loading="lazy">
                 <div>
                     <p class="academy-eyebrow">OUR MISSION</p><h2>Why Boss Doll Academy</h2>
-                    <p>We created the Academy to give women a real, honest and free way to learn, build confidence and start earning online without the expensive price tags or gatekeeping.</p>
+                    <p>{{ marketing_content('academy.why.body') }}</p>
                     <a class="pd-cta-primary" href="#academy-pathways">Start Your Free Course →</a>
                 </div>
             </div>
@@ -103,26 +106,18 @@
                     <li><strong>Start your Boss Doll era.</strong> Once our team confirms your registration, we’ll provide access to your free Academy training.</li>
                 </ol>
                 <div class="academy-actions">
-                    <button class="pd-cta-primary" type="button" disabled data-referral-pending aria-describedby="academy-referral-status">Register for Free →</button>
+                    <a class="pd-cta-primary" href="{{ config('academy.referral_url') }}" target="_blank" rel="noopener noreferrer" data-academy-referral>Register for Free →</a>
                     <a class="academy-secondary" href="#academy-register">Unlock My Free Training →</a>
                 </div>
-                <p id="academy-referral-status" class="academy-status">Referral registration will be available when the link is confirmed.</p>
+                <p class="academy-status">Register using our designated referral link, then return here to submit your creator username and contact details.</p>
             </div>
         </section>
 
         <section id="academy-register" class="academy-section academy-light">
             <div class="academy-wrap academy-readable">
                 <header class="academy-heading"><h2>Unlock My Free Training</h2><p>Already registered? This short form will let our team match your creator account to your registration.</p></header>
-                <p class="academy-status">Form preview only — submissions are not open yet. Team confirmation is required before training access is granted.</p>
-                <fieldset disabled class="academy-registration">
-                    <legend class="sr-only">Independent creator registration preview</legend>
-                    <label for="academy-full-name">Full name *<input id="academy-full-name" type="text" autocomplete="name" class="pd-input-light"></label>
-                    <label for="academy-username">Registered creator username *<input id="academy-username" type="text" class="pd-input-light"></label>
-                    <label for="academy-email">Email address *<input id="academy-email" type="email" autocomplete="email" class="pd-input-light"></label>
-                    <label for="academy-whatsapp">WhatsApp number (optional)<input id="academy-whatsapp" type="tel" autocomplete="tel" class="pd-input-light"></label>
-                    <p>Privacy notice: your details will be used to review your registration and contact you about Academy access. No details are collected by this preview.</p>
-                    <button class="pd-cta-primary" type="button" disabled>Submit for Verification →</button>
-                </fieldset>
+                <p class="academy-status">Team confirmation is required before training access is granted.</p>
+                <x-academy-intake-form type="registration" />
             </div>
         </section>
 
@@ -132,7 +127,7 @@
                 <div class="academy-grid academy-two">
                     <article class="academy-pathway"><x-home-icon name="cap" /><p class="academy-eyebrow">01</p><h3>Independent Creator</h3><strong>Your brand. Your business. Your rules.</strong>
                         <p>Access our free Academy training, learn at your own pace and build your creator business independently. Stay in control of your content, your decisions and your earnings.</p>
-                        <button class="pd-cta-primary" type="button" disabled data-referral-pending aria-describedby="academy-referral-status">Start My Independent Journey →</button>
+                        <a class="pd-cta-primary" href="{{ config('academy.referral_url') }}" target="_blank" rel="noopener noreferrer" data-academy-referral>Start My Independent Journey →</a>
                     </article>
                     <article class="academy-pathway"><x-home-icon name="crown" /><p class="academy-eyebrow">02</p><h3>Boss Doll Creators Mentorship</h3><strong>You don’t have to do it alone.</strong>
                         <p>Join our mentorship programme and benefit from personalised guidance, ongoing support and industry expertise, with a dedicated team to help you develop your creator business.</p>
@@ -144,6 +139,12 @@
         </section>
 
         @include('partials.mentorship-application')
+        <section id="academy-contact" class="academy-section academy-light">
+            <div class="academy-wrap academy-readable">
+                <header class="academy-heading"><h2>Contact Us</h2><p>For brand partnerships, collaborations and business enquiries, get in touch with our team.</p></header>
+                <x-academy-intake-form type="enquiry" />
+            </div>
+        </section>
         <div class="academy-closing academy-dark"><p class="academy-script">Walk like a Goddess. Think like a Boss.</p></div>
     </div>
 </x-layouts.marketing>
