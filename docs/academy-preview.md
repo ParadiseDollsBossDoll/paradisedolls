@@ -25,3 +25,7 @@ The code commit passed the configured current-diff gitleaks and Semgrep checks. 
 ## Preview notice removal
 
 Removed the visible approval/photo notice at the user's request. Preview access restrictions remain unchanged. The existing page-render regression failed while the notice was present, then all four Academy preview tests passed (52 assertions) after removal.
+
+## Public publication follow-up - 18 December 2026
+
+The user explicitly requested public access after private release 33b491d. This supersedes the earlier private-only publication instructions above: Academy now defaults to published, appears in Explore for anonymous visitors and is included in the sitemap. An explicit ACADEMY_PUBLISHED=false remains an operational override; staff inbox and course access remain protected. Nineteen focused tests passed (194 assertions), including production public navigation, sitemap/canonical behavior, private override and form/admin regressions. No new migration or asset build is needed for this follow-up. Server publication remains pending.

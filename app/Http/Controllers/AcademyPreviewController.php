@@ -10,7 +10,7 @@ class AcademyPreviewController extends Controller
 {
     public function __invoke(Request $request): Response
     {
-        // Keep this client preview private until referral intake is ready and approved.
+        // Respect the publication setting while retaining administrator preview access.
         abort_unless(Academy::availableTo($request->user()), 404);
 
         $response = response()->view('marketing.academy', [

@@ -13,3 +13,7 @@ Checks: failing feature tests first, then submission persistence/validation/noti
 Laravel source consulted after `opensrc path laravel/framework`: installed `vendor/laravel/framework/src/Illuminate/Validation/Validator.php` (`validateWithBag`), `Illuminate/Database/Schema/Blueprint.php`, and `Illuminate/Foundation/Http/FormRequest.php`.
 
 Mockery test source: `vendor/mockery/mockery/library/Mockery/Expectation.php` (`times`, `andThrow`); `opensrc path mockery/mockery` was attempted but stalled and was interrupted. No dependency was added.
+
+## Public publication follow-up - 18 December 2026
+
+The user explicitly requested public access after private release 33b491d. This supersedes the earlier private-only publication instructions above: Academy now defaults to published, appears in Explore for anonymous visitors and is included in the sitemap. An explicit ACADEMY_PUBLISHED=false remains an operational override; staff inbox and course access remain protected. Nineteen focused tests passed (194 assertions), including production public navigation, sitemap/canonical behavior, private override and form/admin regressions. No new migration or asset build is needed for this follow-up. Server publication remains pending.

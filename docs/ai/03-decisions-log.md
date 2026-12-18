@@ -199,3 +199,7 @@ Kayla's follow-up clarifies that the homepage is the layout master while the cur
 - Treat `Active model` as a separate working status for models who are fully onboarded and currently working.
 - Treat `Inactive model` as a separate working status for models who are no longer working or did not continue.
 - Track approved websites separately from onboarding completion and working status.
+
+## 2026-12-18 Academy public publication
+
+User requested public access after private deployment. Default publication enabled; sitemap includes /academy and existing shared access logic exposes the anonymous Explore link. Explicit false retains private preview. Staff inbox and course permissions are unchanged. Nineteen focused tests / 194 assertions passed; no migration or frontend build changes. Not yet deployed.

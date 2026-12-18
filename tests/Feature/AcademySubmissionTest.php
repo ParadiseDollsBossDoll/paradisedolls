@@ -97,6 +97,7 @@ class AcademySubmissionTest extends TestCase
 
     public function test_private_preview_also_blocks_public_submissions_in_production(): void
     {
+        config(['academy.published' => false]);
         Mail::fake();
         $this->app->detectEnvironment(fn () => 'production');
         $payload = [...$this->registration(), '_token' => 'academy-test-token'];

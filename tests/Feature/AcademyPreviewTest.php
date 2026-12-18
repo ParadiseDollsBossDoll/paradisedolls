@@ -12,6 +12,7 @@ class AcademyPreviewTest extends TestCase
 
     public function test_preview_has_ordered_sections_and_referral_registration(): void
     {
+        config(['academy.published' => false]);
         $response = $this->get('/academy');
         $response->assertOk()->assertHeader('X-Robots-Tag', 'noindex, nofollow');
         $response->assertDontSee('Academy preview · Final logo and replacement photos');
@@ -37,16 +38,17 @@ class AcademyPreviewTest extends TestCase
 
     public function test_production_preview_is_private_even_for_ordinary_members(): void
     {
+        config(['academy.published' => false]);
         $this->app->detectEnvironment(fn () => 'production');
         $this->get('/academy')->assertNotFound();
         $this->actingAs(User::factory()->create(['role' => 'model']))->get('/academy')->assertNotFound();
         $this->actingAs(User::factory()->create(['role' => 'admin']))->get('/academy')->assertOk();
     }
 
-    public function test_approved_publication_setting_exposes_academy_navigation_without_retired_branding(): void
+    public function test_default_publication_exposes_academy_navigation_without_retired_branding(): void
     {
         $this->app->detectEnvironment(fn () => 'production');
-        config(['academy.published' => true]);
+        $this->assertTrue(config('academy.published'));
         $response = $this->get('/academy')->assertOk()->assertSee('Boss Doll Creators Presents Boss Doll Academy.')->assertDontSee('Doll After Dark');
         $this->assertFalse($response->headers->has('X-Robots-Tag'));
         $this->get('/')->assertOk()->assertSee('href="'.route('academy.preview').'"', false)->assertDontSee('Doll After Dark');
@@ -54,6 +56,7 @@ class AcademyPreviewTest extends TestCase
 
     public function test_homepage_keeps_its_form_and_does_not_advertise_private_preview_in_production(): void
     {
+        config(['academy.published' => false]);
         $this->app->detectEnvironment(fn () => 'production');
         $response = $this->get('/')->assertOk();
         $response->assertSee('data-application-form', false)->assertDontSee('href="'.route('academy.preview').'"', false)->assertDontSee('Doll After Dark');

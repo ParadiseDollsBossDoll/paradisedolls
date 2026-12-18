@@ -321,3 +321,7 @@ Added the separate Academy page from the 16 December PDF, retaining homepage cop
 - Local-only preview script backs up saved editor content before applying selected approved text. Production content is not seeded automatically.
 - Validation and review results are recorded in the local homepage review report; not deployed.
 
+
+## 2026-12-18 Academy public publication
+
+User requested public access after private deployment. Default publication enabled; sitemap includes /academy and existing shared access logic exposes the anonymous Explore link. Explicit false retains private preview. Staff inbox and course permissions are unchanged. Nineteen focused tests / 194 assertions passed; no migration or frontend build changes. Not yet deployed.
